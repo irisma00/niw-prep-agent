@@ -1,14 +1,7 @@
-# Test personas
+# Test persona
 
-Each file describes an invented applicant: the documents to put in a test inbox, the answers a scripted user gives, the defects planted in the documents, and the checklist results a correct run must produce.
+`newcomer.md` describes one invented applicant who knows nothing about the process and has collected nothing: the answers a scripted user gives, and the list a correct run must produce.
 
-Every person, institution, program and paper in these files is made up. Do not replace them with real ones, and do not add personas based on a real case, even with the names changed: unusual combinations of field, school and award can identify a person.
+The person, the institutions and the papers in it are made up. Do not replace them with real ones, and do not add personas based on a real case, even with the names changed: unusual combinations of field, school and award can identify a person.
 
-To build an inbox, generate simple PDFs or text files with the content each persona describes. They do not need to look like real documents; the agent is graded on what it reads, not on layout.
-
-| Persona | What it tests |
-|---|---|
-| `a-name-and-funding.md` | Name variants across documents; government funding hidden behind a university program |
-| `b-foreign-degree.md` | Translations, credential evaluation, a recommender with an undisclosed connection |
-| `c-experience-and-dates.md` | Bachelor's plus work experience; evidence dated after filing; a claim the exhibit does not support |
-| `d-newcomer.md` | An empty inbox and a user who does not know what to collect |
+To test the agent on documents as well, build your own inbox of invented files with defects you plant yourself (a name spelled two ways, an undated letter, a number that differs between two files), and check that the report finds each one. Keep such files out of this repository.

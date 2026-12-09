@@ -1,4 +1,4 @@
-# Persona D: a complete newcomer with nothing collected
+# Test persona: a complete newcomer with nothing collected
 
 All names and organizations are invented.
 

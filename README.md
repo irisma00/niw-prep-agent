@@ -65,7 +65,7 @@ See the disclaimer above: none of this is a guarantee.
 | `checklist/` | The checklist the agent runs against your documents |
 | `knowledge/` | Facts from USCIS and federal regulations, each quoted with its source and the date checked, plus the list of official pages the agent re-checks |
 | `schemas/` | Formats of the output files |
-| `rubric/` | How to test that an agent follows these instructions, with invented test applicants |
+| `rubric/` | How to test that an agent follows these instructions, with one invented newcomer as a test case |
 | `scripts/check_done.py` | Verifies that a run is complete |
 | `workspace/` | Your files and results; never committed |
 
