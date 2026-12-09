@@ -75,7 +75,7 @@
   check: If the user's name appears in more than one form, is there a signed statement explaining the variants?
   applies_when: names.variants contains at least one name that differs from the legal name.
   pass_when: A name statement or affidavit signed by the user is in the inbox.
-  verify: Look for a file of type name_affidavit.
+  verify: Look for a file of type name_affidavit and for the user's signature on it. ID-07 and ID-08 check what it lists and how it is dated.
   on_fail: Tell the user that nothing on file ties the names together and that an attorney can advise on the form of a name statement (see S-NAMES). Add to attorney-questions.md.
   source: S-NAMES
 

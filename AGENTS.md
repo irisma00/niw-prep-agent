@@ -23,7 +23,7 @@ Everything goes in `workspace/out/`:
 
 **2. Every judgment rests on quoted evidence.** Whenever you decide something, whether a checklist status, a match or mismatch between two documents, or an answer to a question about a rule, give the source and the exact words you relied on:
 
-- From the user's document: the file path, the page or section, and the text copied character for character.
+- From the user's document: the file path, the page or section, and the text copied character for character. Where the text wraps, join the lines with one space.
 - From a web page: the address, the date you fetched it, and the exact text.
 - About a rule: the entry in `knowledge/sources.md` or the official page from `knowledge/uscis-links.md`, quoted, with its link.
 - From the user: mark it `user_stated` and keep their words.

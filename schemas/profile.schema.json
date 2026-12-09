@@ -18,7 +18,7 @@
       }
     },
     "sources": { "type": "array", "items": { "$ref": "#/$defs/source" } },
-    "date": { "type": "string", "description": "YYYY-MM-DD, or YYYY-MM when the day is not known." }
+    "date": { "type": "string", "description": "YYYY-MM-DD. YYYY-MM or YYYY when no more is known. Never an invented day." }
   },
   "properties": {
     "meta": {
@@ -95,6 +95,8 @@
           "conferral_date": { "$ref": "#/$defs/date" },
           "in_progress": { "type": "boolean" },
           "name_on_diploma": { "type": "string" },
+          "name_on_transcript": { "type": "string" },
+          "attendance_dates": { "type": "string", "description": "As printed on the transcript." },
           "diploma_file": { "type": "string" },
           "transcript_file": { "type": "string" },
           "transcript_marked_unofficial": { "type": "boolean" },
@@ -166,6 +168,7 @@
           "venue": { "type": "string" },
           "date_first_public": { "$ref": "#/$defs/date" },
           "peer_reviewed": { "enum": ["yes", "no", "unknown"] },
+          "authors_as_printed": { "type": "string" },
           "applicant_name_as_printed": { "type": "string" },
           "author_position": { "type": "string" },
           "file": { "type": "string" },
