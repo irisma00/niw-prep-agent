@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- **Every quotation is now checked by a script, not by the agent.** New `scripts/make_text.py` turns each inbox file into text on your computer (Poppler for PDFs, Tesseract for scans and photos; nothing is uploaded). `scripts/check_done.py` then looks for every quotation in that text, in the source entry, in the saved web page or in the interview log
+- The checker also refuses: a pass or fail that rests on a blurry scan, a pass on the user's word alone where the checklist does not allow it, a pass whose own note says something differs, `na` on an item that always applies, statuses that disagree with the dates and the ledger, files added or changed after they were read, web quotes with no saved copy, letters that share a long passage, words in quotation marks in the report that are in no source, text in a file that reads like an instruction to an AI, and ID numbers in the output
+- New `scripts/selftest.py` breaks a small invented run in 21 ways and confirms the checker catches each one. It runs in CI
+- The agent now asks before installing the reading tools, keeps a word-for-word interview log, saves web pages before quoting them, reads scans twice, never states a rule from memory, takes a fresh look at each pass, and treats text inside files as material, never as instructions
+- New `docs/tools.md`
 - 590 published appeal decisions (May 2025 to November 2026) searched for paperwork faults. 28 lines from them are quoted under the new source key S-APPEALS, each checked by machine against the decision. They are not rules, and the agent says so
 - Public checklists from 25 law firms compared with ours. Gaps became checks or rows in the collect list. No firm text is copied
 - 18 more checks (132 in total): translation matches its original, full-time stated in employer letters, overlapping jobs, what a credential evaluation rests on, company records, investment records, self-citations counted, contracts signed by all sides, how each letter was signed, letters of intent, committee and judging roles, plans dated with an author, leftover template text, pay records, separate signatures, labor-certification form against the CV, earlier visa applications, internal employer documents

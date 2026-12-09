@@ -34,6 +34,15 @@
 
 5. Wait for the user to say the files are in place.
 
+6. **Check the reading tools.** Run `python3 scripts/make_text.py --check`. It lists the tools it found on this computer and the ones that are missing. These tools turn each PDF, scan and photo into plain text on this computer, so that every quotation can be checked by a script.
+   - If something is missing, show the user the install command the script printed, say what it installs (Poppler reads PDFs; Tesseract reads scans and photos), and ask before you run it.
+   - Install only with the system's package manager, with the command the script printed. Do not download installers from other sites, and do not pipe a download into a shell.
+   - If the documents are not in English, ask which languages they use and install that Tesseract language data too. `docs/tools.md` has the names.
+   - If the user says no, go on without the tool. Files that need it will have no text copy, and every item that depends on them stays `unknown`. Tell the user so.
+   - Never use a website or an online service to convert or read a document.
+
+7. **Start the interview log.** Create `workspace/out/interview-log.md`. From now on, write every question you ask and every answer the user gives into it at once, word for word, with the date. Start your lines with `Agent:` and the user's lines with `User:`. Include the answers to step 3.
+
 ## Finished when
 
-The user has been given the privacy statement and has replied, `meta.planned_filing_date`, `meta.has_attorney`, and `meta.consent_public_lookups` are recorded, and the inbox has at least one file or the user has said they have nothing yet. An empty inbox is fine: the interview covers it.
+The user has been given the privacy statement and has replied, `meta.planned_filing_date`, `meta.has_attorney`, and `meta.consent_public_lookups` are recorded, the reading tools are installed or the user has declined them, the interview log exists, and the inbox has at least one file or the user has said they have nothing yet. An empty inbox is fine: the interview covers it.

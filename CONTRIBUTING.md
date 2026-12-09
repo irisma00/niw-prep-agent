@@ -41,6 +41,7 @@ Describe the problem in general terms instead: "the name on a diploma was in a d
 
 ```
 python3 scripts/validate_repo.py
+python3 scripts/selftest.py
 ```
 
 It verifies the checklist format, the source keys, checklist ids mentioned in the docs, links between files, and that nothing under `workspace/` is tracked. The same check runs on every pull request.

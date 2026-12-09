@@ -8,6 +8,6 @@ Before you add a file:
 - Leave out anything you cannot afford to have exposed. Whatever the agent reads is sent to your AI provider, and privacy is not guaranteed.
 - Keep your originals somewhere else.
 
-The agent writes its results to `out/`. Treat those files as carefully as the documents they are built from.
+The agent writes its results to `out/`. It also keeps a plain-text copy of each file in `text/`, made on this computer, and a copy of each web page it quotes in `web/`. Treat all of these as carefully as the documents they are built from, and delete `text/` when you are done.
 
 Everything in this folder except this file is ignored by git, so it cannot be committed or pushed by accident. If you fork this repository, keep it that way.

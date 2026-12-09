@@ -70,6 +70,9 @@ def main():
             problems.append(f"{where}: id does not match the XX-00 pattern")
 
     known = set(ids)
+    checker = (ROOT / "scripts" / "check_done.py").read_text(encoding="utf-8")
+    for item_id in sorted(set(re.findall(r'"((?:ID|ED|FN|PB|US|RC|SV|NR|FM|PK|EF)-\d{2})"', checker)) - known):
+        problems.append(f"scripts/check_done.py names {item_id}, which is not in the checklist")
     markdown = [p for p in ROOT.rglob("*.md") if ".git" not in p.parts and "workspace" not in p.parts[len(ROOT.parts):-1]]
     for path in markdown:
         text = path.read_text(encoding="utf-8")

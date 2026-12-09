@@ -41,9 +41,13 @@
                 "quote"
               ],
               "properties": {
+                "kind": {
+                  "enum": ["file", "seen", "url", "rule", "user_stated"],
+                  "description": "file: words copied from the text copy of an inbox file. seen: something on a page that is not text (a signature, a stamp, a letterhead), described in your own words. url: words from a web page saved under workspace/web/. rule: words from an entry of knowledge/sources.md. user_stated: the user's own words from interview-log.md."
+                },
                 "ref": {
                   "type": "string",
-                  "description": "File path under workspace/inbox, or URL, or knowledge/sources.md#KEY."
+                  "description": "workspace/inbox/<file>, or the URL, or knowledge/sources.md#S-KEY, or workspace/out/interview-log.md."
                 },
                 "location": {
                   "type": "string",
@@ -51,7 +55,15 @@
                 },
                 "quote": {
                   "type": "string",
-                  "description": "Exact text from the source, copied character for character and checked by searching the source. For user answers, the user's words."
+                  "description": "One unbroken run of text, copied from the text copy, the saved page or the log. No '...'. For kind seen, a plain description of what is on the page."
+                },
+                "saved_copy": {
+                  "type": "string",
+                  "description": "For kind url: the text copy of the page under workspace/web/."
+                },
+                "confirmed_by_user": {
+                  "type": "boolean",
+                  "description": "True when the user read this line from the paper and confirmed it. Needed for a number or date read by eye, and for a quotation from a scan that was hard to read."
                 },
                 "fetched_on": {
                   "type": "string",
@@ -90,8 +102,13 @@
             }
           },
           "searched": {
-            "type": "string",
-            "description": "For a fail or unknown because something is absent: which files were searched and for what."
+            "type": ["object", "string"],
+            "description": "For a fail or unknown because something is absent: what was searched for, as data, so the checker can search again.",
+            "properties": {
+              "terms": { "type": "array", "items": { "type": "string" } },
+              "in": { "type": "string", "description": "all, or a file type, or a path." },
+              "hits": { "type": "integer" }
+            }
           }
         }
       }

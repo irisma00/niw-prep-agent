@@ -18,16 +18,20 @@
         "enum": ["name", "date", "amount", "count", "title_or_position", "degree", "authorship_or_role", "publication_detail", "funding", "use_by_others", "membership", "review_service", "other"]
       },
       "fact_date": { "type": "string", "description": "When the claimed fact happened or became true." },
+      "labelled_later": { "type": "boolean", "description": "True when the document itself says this fact came after the filing date." },
       "evidence": {
         "type": "array",
         "items": {
           "type": "object",
           "required": ["ref"],
           "properties": {
+            "kind": { "enum": ["file", "seen", "url", "rule", "user_stated"], "description": "As in status.schema.json." },
             "ref": { "type": "string", "description": "Path under workspace/inbox, or URL." },
             "location": { "type": "string" },
-            "quote": { "type": "string", "description": "The words in the evidence that support the claim." },
-            "fetched_on": { "type": "string", "format": "date" }
+            "quote": { "type": "string", "description": "The words in the evidence that support the claim, copied from the text copy. Required when the row is supported, partially_supported or conflict." },
+            "fetched_on": { "type": "string", "format": "date" },
+            "saved_copy": { "type": "string" },
+            "confirmed_by_user": { "type": "boolean" }
           }
         }
       },

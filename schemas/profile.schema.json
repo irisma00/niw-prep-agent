@@ -10,11 +10,12 @@
       "type": "object",
       "required": ["kind"],
       "properties": {
-        "kind": { "enum": ["file", "url", "user_stated"] },
+        "kind": { "enum": ["file", "seen", "url", "rule", "user_stated"] },
         "ref": { "type": "string", "description": "Path under workspace/inbox, or URL." },
         "location": { "type": "string", "description": "Page, section or line." },
         "quote": { "type": "string" },
-        "fetched_on": { "type": "string", "format": "date" }
+        "fetched_on": { "type": "string", "format": "date" },
+        "saved_copy": { "type": "string", "description": "For a URL: the text copy under workspace/web/." }
       }
     },
     "sources": { "type": "array", "items": { "$ref": "#/$defs/source" } },
@@ -42,6 +43,7 @@
           "type": { "type": "string", "description": "One of the types listed in spec/02-scan.md." },
           "language": { "type": "string" },
           "read": { "enum": ["full", "partial", "none"], "description": "How much of the file could be read. For partial, the note says which parts could not." },
+          "text_source": { "enum": ["text_layer", "ocr", "mixed", "plain", "none"], "description": "How the text copy was made, from workspace/text/manifest.json." },
           "duplicate_of": { "type": "string", "description": "Path of the identical file that was read instead of this one." },
           "note": { "type": "string" }
         }
@@ -78,7 +80,8 @@
           "file": { "type": "string" },
           "name_as_printed": { "type": "string" },
           "valid_from": { "$ref": "#/$defs/date" },
-          "expires": { "$ref": "#/$defs/date" }
+          "expires": { "$ref": "#/$defs/date" },
+          "expires_as_printed": { "type": "string", "description": "The expiry date exactly as the page prints it, for example 13 JUN 2031." }
         }
       }
     },

@@ -10,6 +10,8 @@
 - Say why you are asking: "Your diploma says one name and your papers another, so I need to know which names you have used."
 - A user's answer is a lead, not evidence. If they say "yes, that fellowship was NSF-funded", record it as `user_stated` and add the document that would prove it to the action list.
 - "I don't know" and "I don't have that" are valid answers. Record them and move on.
+- Write each question and each answer to `workspace/out/interview-log.md` at once, word for word. A `user_stated` quotation must come from a `User:` line in that log. If the user only said "yes", the quotation is "yes" and the question goes in the note. Do not turn it into a sentence they did not say.
+- If the user says they told you something earlier, look in the log. If it is not there, say you have no record of it, and ask again.
 
 ## Question bank
 
