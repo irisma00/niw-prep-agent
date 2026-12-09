@@ -8,3 +8,8 @@ workspace/**
 
 .DS_Store
 __pycache__/
+
+# Extra test personas stay local. Only the newcomer is published.
+rubric/personas/*
+!rubric/personas/README.md
+!rubric/personas/newcomer.md
