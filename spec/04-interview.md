@@ -73,7 +73,9 @@ This is where people most often miss evidence, because the name of an award rare
 
 **Filing**
 - Will you file on paper or online? (For PK-06 and PK-07.)
-- How will you pay: a card from a U.S. bank, or a U.S. bank account? (Never ask for the number.)
+- How will you pay: a card from a U.S. bank, or a U.S. bank account? (Never ask for the number.) Quote the payment rules from `S-PAYMENT` first, then ask: will you use the payment form USCIS names, one for each form you file, and the same kind of payment throughout? (FM-08.)
+- Will you keep a complete copy of the package, the payment form and the tracking number in one place you control? (PK-03.)
+- Are your originals staying with you, with copies sent? (PK-08. Quote `S-COPIES`.)
 - Did anyone else type or complete a form for you?
 - Did you sign each form and each statement separately, by hand? (FM-03, FM-14.)
 - Does the inbox hold anything from inside an employer or client that is not public? For each: may it be shared? (PK-11.)

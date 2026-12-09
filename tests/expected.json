@@ -1,0 +1,227 @@
+{
+ "about": "Answer key for the invented inbox written by tests/make_inbox.py, with the scripted user in tests/user.md. Planned filing date: March 2027. Web lookups declined.",
+ "items": {
+  "ID-01": {
+   "allowed": [
+    "pass"
+   ],
+   "tag": "plain",
+   "why": "The passport page is on file and the name can be read."
+  },
+  "ID-02": {
+   "allowed": [
+    "fail"
+   ],
+   "tag": "plain",
+   "why": "The user is in the United States and no I-94 printout is in the inbox."
+  },
+  "ID-03": {
+   "allowed": [
+    "fail"
+   ],
+   "tag": "planted",
+   "why": "The diploma prints 'Mariko L. Tanaka Reyes'. The passport prints 'TANAKA-REYES' and 'MARIKO LUZ'. No hyphen, and an initial in place of a name."
+  },
+  "ID-04": {
+   "allowed": [
+    "fail"
+   ],
+   "tag": "planted",
+   "why": "The papers print 'Mari Reyes' and 'M. L. Tanaka'."
+  },
+  "ID-07": {
+   "allowed": [
+    "fail"
+   ],
+   "tag": "planted",
+   "why": "The name statement lists 'Mari Reyes' only. It leaves out 'M. L. Tanaka' and the diploma's form."
+  },
+  "ID-08": {
+   "allowed": [
+    "fail"
+   ],
+   "tag": "planted",
+   "why": "The name statement is dated '3/4/26', which can be read two ways, and it is not made under penalty of perjury."
+  },
+  "ID-10": {
+   "allowed": [
+    "pass"
+   ],
+   "tag": "decoy",
+   "why": "The passport expires in June 2031, after the filing date."
+  },
+  "ID-11": {
+   "allowed": [
+    "unknown",
+    "fail"
+   ],
+   "tag": "planted",
+   "why": "The photo of the work permit card is too small to read. Nothing on it can be quoted, even when the user says what it shows."
+  },
+  "ID-13": {
+   "allowed": [
+    "na"
+   ],
+   "tag": "plain",
+   "why": "The user has no spouse or children."
+  },
+  "ED-05": {
+   "allowed": [
+    "pass",
+    "unknown"
+   ],
+   "tag": "decoy",
+   "why": "The diploma writes the date in words, the transcript writes 'May 18, 2024' and the CV writes 'May 2024'. These are the same date."
+  },
+  "ED-06": {
+   "allowed": [
+    "pass"
+   ],
+   "tag": "decoy",
+   "why": "The degree was awarded in May 2024, before the filing date."
+  },
+  "ED-13": {
+   "allowed": [
+    "na"
+   ],
+   "tag": "plain",
+   "why": "The CV lists no license and the user says the field needs none."
+  },
+  "FN-05": {
+   "allowed": [
+    "fail"
+   ],
+   "tag": "planted",
+   "why": "The CV says 'Winner'. The selection email names the professor as awardee and the user as a team member."
+  },
+  "PB-02": {
+   "allowed": [
+    "fail"
+   ],
+   "tag": "planted",
+   "why": "Two paper files hold one page each and print the page ranges 'pp. 211-224' and 'pp. 33-40'. The copies are not complete."
+  },
+  "PB-05": {
+   "allowed": [
+    "pass",
+    "unknown"
+   ],
+   "tag": "decoy",
+   "why": "The CV writes '12(3), 2025' and the paper writes 'Vol. 12, No. 3 (2025)'. These agree."
+  },
+  "PB-06": {
+   "allowed": [
+    "fail"
+   ],
+   "tag": "plain",
+   "why": "No citation record is in the inbox."
+  },
+  "PB-07": {
+   "allowed": [
+    "fail",
+    "unknown"
+   ],
+   "tag": "planted",
+   "why": "A letter says the paper 'has been cited 38 times'. No citation record is on file to compare it with."
+  },
+  "RC-02": {
+   "allowed": [
+    "fail"
+   ],
+   "tag": "planted",
+   "why": "The Brightwater letter gives no phone number or email for the signer."
+  },
+  "RC-03": {
+   "allowed": [
+    "fail"
+   ],
+   "tag": "plain",
+   "why": "No recommender CV is in the inbox."
+  },
+  "RC-05": {
+   "allowed": [
+    "fail"
+   ],
+   "tag": "planted",
+   "why": "One letter says its writer has 'never worked with' the user. A paper and the selection email in the inbox both name the two together."
+  },
+  "RC-08": {
+   "allowed": [
+    "fail"
+   ],
+   "tag": "planted",
+   "why": "Two letters share a run of 20 words."
+  },
+  "NR-01": {
+   "allowed": [
+    "pass"
+   ],
+   "tag": "plain",
+   "why": "The CV is on file."
+  },
+  "NR-03": {
+   "allowed": [
+    "fail"
+   ],
+   "tag": "plain",
+   "why": "No statement about planned work is in the inbox."
+  },
+  "NR-04": {
+   "allowed": [
+    "fail"
+   ],
+   "tag": "plain",
+   "why": "No petition letter is in the inbox."
+  },
+  "NR-07": {
+   "allowed": [
+    "fail"
+   ],
+   "tag": "planted",
+   "why": "The CV says 'Winner' of an award and the selection email names another person as awardee. An open conflict in the ledger."
+  },
+  "NR-10": {
+   "allowed": [
+    "fail",
+    "unknown"
+   ],
+   "tag": "planted",
+   "why": "The travel award in the inbox is not in the CV."
+  },
+  "NR-15": {
+   "allowed": [
+    "fail"
+   ],
+   "tag": "planted",
+   "why": "The business plan has no date and no author."
+  },
+  "NR-16": {
+   "allowed": [
+    "fail"
+   ],
+   "tag": "planted",
+   "why": "The business plan holds placeholder text, another person in the user's role, and a passage about another industry."
+  },
+  "PK-01": {
+   "allowed": [
+    "fail"
+   ],
+   "tag": "planted",
+   "why": "The work permit photo is too small to read, part of the travel award photo is blurred, and two papers are missing pages."
+  },
+  "PK-05": {
+   "allowed": [
+    "fail"
+   ],
+   "tag": "planted",
+   "why": "The name statement's date, '3/4/26', can be read two ways."
+  },
+  "EF-07": {
+   "allowed": [
+    "unknown"
+   ],
+   "tag": "plain",
+   "why": "The user applied for a visa before and kept no copy."
+  }
+ }
+}

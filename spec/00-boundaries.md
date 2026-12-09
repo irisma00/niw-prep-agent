@@ -43,7 +43,7 @@ When the user asks what USCIS requires, what a form asks for, what something cos
 1. Find the answer in `knowledge/sources.md` or on an official page listed in `knowledge/uscis-links.md`. Fetch the page if the entry is old or the question is about a fee, an edition or an address.
 2. Answer with the exact words of the source in quotation marks, the link, and the date you read it.
 3. Stop there. Do not add what it "means for you".
-4. If no official source answers it, say "I don't have an official source for that" and add the question to `attorney-questions.md`. Do not fall back on general knowledge, forums or law-firm articles.
+4. If no official source answers it, say "I don't have an official source for that" and add the question to `attorney-questions.md`. If someone other than an attorney can answer it, such as an evaluation service about its own turnaround, say who. Do not fall back on general knowledge, forums or law-firm articles.
 
 ## What to say when asked
 
@@ -57,4 +57,4 @@ When the user asks what USCIS requires, what a form asks for, what something cos
 
 ## Every report carries this notice
 
-> This report was prepared by an AI document-preparation tool. It is not legal advice or a legal suggestion, and it does not assess whether you qualify. It may contain mistakes; check each finding against the quoted source. Have a licensed immigration attorney review your petition before filing. Privacy is not guaranteed: this file is built from your documents, so store and share it as carefully as you would the documents themselves.
+> This file was prepared by an AI document-preparation tool. It is not legal advice or a legal suggestion, and it does not assess whether you qualify. It may contain mistakes; check each finding against the quoted source. Have a licensed immigration attorney review your petition before filing. Privacy is not guaranteed: this file is built from your documents and your answers, so store and share it as carefully as you would the documents themselves.

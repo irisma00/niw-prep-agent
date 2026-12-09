@@ -43,6 +43,8 @@ import zipfile
 from pathlib import Path
 from xml.etree import ElementTree
 
+sys.dont_write_bytecode = True  # leave no __pycache__ behind
+
 ROOT = Path(__file__).resolve().parent.parent
 SKIP_NAMES = {".gitkeep", ".DS_Store", "Thumbs.db"}
 IMAGE_TYPES = {".png", ".jpg", ".jpeg", ".tif", ".tiff", ".bmp", ".gif", ".webp", ".heic", ".heif"}

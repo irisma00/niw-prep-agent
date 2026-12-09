@@ -111,6 +111,7 @@ Forms, editions, fees and addresses change often. The agent reads the current US
 | Labor-certification form pages for a waiver petition. USCIS's own pages disagree about exactly which; ask your attorney | Always | USCIS | FM-01 |
 | Form G-28 | You have an attorney | USCIS | FM-01 |
 | Form I-907 | You want premium processing | USCIS | FM-05 |
+| Form G-1145, clipped to the first page | Optional. You file on paper and want an email or text when USCIS accepts the form | USCIS | PK-06 |
 | Filing fees, paid by a card from a U.S. bank or from a U.S. bank account. USCIS no longer takes checks | Always | USCIS | FM-04, FM-08, FM-09 |
 | Form ETA-9089 Appendix A and a signed Final Determination page | Always | USCIS | FM-11 |
 | A copy of anything you filed with USCIS before, and every notice about it | You have filed before | practice | EF-01 to EF-03 |
@@ -123,7 +124,7 @@ Forms, editions, fees and addresses change often. The agent reads the current US
 
 ## What takes longest
 
-People who have filed say these took weeks or months, so ask early. This comes from applicants' own reports, not from a rule.
+People who have filed say these were the slowest to get, because someone else has to prepare them. Ask for them first. This comes from applicants' own reports, not from a rule, and no official page says how long each one takes.
 
 - Signed letters from recommenders and employers
 - Official transcripts and replacement diplomas

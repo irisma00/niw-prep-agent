@@ -43,7 +43,7 @@
 7. If the user could settle an `unknown` item in a sentence, ask. Their answer is `user_stated`. It can settle whether an item applies. It cannot turn an item into a pass unless `pass_when` says so. An `unknown` costs the user one more check. A wrong pass can cost them much more. When in doubt, choose `unknown`.
 8. Run `python3 scripts/check_done.py` and fix what it reports. Fix the cause, not the message: if a quotation is not found, open the text copy and copy the real words, or change the status. Do not reword a note only to get past the script.
 9. **Take a fresh look at each pass.** The script finds quotations; it cannot tell whether they prove the item.
-   - If your tool can start a helper that has not seen this conversation, use it. Give it only four things for each pass: the item's `check`, its `pass_when`, the quotations, and the page of the text copy each came from.
+   - If your tool can start a helper that has not seen this conversation, use it. Give it only four things for each pass: the item's `check`, its `pass_when`, the quotations, and the page of the text copy each came from. Take ID numbers, birth dates and addresses out of any page before you hand it over.
    - Ask it one question: "Do these words, by themselves, meet this condition? Answer yes, no or cannot tell, and say why in one sentence."
    - If the answer is not yes, set the item to `unknown` and keep the reason in the note.
    - If you cannot start a helper, do the same yourself: open the text copy again for each pass, and do not rely on your notes.

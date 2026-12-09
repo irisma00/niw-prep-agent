@@ -29,8 +29,23 @@
         "planned_filing_date": { "$ref": "#/$defs/date" },
         "already_filed": { "type": "boolean" },
         "has_attorney": { "enum": ["yes", "no", "undecided"] },
+        "planned_filing_date_is_placeholder": { "type": "boolean", "description": "True when the user did not know and today's date was used." },
         "consent_public_lookups": { "type": "boolean" },
         "last_run": { "type": "string", "format": "date" }
+      }
+    },
+    "starter_answers": {
+      "description": "A newcomer's answers to the starter questions (spec/01b-starter-list.md). They stay here until files arrive. Do not turn an answer into a row of education, works or another list unless the user gave every fact that row requires.",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["question", "source"],
+        "properties": {
+          "question": { "type": "string", "description": "The question as asked." },
+          "source": { "$ref": "#/$defs/source" },
+          "read_as": { "type": "string", "description": "What you took the answer to mean, in plain words." },
+          "not_known": { "type": "array", "items": { "type": "string" }, "description": "The parts the user did not know or did not answer." }
+        }
       }
     },
     "files_seen": {

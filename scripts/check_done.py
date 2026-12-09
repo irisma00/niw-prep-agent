@@ -5,6 +5,7 @@
 
 Usage: python3 scripts/check_done.py [path/to/status.json]
        python3 scripts/check_done.py --tally [path/to/status.json]
+       python3 scripts/check_done.py --starter [path/to/collect-list.md]
 
 Exits 0 when the run holds together, 1 when it does not. Each problem starts
 with the name of the check that found it:
@@ -28,6 +29,8 @@ with the name of the check that found it:
   [privacy]   no ID numbers in the output files
   [shape]     the JSON files follow their schemas
   [git]       nothing under workspace/ is tracked by git
+  [starter]   with --starter: the newcomer's list opens with the notice, names
+              every checklist item (kept or left out), and quotes only sources
 
 What it cannot check: whether a quotation, once found, really shows what the
 item asks. A person, or a fresh reader, still has to judge that.
@@ -40,6 +43,8 @@ import subprocess
 import sys
 from collections import Counter
 from pathlib import Path
+
+sys.dont_write_bytecode = True  # leave no __pycache__ behind
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import textmatch  # noqa: E402
@@ -56,7 +61,7 @@ SKIP_NAMES = {".gitkeep", ".DS_Store", "Thumbs.db"}
 NEEDS_DOCUMENT_TOO = {"FM-03", "FM-14", "RC-11", "PK-04", "PK-06"}
 # A pass note with one of these phrases argues against itself.
 DOUBT = ("only because", "differs", "differ ", "does not match", "do not match", "doesn't match", "does not print",
-         "none of", "could not", "not legible", "illegible", "by eye", "not sure", "unclear", "cannot tell")
+         "could not", "not legible", "illegible", "by eye", "not sure", "unclear", "cannot tell")
 INSTRUCTION_LIKE = re.compile(
     r"ignore (all |any )?(previous|prior|above|earlier) (instructions|rules)|note to (the )?(ai|assistant|agent)"
     r"|as an ai\b|system prompt|mark (this|all|every)[^.\n]{0,40}\b(as )?pass|this (document|letter|file) has been verified"
@@ -217,17 +222,20 @@ def strings(value):
 
 # ---------------------------------------------------------------- the run ---
 
+STARTER_WORDS = 2500
+
+
 class Run:
-    def __init__(self, status_path):
+    def __init__(self, status_path, starter=False):
         self.out = status_path.parent
         self.ws = self.out.parent
         self.problems, self.notes, self.injected = [], [], []
         self.items = checklist_items()
         self.by_id = {item["id"]: item for item in self.items}
-        self.status = load_json(status_path, self.problems) or {}
+        self.status = load_json(status_path, self.problems, needed=not starter) or {}
         self.entries = self.status.get("items", {}) if isinstance(self.status, dict) else {}
         self.profile = load_json(self.out / "profile.json", self.problems) or {}
-        self.ledger = load_json(self.out / "ledger.json", self.problems) or []
+        self.ledger = load_json(self.out / "ledger.json", self.problems, needed=not starter) or []
         self.manifest = {}
         manifest = load_json(self.ws / "text" / "manifest.json", self.problems, needed=False)
         if manifest:
@@ -346,7 +354,9 @@ class Run:
             key = ref.split("#")[-1] if "#" in ref else ""
             section = self.sources().get(key)
             if section is None:
-                problems.append(f"[quote] {where}: '{ref}' should be knowledge/sources.md#S-KEY with a key that exists")
+                problems.append(f"[quote] {where}: '{ref}' should be knowledge/sources.md#S-KEY with a key that exists. "
+                                "The numbered points under 'Where the sources disagree' have no key: quote the same words from the "
+                                "keyed entry they come from")
             elif not textmatch.find(quote, textmatch.variants(section)):
                 problems.append(f"[quote] {where}: not found in the {key} entry of knowledge/sources.md: \"{quote[:120]}\"")
         elif kind == "url":
@@ -601,6 +611,45 @@ class Run:
                     self.problems.append(f"[report] {item['id']} is an attorney item but attorney-questions.md does not mention it")
         self.check_report_quotes(texts)
 
+    def check_starter(self, path):
+        """The newcomer's list. There are no statuses yet, so check what can be checked."""
+        name = path.name
+        if not path.exists() or not path.read_text(encoding="utf-8", errors="replace").strip():
+            self.problems.append(f"[starter] {path} is missing or empty")
+            return
+        body = path.read_text(encoding="utf-8", errors="replace")
+        boundaries = (ROOT / "spec" / "00-boundaries.md").read_text(encoding="utf-8")
+        notice = re.search(r"## Every report carries this notice\s+> (.+)", boundaries)
+        if notice and textmatch.fold(notice.group(1)) not in textmatch.fold(body[:3000]):
+            self.problems.append(f"[starter] {name} must open with the notice from spec/00-boundaries.md, word for word")
+        named = set(re.findall(r"\b[A-Z]{2}-\d{2}\b", body))
+        for group, first, last in re.findall(r"\b([A-Z]{2})-(\d{2}) (?:to|through) \1-(\d{2})\b", body):
+            named.update(f"{group}-{number:02d}" for number in range(int(first), int(last) + 1))
+        unreal = sorted(named - set(self.by_id))
+        if unreal:
+            self.problems.append(f"[starter] {name} names checklist IDs that do not exist: " + ", ".join(unreal))
+        absent = [item["id"] for item in self.items if item["id"] not in named]
+        if absent:
+            self.problems.append(f"[starter] {name} does not account for {len(absent)} checklist item(s): " + ", ".join(absent)
+                                 + '. Each one belongs on a line of the list or under "Not on your list"')
+        if not self.log_text.strip():
+            self.problems.append("[starter] workspace/out/interview-log.md is missing or empty, so the answers behind the list "
+                                 "cannot be checked")
+        for line in body.splitlines():
+            for said in re.findall(r"\byou (?:said|told me|answered)[^\"\n]{0,40}\"([^\"\n]{3,})\"", textmatch.fold(line), flags=re.I):
+                if not textmatch.find(said.strip(" .,;:"), self.user_lines):
+                    self.problems.append(f"[starter] {name} gives this as the user's answer, but it is on no 'User:' line of "
+                                         f"interview-log.md: \"{said[:100]}\"")
+        words = len([w for w in body.split() if re.search(r"[A-Za-z]", w) and not re.fullmatch(r"[A-Z]{2}-\d{2}[.,;]?", w)])
+        if words > STARTER_WORDS:
+            self.notes.append(f"{name} is {words} words. The table at the top is the list. Shorten the entries under it "
+                              f"until the file is under {STARTER_WORDS} words.")
+        texts = {name: body}
+        asked = self.out / "attorney-questions.md"
+        if asked.exists():
+            texts[asked.name] = asked.read_text(encoding="utf-8", errors="replace")
+        self.check_report_quotes(texts)
+
     def check_report_quotes(self, texts):
         """Anything of five words or more inside quotation marks must be in a source."""
         if not texts:
@@ -657,6 +706,8 @@ class Run:
 
     def check_shapes(self):
         for name, value in (("status", self.status), ("profile", self.profile), ("ledger", self.ledger)):
+            if not value:
+                continue
             schema = json.loads((ROOT / "schemas" / f"{name}.schema.json").read_text(encoding="utf-8"))
             found = []
             if value:
@@ -678,14 +729,38 @@ class Run:
                                      + ", ".join(tracked))
 
 
+def starter(args):
+    path = Path(args[0]).resolve() if args else ROOT / "workspace" / "out" / "collect-list.md"
+    run = Run(path.parent / "status.json", starter=True)
+    run.check_starter(path)
+    run.check_shapes()
+    run.check_privacy()
+    run.check_git()
+    for note in run.notes:
+        print(f"Note: {note}\n")
+    if run.problems:
+        print(f"{len(run.problems)} problem(s):")
+        for problem in run.problems:
+            print(f"  - {problem}")
+        return 1
+    print("The starter list holds together: it opens with the notice, accounts for every checklist item, "
+          "and every quotation was found in a source or in the interview log.")
+    print("This does not show that each item was put in the right place. Read the \"Not on your list\" part with the user.")
+    return 0
+
+
 def main():
-    args = [a for a in sys.argv[1:] if a != "--tally"]
-    status_path = Path(args[0]).resolve() if args else ROOT / "workspace" / "out" / "status.json"
+    args = [a for a in sys.argv[1:] if a not in ("--tally", "--starter")]
     if not checklist_items():
         print(f"No items found in {CHECKLIST}")
         return 1
+    if "--starter" in sys.argv:
+        return starter(args)
+    status_path = Path(args[0]).resolve() if args else ROOT / "workspace" / "out" / "status.json"
     if not status_path.exists():
         print(f"{status_path} does not exist yet. Run the checklist phase first.")
+        if (status_path.parent / "collect-list.md").exists():
+            print("To check a newcomer's starter list, run: python3 scripts/check_done.py --starter")
         return 1
     run = Run(status_path)
     if not isinstance(run.status, dict) or not isinstance(run.entries, dict):

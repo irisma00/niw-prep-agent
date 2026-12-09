@@ -125,8 +125,9 @@ These are instructions, not guarantees. Your AI provider still gets what the age
 | `knowledge/` | Quotes from USCIS and federal rules, with links and dates |
 | `schemas/` | The format of the output files |
 | `rubric/` | How to test the agent |
+| `tests/` | A made-up set of files with planted mistakes, and the answer key |
 | `docs/tools.md` | The free tools that read PDFs and scans on your computer |
-| `scripts/` | Small tools: list your files, turn them into text, check a run, test the checker, check this repo |
+| `scripts/` | Small tools: list your files, turn them into text, check a run, score a test run, test the checker, check this repo |
 | `workspace/` | Your files and results. Never committed. |
 
 </details>

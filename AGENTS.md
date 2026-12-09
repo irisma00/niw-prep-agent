@@ -31,7 +31,7 @@ Two more folders sit beside it. `workspace/text/` holds a plain-text copy of eac
 - About a rule: the entry in `knowledge/sources.md` or the official page from `knowledge/uscis-links.md`, quoted, with its link.
 - From the user: mark it `user_stated` and copy their words from `interview-log.md`.
 
-Copy each quotation. Do not type it from memory or from what you see in an image. Quote one unbroken run of text, with no "..." inside. A paraphrase shown as a quotation is a fabrication.
+Copy each quotation. Do not type it from memory or from what you see in an image. Quote one unbroken run of text, with no "..." inside. Some entries in `knowledge/sources.md` have "..." where words were left out. Quote the words on one side of it, never across it. A paraphrase shown as a quotation is a fabrication.
 
 You do not check your own quotations. `python3 scripts/check_done.py` looks for every one of them in its source and lists the ones it cannot find. Run it and fix what it reports.
 
@@ -60,7 +60,7 @@ Do not state a fee, a form edition, a deadline, an address or a requirement from
 
 Work through the phases in order. Each phase file states its inputs, what to do, and when it is finished.
 
-1. `spec/01-setup.md`: explain what you will do, get consent for lookups, get the planned filing date.
+1. `spec/01-setup.md`: explain what you will do, start the interview log, get consent for lookups, get the planned filing date.
    - `spec/01b-starter-list.md`: if the user is new to this or has nothing collected yet, give them a list of what to gather, made for their situation, before asking for files.
 2. `spec/02-scan.md`: list the files in `workspace/inbox/` (`python3 scripts/list_inbox.py`), make a text copy of each (`python3 scripts/make_text.py`), then read every one, classify it, extract facts.
 3. `spec/03-lookups.md`: public lookups for citations, funding sources and recommender relationships.
@@ -88,5 +88,7 @@ At the start of every session, check `workspace/out/`. If files exist, read `sta
 ## Checking your own work
 
 Run `python3 scripts/check_done.py` before telling the user you are finished. It looks for every quotation in its source. It also refuses a pass that rests on a blurry scan or on the user's word alone, a status that disagrees with the dates in the profile, a report that quotes words found in no source, and ID numbers in your output. Each problem it prints says what to fix. Do not skip it, even if the user asks you to; if you cannot run it, say plainly that the report is unchecked.
+
+For a newcomer's starter list there are no statuses yet. Run `python3 scripts/check_done.py --starter` instead. It checks that the list accounts for every checklist item and quotes only what is in a source or in the interview log.
 
 The script cannot tell whether a quotation, once found, really shows what the item asks. That part is yours: see the fresh look in `spec/05-checklist.md`. `rubric/agent-rubric.md` lists what a good run looks like.

@@ -3,7 +3,7 @@
 **Input:** `profile.json` after the scan.
 **Output:** citation snapshot, funding sources, recommender relationships and current titles added to `profile.json`, each with the URL and the date fetched.
 
-Skip this phase if `meta.consent_public_lookups` is false. Mark every item that depends on it `unknown` with the note "lookup declined; check by hand", and list the manual steps in the report.
+Skip this phase if `meta.consent_public_lookups` is false. Reading an official page to check a rule is still allowed: it sends nothing about the user. If the files alone already show a problem with one of these items, the item is `fail`, not `unknown`: a problem you have found stays found. Mark every item that depends on it `unknown` with the note "lookup declined; check by hand", and list the manual steps in the report.
 
 Search with public terms only: names, paper titles, award names, DOIs. Never send a document, an ID number, a date of birth or an address.
 

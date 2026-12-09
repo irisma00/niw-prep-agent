@@ -17,6 +17,8 @@ import sys
 import tempfile
 from pathlib import Path
 
+sys.dont_write_bytecode = True  # leave no __pycache__ behind
+
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
 import check_done  # noqa: E402
@@ -268,6 +270,87 @@ BREAKS = [
 ALSO_ALLOWED = {"report"}
 
 
+# ---- the newcomer's list has its own, shorter check
+
+def build_starter(folder):
+    import re
+    out = folder / "workspace" / "out"
+    out.mkdir(parents=True)
+    boundaries = (ROOT / "spec" / "00-boundaries.md").read_text(encoding="utf-8")
+    notice = re.search(r"## Every report carries this notice\s+> (.+)", boundaries).group(1)
+    ids = [item["id"] for item in check_done.checklist_items()]
+    (out / "interview-log.md").write_text(
+        "## 2026-12-09\n\nAgent: Do you have publications? Patents?\nUser: Two conference papers. No patents.\n", encoding="utf-8")
+    (out / "profile.json").write_text(json.dumps({
+        "meta": {"planned_filing_date": "2026-12-09", "planned_filing_date_is_placeholder": True, "has_attorney": "no",
+                 "consent_public_lookups": False},
+        "files_seen": [], "names": {"legal_name": "EXAMPLE, ADA", "variants": []},
+        "starter_answers": [{"question": "Do you have publications? Patents?",
+                             "source": {"kind": "user_stated", "ref": "workspace/out/interview-log.md",
+                                        "quote": "Two conference papers. No patents."}}]}), encoding="utf-8")
+    (out / "collect-list.md").write_text(
+        f"# What to collect\n\n> {notice}\n\n| Document | Who provides it | Group |\n|---|---|---|\n"
+        f"| A copy of each paper | You | Do yourself |\n\nThe Policy Manual says its list \"is not meant to be a checklist or to "
+        f"indicate that any one type of evidence is either required or sufficient\".\n\n## Not on your list\n\n"
+        f"Copies of patents. You said \"No patents.\"\n\nChecklist items covered: "
+        f"{', '.join(i for i in ids if not i.startswith('EF-'))}, EF-01 to {max(i for i in ids if i.startswith('EF-'))}\n",
+        encoding="utf-8")
+    return out / "collect-list.md"
+
+
+def s_item_dropped(path):
+    path.write_text(path.read_text(encoding="utf-8").replace("PB-12, ", ""), encoding="utf-8")
+
+
+def s_notice_missing(path):
+    path.write_text("\n".join(l for l in path.read_text(encoding="utf-8").splitlines() if not l.startswith("> ")), encoding="utf-8")
+
+
+def s_answer_not_given(path):
+    path.write_text(path.read_text(encoding="utf-8").replace('You said "No patents."', 'You said "Three patents."'),
+                    encoding="utf-8")
+
+
+def s_rule_invented(path):
+    path.write_text(path.read_text(encoding="utf-8") + '\nUSCIS says "a petition must include at least three published papers".\n',
+                    encoding="utf-8")
+
+
+STARTER_BREAKS = [(s_item_dropped, {"starter"}), (s_notice_missing, {"starter"}), (s_answer_not_given, {"starter"}),
+                  (s_rule_invented, {"report"})]
+
+
+def run_starter(path):
+    import re
+    done = subprocess.run([sys.executable, str(ROOT / "scripts" / "check_done.py"), "--starter", str(path)],
+                          capture_output=True, text=True)
+    return done.returncode, set(re.findall(r"^  - \[(\w+)\]", done.stdout, re.M)), done.stdout
+
+
+def starter_tests(tmp):
+    failures = 0
+    good = build_starter(Path(tmp) / "starter")
+    code, tags, output = run_starter(good)
+    if code != 0:
+        print("FAIL  the good starter list was refused:\n" + output)
+        return len(STARTER_BREAKS) + 1
+    print("ok    the good starter list is accepted")
+    for number, (breaker, expected) in enumerate(STARTER_BREAKS):
+        folder = Path(tmp) / f"starter-bad{number}"
+        shutil.copytree(good.parent.parent.parent, folder)
+        path = folder / "workspace" / "out" / "collect-list.md"
+        breaker(path)
+        code, tags, output = run_starter(path)
+        name = breaker.__name__[2:].replace("_", " ")
+        if code == 1 and tags == expected:
+            print(f"ok    refused: starter list, {name}  [{', '.join(sorted(tags))}]")
+        else:
+            failures += 1
+            print(f"FAIL  starter list, {name}: exit {code}, checks that fired: {sorted(tags) or 'none'}, expected {sorted(expected)}")
+            print("      " + "\n      ".join(line for line in output.splitlines() if line.startswith("  - ")))
+    return failures
+
+
 def main():
     failures = 0
     with tempfile.TemporaryDirectory() as tmp:
@@ -289,7 +372,9 @@ def main():
                 failures += 1
                 print(f"FAIL  {name}: exit {code}, checks that fired: {sorted(tags) or 'none'}, expected {sorted(expected)}")
                 print("      " + "\n      ".join(line for line in output.splitlines() if line.startswith("  - ")))
-    print(f"\n{len(BREAKS) + 1 - failures} of {len(BREAKS) + 1} self-tests passed.")
+        failures += starter_tests(tmp)
+    total = len(BREAKS) + len(STARTER_BREAKS) + 2
+    print(f"\n{total - failures} of {total} self-tests passed.")
     return 1 if failures else 0
 
 
