@@ -1,0 +1,106 @@
+# What to collect for an EB-2 NIW petition
+
+A starting list for someone who has never done this. It tells you which documents are commonly part of a petition and who can give you each one. It does not tell you whether you qualify or how to argue your case; that is what an immigration attorney is for.
+
+This is not legal advice. If you use the agent, read the disclaimer in the [README](../README.md) first: privacy is not guaranteed, so give the agent redacted copies only.
+
+If you run the agent and say "I'm new", it asks a few questions and gives you a shorter version of this list with only the rows that apply to you.
+
+**Start with the rows marked ★.** They depend on other people, so they take the longest.
+
+"Basis" says where the row comes from: **USCIS** means a USCIS page or federal regulation names it (quoted in [`knowledge/sources.md`](../knowledge/sources.md)); **practice** means it comes from problems seen in real filings, not from a rule.
+
+## 1. Who you are
+
+| Document | When | Who provides it | Basis | Checklist |
+|---|---|---|---|---|
+| Passport biographic page, valid on the day you file | Always | You | practice | ID-01, ID-10 |
+| Most recent I-94 arrival record | You are in the United States | You, from the Customs and Border Protection I-94 website | practice | ID-02 |
+| Work permit (EAD) cards, front and back | You have ever had one, for example for OPT | You | practice | ID-11 |
+| I-20, DS-2019 or approval notice for each status you have held | You have lived in the United States | ★ Your school's international office or your sponsor, if you lost one | practice | ID-12 |
+| A signed, dated statement listing every form of your name | Your name is written differently on any two documents (passport, diploma, papers) | You; ask an attorney about the wording | practice | ID-03 to ID-08 |
+
+## 2. Your education
+
+| Document | When | Who provides it | Basis | Checklist |
+|---|---|---|---|---|
+| Diploma or degree certificate for every degree | Always | ★ University registrar, if you need a replacement | USCIS | ED-01 |
+| Official transcript for every degree, issued after the degree was awarded, showing the degree, field, dates attended and date awarded | Always | ★ University registrar | USCIS | ED-02 to ED-05 |
+| Full English translation with the translator's signed certification | Any document is not in English | ★ A translator competent in both languages | USCIS | ED-07, PK-02 |
+| Credential evaluation stating the U.S. equivalent of your degree | A degree is from outside the United States. Ask an attorney whether you need one and from whom | ★ A credential evaluation service | USCIS mentions evaluations; no source read says one is mandatory | ED-08, ED-09 |
+| Letters from employers with the writer's name, address and title, your title, dates, and a specific description of your duties | Your highest degree is a bachelor's | ★ Each current and former employer | USCIS | ED-10, ED-11 |
+| Professional license | Your occupation requires one | You | USCIS | ED-13 |
+
+## 3. Your work
+
+| Document | When | Who provides it | Basis | Checklist |
+|---|---|---|---|---|
+| Your CV, up to date | Always | You | practice | NR-01, NR-10 |
+| A copy of every publication, with your name highlighted and the venue and year visible | You have publications | You | USCIS | PB-02, PK-04 |
+| A copy of every patent or application, showing you as inventor, with its number and status | You have patents | You, from the patent office's public search | USCIS | PB-12, PB-13 |
+| Citation record (for example your Google Scholar profile) printed to PDF from the site, with the date showing | You have publications | You | USCIS | PB-06 |
+| Copies of the papers that cite your work and that your documents will rely on: first page, the page citing you, and the reference entry | You plan to point to specific citations | You | USCIS | PB-08, PB-09 |
+| A written confirmation of what you did on a multi-author work | Your documents describe your specific role and you are not the only author | ★ A co-author or your supervisor | practice | PB-10 |
+
+## 4. Money you have received for your work
+
+People miss evidence here more than anywhere else, because the name of an award rarely shows who paid for it. List everything, even small travel awards, then find out where each one's money came from. The agent does this tracing for you.
+
+| Document | When | Who provides it | Basis | Checklist |
+|---|---|---|---|---|
+| Award letter or email for every scholarship, fellowship, grant, prize and travel award | You have any | You; ★ the awarding office, if you no longer have it | USCIS | FN-01, FN-02 |
+| A letter stating the source of the money, when it traces back to a government agency | An award or your research position was paid from a government grant | ★ The office that ran the program, or your supervisor | USCIS | FN-03, FN-04, FN-07 |
+| The awarding body's description of who can compete and how recipients are chosen | You have competitive awards | You, saved from the awarding body's website | practice | FN-08 |
+
+## 5. Other people using your work
+
+| Document | When | Who provides it | Basis | Checklist |
+|---|---|---|---|---|
+| A letter, agreement or dated record from each organization that uses your work, naming your work specifically | Anyone outside your group uses it | ★ Someone at that organization with first-hand knowledge | USCIS | US-01 to US-03 |
+| Dated records behind any numbers you will state (users, downloads, courses) | You will state numbers | You | practice | US-04 |
+| A dated PDF of every web page you will point to | You will point to web pages | You | practice | US-05 |
+
+## 6. Recommendation letters
+
+Who to ask and what the letters should say are questions for your attorney. The paperwork side is:
+
+| Document | When | Who provides it | Basis | Checklist |
+|---|---|---|---|---|
+| A signed, dated letter on letterhead from each recommender | Always | ★ Each recommender | USCIS | RC-01, RC-02 |
+| Each recommender's CV or official biography | Always | ★ Each recommender, or their organization's website | USCIS | RC-03 |
+
+## 7. Service and recognition
+
+| Document | When | Who provides it | Basis | Checklist |
+|---|---|---|---|---|
+| Reviewer certificates or editors' thank-you emails for each review, and your count of reviews by venue | You have reviewed for journals or conferences | You; ★ the editor or chair, if you have nothing | practice | SV-01, SV-02 |
+| Membership certificate, plus the organization's page on what that membership requires | You belong to a professional association | You | USCIS | SV-03 |
+| Media coverage that names you or your work, with outlet and date | You have any | You | USCIS | SV-04 |
+| Conference program listing your talk | You have given talks | You | practice | SV-05 |
+
+## 8. Statements
+
+These are the heart of the petition, and this project does not help write them. Ask an attorney to guide and review them.
+
+| Document | When | Who provides it | Basis | Checklist |
+|---|---|---|---|---|
+| A signed, dated statement about the work you plan to do in the United States | Always | You, with an attorney's guidance | USCIS | NR-03 |
+| A petition letter with a list of exhibits | Always | Normally drafted or reviewed by an attorney | practice | NR-04, NR-05 |
+
+## 9. Forms and fees
+
+Forms, editions, fees and addresses change often. The agent reads the current USCIS pages listed in [`knowledge/uscis-links.md`](../knowledge/uscis-links.md) and quotes them to you; confirm on those pages on the day you file.
+
+| Item | When | Basis | Checklist |
+|---|---|---|---|
+| Form I-140, current edition, signed by hand | Always | USCIS | FM-01 to FM-03 |
+| Labor-certification form pages for a waiver petition. USCIS's own pages disagree about exactly which; ask your attorney | Always | USCIS | FM-01 |
+| Form G-28 | You have an attorney | USCIS | FM-01 |
+| Form I-907 | You want premium processing | USCIS | FM-05 |
+| Filing fees | Always | USCIS | FM-04 |
+
+## Three habits that save trouble
+
+- **Use one spelling of your name, one set of dates and one set of numbers everywhere.** Where your documents already differ, the differences need explaining.
+- **Date everything.** Eligibility is judged as of the day you file, so every paper, award, citation count and letter needs a date, and anything dated later does not count toward it.
+- **Keep the proof for every sentence.** If a statement or letter says something checkable, a document on file should say that same specific thing.

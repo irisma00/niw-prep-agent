@@ -1,0 +1,341 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Applicant profile",
+  "description": "Facts collected about one applicant. Every fact carries a source. Never store passport, A-, SSN or I-94 numbers, dates of birth, or home addresses here.",
+  "type": "object",
+  "required": ["meta", "files_seen", "names"],
+  "$defs": {
+    "source": {
+      "description": "Where a fact came from.",
+      "type": "object",
+      "required": ["kind"],
+      "properties": {
+        "kind": { "enum": ["file", "url", "user_stated"] },
+        "ref": { "type": "string", "description": "Path under workspace/inbox, or URL." },
+        "location": { "type": "string", "description": "Page, section or line." },
+        "quote": { "type": "string" },
+        "fetched_on": { "type": "string", "format": "date" }
+      }
+    },
+    "sources": { "type": "array", "items": { "$ref": "#/$defs/source" } },
+    "date": { "type": "string", "description": "YYYY-MM-DD, or YYYY-MM when the day is not known." }
+  },
+  "properties": {
+    "meta": {
+      "type": "object",
+      "required": ["planned_filing_date", "has_attorney", "consent_public_lookups"],
+      "properties": {
+        "planned_filing_date": { "$ref": "#/$defs/date" },
+        "already_filed": { "type": "boolean" },
+        "has_attorney": { "enum": ["yes", "no", "undecided"] },
+        "consent_public_lookups": { "type": "boolean" },
+        "last_run": { "type": "string", "format": "date" }
+      }
+    },
+    "files_seen": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["path", "type"],
+        "properties": {
+          "path": { "type": "string" },
+          "type": { "type": "string", "description": "One of the types listed in spec/02-scan.md." },
+          "language": { "type": "string" },
+          "note": { "type": "string" }
+        }
+      }
+    },
+    "names": {
+      "type": "object",
+      "required": ["legal_name"],
+      "properties": {
+        "legal_name": { "type": "string", "description": "Exactly as printed in the passport." },
+        "legal_name_source": { "$ref": "#/$defs/source" },
+        "variants": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["name", "seen_in"],
+            "properties": {
+              "name": { "type": "string" },
+              "seen_in": { "type": "array", "items": { "type": "string" } },
+              "confirmed_by_user": { "type": "boolean" }
+            }
+          }
+        },
+        "affidavit_file": { "type": "string" }
+      }
+    },
+    "identity_documents": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["type", "file"],
+        "properties": {
+          "type": { "enum": ["passport", "i94", "ead", "status_document", "other"] },
+          "file": { "type": "string" },
+          "name_as_printed": { "type": "string" },
+          "valid_from": { "$ref": "#/$defs/date" },
+          "expires": { "$ref": "#/$defs/date" }
+        }
+      }
+    },
+    "education": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["degree", "institution"],
+        "properties": {
+          "degree": { "type": "string" },
+          "field": { "type": "string" },
+          "institution": { "type": "string" },
+          "country": { "type": "string" },
+          "conferral_date": { "$ref": "#/$defs/date" },
+          "in_progress": { "type": "boolean" },
+          "name_on_diploma": { "type": "string" },
+          "diploma_file": { "type": "string" },
+          "transcript_file": { "type": "string" },
+          "transcript_marked_unofficial": { "type": "boolean" },
+          "transcript_issue_date": { "$ref": "#/$defs/date" },
+          "transcript_shows": {
+            "type": "object",
+            "properties": {
+              "degree": { "type": "boolean" },
+              "field": { "type": "boolean" },
+              "attendance_dates": { "type": "boolean" },
+              "conferral_date": { "type": "boolean" }
+            }
+          },
+          "language": { "type": "string" },
+          "translation_file": { "type": "string" },
+          "translation_certified": { "type": "boolean" },
+          "credential_evaluation_file": { "type": "string" },
+          "sources": { "$ref": "#/$defs/sources" }
+        }
+      }
+    },
+    "employment": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["employer"],
+        "properties": {
+          "employer": { "type": "string" },
+          "title": { "type": "string" },
+          "start": { "$ref": "#/$defs/date" },
+          "end": { "$ref": "#/$defs/date" },
+          "paid_from": { "type": "string", "description": "For research positions: who funded the salary or stipend, if known." },
+          "letter_file": { "type": "string" },
+          "sources": { "$ref": "#/$defs/sources" }
+        }
+      }
+    },
+    "awards_and_funding": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["name"],
+        "properties": {
+          "name": { "type": "string" },
+          "kind": { "enum": ["scholarship", "fellowship", "grant", "assistantship", "travel_award", "prize", "program", "honor", "other"] },
+          "administering_org": { "type": "string" },
+          "amount": { "type": "string" },
+          "date": { "$ref": "#/$defs/date" },
+          "named_recipient": { "type": "string", "description": "Who the award letter or public record names as recipient or principal investigator." },
+          "applicant_role": { "type": "string" },
+          "ultimate_funder": { "type": "string" },
+          "funder_type": { "enum": ["federal", "state", "foreign_government", "private", "institutional", "unknown"] },
+          "grant_number": { "type": "string" },
+          "how_determined": { "$ref": "#/$defs/source" },
+          "proof_file": { "type": "string" },
+          "selection_criteria_file": { "type": "string" },
+          "sources": { "$ref": "#/$defs/sources" }
+        }
+      }
+    },
+    "works": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["title", "type"],
+        "properties": {
+          "title": { "type": "string" },
+          "type": { "enum": ["journal_article", "conference_paper", "workshop_paper", "preprint", "abstract_or_poster", "book_or_chapter", "thesis", "patent", "software", "dataset", "other"] },
+          "venue": { "type": "string" },
+          "date_first_public": { "$ref": "#/$defs/date" },
+          "peer_reviewed": { "enum": ["yes", "no", "unknown"] },
+          "applicant_name_as_printed": { "type": "string" },
+          "author_position": { "type": "string" },
+          "file": { "type": "string" },
+          "funding_acknowledged": { "type": "string", "description": "Acknowledgments or funding section, verbatim." },
+          "citations": { "type": "integer" },
+          "sources": { "$ref": "#/$defs/sources" }
+        }
+      }
+    },
+    "citation_record": {
+      "type": "object",
+      "properties": {
+        "profile_url": { "type": "string" },
+        "total": { "type": "integer" },
+        "snapshot_date": { "$ref": "#/$defs/date" },
+        "snapshot_file": { "type": "string" },
+        "citing_works": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["title"],
+            "properties": {
+              "title": { "type": "string" },
+              "cites": { "type": "string", "description": "Which of the applicant's works." },
+              "date": { "$ref": "#/$defs/date" },
+              "shares_author_with_applicant": { "type": "boolean" },
+              "file": { "type": "string" },
+              "discussed_in_narrative": { "type": "boolean" }
+            }
+          }
+        }
+      }
+    },
+    "use_by_others": {
+      "type": "array",
+      "description": "Adoption of the applicant's work outside their own group, as stated by the user or found in documents.",
+      "items": {
+        "type": "object",
+        "required": ["who"],
+        "properties": {
+          "who": { "type": "string" },
+          "what": { "type": "string" },
+          "since": { "$ref": "#/$defs/date" },
+          "proof_file": { "type": "string" },
+          "sources": { "$ref": "#/$defs/sources" }
+        }
+      }
+    },
+    "recommenders": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["name"],
+        "properties": {
+          "name": { "type": "string" },
+          "title_in_letter": { "type": "string" },
+          "title_found": { "type": "string" },
+          "title_source": { "$ref": "#/$defs/source" },
+          "institution": { "type": "string" },
+          "label_in_documents": { "enum": ["dependent", "independent", "not_labelled"] },
+          "relationships_found": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "relationship": { "type": "string" },
+                "source": { "$ref": "#/$defs/source" }
+              }
+            }
+          },
+          "letter_file": { "type": "string" },
+          "letter_date": { "$ref": "#/$defs/date" },
+          "signed": { "type": "boolean" },
+          "letterhead": { "type": "boolean" },
+          "cv_file": { "type": "string" }
+        }
+      }
+    },
+    "service_and_recognition": {
+      "type": "object",
+      "properties": {
+        "peer_review": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "venue": { "type": "string" },
+              "year": { "type": "string" },
+              "count_claimed": { "type": "integer" },
+              "proof_file": { "type": "string" }
+            }
+          }
+        },
+        "memberships": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "organization": { "type": "string" },
+              "since": { "$ref": "#/$defs/date" },
+              "proof_file": { "type": "string" },
+              "criteria_file": { "type": "string" }
+            }
+          }
+        },
+        "media": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "outlet": { "type": "string" },
+              "date": { "$ref": "#/$defs/date" },
+              "names_applicant_or_work": { "type": "boolean" },
+              "file": { "type": "string" }
+            }
+          }
+        },
+        "presentations": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "event": { "type": "string" },
+              "date": { "$ref": "#/$defs/date" },
+              "proof_file": { "type": "string" }
+            }
+          }
+        }
+      }
+    },
+    "narrative_documents": {
+      "description": "Presence, signature and date only. Content is for the attorney.",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["type"],
+        "properties": {
+          "type": { "enum": ["personal_statement", "proposed_endeavor_statement", "petition_letter", "cv"] },
+          "file": { "type": "string" },
+          "signed": { "type": "boolean" },
+          "date": { "$ref": "#/$defs/date" },
+          "attorney_reviewed": { "enum": ["yes", "no", "unknown"] }
+        }
+      }
+    },
+    "forms": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["form"],
+        "properties": {
+          "form": { "type": "string" },
+          "file": { "type": "string" },
+          "edition_date": { "type": "string" },
+          "signed": { "type": "boolean" }
+        }
+      }
+    },
+    "external_links_cited": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["url"],
+        "properties": {
+          "url": { "type": "string" },
+          "cited_in": { "type": "string" },
+          "resolves": { "type": "boolean" },
+          "redirects_to": { "type": "string" },
+          "checked_on": { "type": "string", "format": "date" },
+          "saved_copy": { "type": "string" }
+        }
+      }
+    }
+  }
+}

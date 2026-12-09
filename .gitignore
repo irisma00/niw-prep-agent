@@ -1,0 +1,10 @@
+# Applicant data must never be committed.
+workspace/**
+!workspace/README.md
+!workspace/inbox/
+!workspace/inbox/.gitkeep
+!workspace/out/
+!workspace/out/.gitkeep
+
+.DS_Store
+__pycache__/

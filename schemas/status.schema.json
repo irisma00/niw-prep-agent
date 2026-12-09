@@ -1,0 +1,100 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Checklist status",
+  "type": "object",
+  "required": [
+    "run_date",
+    "planned_filing_date",
+    "items"
+  ],
+  "properties": {
+    "run_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "planned_filing_date": {
+      "type": "string"
+    },
+    "items": {
+      "type": "object",
+      "description": "Keyed by checklist item id.",
+      "additionalProperties": {
+        "type": "object",
+        "required": [
+          "status"
+        ],
+        "properties": {
+          "status": {
+            "enum": [
+              "pass",
+              "fail",
+              "na",
+              "unknown"
+            ]
+          },
+          "evidence": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "ref",
+                "quote"
+              ],
+              "properties": {
+                "ref": {
+                  "type": "string",
+                  "description": "File path under workspace/inbox, or URL, or knowledge/sources.md#KEY."
+                },
+                "location": {
+                  "type": "string",
+                  "description": "Page, section or line."
+                },
+                "quote": {
+                  "type": "string",
+                  "description": "Exact text from the source, copied character for character and checked by searching the source. For user answers, the user's words."
+                },
+                "fetched_on": {
+                  "type": "string",
+                  "format": "date",
+                  "description": "For URLs."
+                },
+                "user_stated": {
+                  "type": "boolean"
+                }
+              }
+            },
+            "description": "Required for pass. For a fail found by comparing documents, the conflicting passages."
+          },
+          "note": {
+            "type": "string",
+            "description": "Required for na and unknown."
+          },
+          "action": {
+            "type": "object",
+            "description": "Required for fail.",
+            "required": [
+              "what",
+              "who"
+            ],
+            "properties": {
+              "what": {
+                "type": "string"
+              },
+              "who": {
+                "type": "string",
+                "description": "The person or office that can provide it."
+              },
+              "must_show": {
+                "type": "string"
+              }
+            }
+          },
+          "searched": {
+            "type": "string",
+            "description": "For a fail or unknown because something is absent: which files were searched and for what."
+          }
+        }
+      }
+    }
+  }
+}

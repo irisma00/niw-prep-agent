@@ -1,0 +1,43 @@
+# Phase 6: Report
+
+**Input:** `status.json`, `ledger.json`, `profile.json`.
+**Output:** `workspace/out/report.md` and `workspace/out/attorney-questions.md`.
+
+## `report.md`
+
+Write for the applicant: someone smart, not a lawyer, who wants to know what to do next. Use this order.
+
+1. **The notice** from `spec/00-boundaries.md`, verbatim.
+2. **Where things stand**, in three or four sentences: how many items pass, fail, are unknown; the planned filing date used. Then **"Do these first"**: at most five lines, each one request or task, most time-consuming first. A reader who stops here should know what to do this week.
+3. **To do**, as a table sorted by who has to act, because requests to other people take longest:
+
+   | What is needed | Why (checklist ID) | Who can provide it | What it must show |
+   |---|---|---|---|
+
+   Keep each cell to a sentence or two. The quotations behind a row belong in sections 4 to 6; point to them by checklist ID.
+
+   Group rows: things only other people can give (registrar, award office, supervisor, recommender, employer, translator), then things the user can do alone (save a dated PDF, find an email, sign a document).
+4. **Conflicts between documents**: each one with both versions quoted and the file names. Do not say which is right unless a primary document (passport, diploma, award letter) settles it.
+5. **Claims without evidence**: ledger rows that are `unsupported` or `partially_supported`, with what would support them.
+6. **Things you found that the user may not know**: funding sources traced to a government agency, connections between the user and a recommender, links that no longer resolve, works dated after the planned filing date. State the fact and the source. Say that whether and how to use it is for their attorney.
+7. **Ready**: a short list of what passed, by group.
+8. **What I could not check**, and how to check it by hand.
+9. **Rules checked on**: the dates from `knowledge/sources.md`, with a reminder to confirm fees and form editions on uscis.gov before filing.
+
+Every finding in sections 3 to 6 gives its evidence inline: the file and page, and the exact words, in quotation marks. Every statement about a rule gives the quoted text and the link. A reader should be able to check any line of the report without asking you where it came from.
+
+Do not include a score that reads as a verdict on the case. "41 of 68 items ready" describes the paperwork. Never write "strong", "weak", "likely", "sufficient" or "competitive" about the case.
+
+## `attorney-questions.md`
+
+A plain numbered list the user can hand to a lawyer:
+
+- one line for each narrative document: "Review the content of my ___."
+- every question the user asked that you declined to answer
+- every checklist item of `kind: attorney`
+- every finding from section 6 above, phrased as a question: "My I-Corps award appears to be NSF-funded (source: ___). Should this be presented as government funding, and what proof is needed?"
+- every conflict that a primary document does not settle
+
+## Finished when
+
+Both files exist, every `fail` and `unknown` in `status.json` appears in the report, and `check_done.py` exits 0. Tell the user where the files are and give the three most time-sensitive to-do items in the chat.

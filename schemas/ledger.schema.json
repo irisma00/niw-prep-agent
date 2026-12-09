@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Claim-to-evidence ledger",
+  "description": "One row per factual claim made in the applicant's CV, statements or letters, tied to the document that supports it. A claim is supported only when the evidence states that specific thing.",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "required": ["id", "claim", "appears_in", "type", "status"],
+    "properties": {
+      "id": { "type": "string" },
+      "claim": { "type": "string", "description": "Verbatim, or as close as the source allows." },
+      "appears_in": {
+        "type": "array",
+        "description": "Every document that makes this claim, with page or section.",
+        "items": { "type": "string" }
+      },
+      "type": {
+        "enum": ["name", "date", "amount", "count", "title_or_position", "degree", "authorship_or_role", "publication_detail", "funding", "use_by_others", "membership", "review_service", "other"]
+      },
+      "fact_date": { "type": "string", "description": "When the claimed fact happened or became true." },
+      "evidence": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "required": ["ref"],
+          "properties": {
+            "ref": { "type": "string", "description": "Path under workspace/inbox, or URL." },
+            "location": { "type": "string" },
+            "quote": { "type": "string", "description": "The words in the evidence that support the claim." },
+            "fetched_on": { "type": "string", "format": "date" }
+          }
+        }
+      },
+      "status": { "enum": ["supported", "partially_supported", "unsupported", "conflict"] },
+      "note": { "type": "string", "description": "For conflict: both versions quoted. For partial: what is missing." }
+    }
+  }
+}

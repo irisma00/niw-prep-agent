@@ -1,0 +1,898 @@
+# EB-2 NIW document checklist
+#
+# Each item is a yes/no question about the applicant's paperwork. None of them
+# asks whether the case is good; that is for an attorney.
+#
+# kind:
+#   presence    a document exists and shows what the item names
+#   crosscheck  two or more sources are compared (documents, public records)
+#   attorney    a narrative document or legal choice; checked for existence and
+#               signature only, and always added to attorney-questions.md
+#
+# source: keys refer to knowledge/sources.md. "practice" means the item comes
+# from problems seen in real filings and requests for evidence, not from a rule.
+#
+# "Filing date" means meta.planned_filing_date in profile.json.
+#
+# Format note: scripts/check_done.py reads the "- id:" and "group:" lines, so
+# keep one item per "- id:" block with "group:" directly beneath it.
+
+# ---------------------------------------------------------------- identity ---
+
+- id: ID-01
+  group: identity
+  kind: presence
+  check: Is there a legible copy of the passport biographic page?
+  applies_when: always
+  pass_when: A passport copy is in the inbox and the name can be read from it.
+  verify: Read the file. Record the name exactly as printed and the expiry date. Do not record the passport number.
+  on_fail: Ask the user to scan the biographic page.
+  source: practice
+
+- id: ID-02
+  group: identity
+  kind: presence
+  check: Is the most recent I-94 record on file?
+  applies_when: The user is in the United States.
+  pass_when: An I-94 printout is in the inbox.
+  verify: Read the file. Record the name as printed. Do not record the I-94 number.
+  on_fail: The user can download it from the CBP I-94 website.
+  source: practice
+
+- id: ID-03
+  group: identity
+  kind: crosscheck
+  check: Does the name on every diploma and transcript match the passport?
+  applies_when: always
+  pass_when: Every diploma and transcript on file prints the name exactly as the passport does.
+  verify: Compare names.legal_name with education[].name_on_diploma and the transcript names, character by character. Name order, missing middle names, initials, hyphens and different romanizations all count as differences.
+  on_fail: Quote each differing form with its file and add it to names.variants. The name statement then has to cover every one of them (ID-06, ID-07).
+  source: practice
+
+- id: ID-04
+  group: identity
+  kind: crosscheck
+  check: Does the name printed on every publication and patent match the passport?
+  applies_when: The user has publications or patents.
+  pass_when: Every publication and patent on file prints the name exactly as the passport does.
+  verify: Compare works[].applicant_name_as_printed with the legal name. English names and abbreviated given names are the common cases.
+  on_fail: Quote each differing form with its file and add it to names.variants. The name statement then has to cover every one of them (ID-06, ID-07).
+  source: practice
+
+- id: ID-05
+  group: identity
+  kind: crosscheck
+  check: Does the name on award letters, review emails, memberships and recommendation letters match the passport?
+  applies_when: always
+  pass_when: Every such document on file prints the name exactly as the passport does.
+  verify: Compare the name in each such file with the legal name.
+  on_fail: Quote each differing form with its file and add it to names.variants. The name statement then has to cover every one of them (ID-06, ID-07).
+  source: practice
+
+- id: ID-06
+  group: identity
+  kind: presence
+  check: If the user's name appears in more than one form, is there a signed statement explaining the variants?
+  applies_when: names.variants contains at least one name that differs from the legal name.
+  pass_when: A name statement or affidavit signed by the user is in the inbox.
+  verify: Look for a file of type name_affidavit.
+  on_fail: Tell the user that nothing on file ties the names together and that an attorney can advise on the form of a name statement (see S-NAMES). Add to attorney-questions.md.
+  source: S-NAMES
+
+- id: ID-07
+  group: identity
+  kind: crosscheck
+  check: Does the name statement list every variant found in the documents?
+  applies_when: A name statement exists.
+  pass_when: Every entry in names.variants appears in the statement.
+  verify: Compare the statement's list with names.variants.
+  on_fail: List the variants that are missing from the statement.
+  source: practice
+
+- id: ID-08
+  group: identity
+  kind: crosscheck
+  check: Is the name statement signed, fully dated, and made under penalty of perjury?
+  applies_when: A name statement exists.
+  pass_when: It carries a signature, a complete unambiguous date (day, month spelled out or clearly formatted, year), and a declaration under penalty of perjury.
+  verify: Read the statement. Compare its closing words with the form of declaration quoted in S-DECLARATION.
+  on_fail: Report which of the three is missing. Whether the statement must be redone or notarized is an attorney question.
+  source: S-DECLARATION
+
+- id: ID-09
+  group: identity
+  kind: crosscheck
+  check: Is the user's name written identically on every form?
+  applies_when: Completed forms are in the inbox.
+  pass_when: The name on each form matches the passport exactly.
+  verify: Compare forms with names.legal_name.
+  on_fail: Quote each differing form.
+  source: S-INCONSISTENCY
+
+- id: ID-10
+  group: identity
+  kind: crosscheck
+  check: Is the passport valid on the filing date?
+  applies_when: always
+  pass_when: The expiry date printed in the passport is later than the filing date.
+  verify: Compare identity_documents[].expires with the filing date. If the passport expires within six months after the filing date, say so in the note.
+  on_fail: Tell the user the expiry date. Their country's consulate renews passports. Whether an expired or soon-to-expire passport affects the filing is an attorney question; add it.
+  source: practice
+
+- id: ID-11
+  group: identity
+  kind: presence
+  check: If the user has ever had a U.S. work permit (for example for OPT), is a copy of each card on file?
+  applies_when: The user says they have held an Employment Authorization Document, including for OPT or STEM OPT.
+  pass_when: A copy of the front and back of each card is in the inbox, and the name on each matches the passport or is listed in names.variants.
+  verify: Ask which statuses the user has held, then match files of type ead. Record the name as printed and the validity dates. Do not record the card number or the A-number.
+  on_fail: List the cards not on file. If a card is lost, add to attorney-questions.md.
+  source: practice
+
+- id: ID-12
+  group: identity
+  kind: presence
+  check: Are the documents for each U.S. status the user has held on file?
+  applies_when: The user is in, or has previously lived in, the United States.
+  pass_when: For each status the user names (student, exchange visitor, work visa and so on), the matching document is in the inbox, such as Form I-20, Form DS-2019 or an approval notice.
+  verify: Ask for the status history in the interview, then match files of type status_document. Record names and dates only.
+  on_fail: List the statuses without a document. The school's international office reissues I-20s; the sponsor reissues DS-2019s.
+  source: practice
+
+# --------------------------------------------------------------- education ---
+
+- id: ED-01
+  group: education
+  kind: presence
+  check: Is there a diploma or degree certificate for every degree the user lists?
+  applies_when: always
+  pass_when: Each completed degree in the CV has a diploma file showing the user's name, the institution, the degree and the date awarded.
+  verify: Match education[] against CV entries. Read each diploma for the four facts.
+  on_fail: Name the degree without a diploma. The university registrar issues replacements or certificates of completion.
+  source: S-ADV-DEGREE
+
+- id: ED-02
+  group: education
+  kind: presence
+  check: Is there an official academic record (transcript) for every degree?
+  applies_when: always
+  pass_when: Each completed degree has a transcript, diploma supplement or registrar's letter in the inbox.
+  verify: Match transcript files to education[].
+  on_fail: Name the degree without a record. The registrar issues official transcripts.
+  source: S-ADV-DEGREE
+
+- id: ED-03
+  group: education
+  kind: crosscheck
+  check: Is every transcript an official one?
+  applies_when: A transcript exists.
+  pass_when: No transcript is marked "unofficial", "student copy", "advising copy" or similar.
+  verify: Search each transcript's text and watermark.
+  on_fail: Ask the registrar for an official transcript.
+  source: S-ADV-DEGREE
+
+- id: ED-04
+  group: education
+  kind: crosscheck
+  check: Does each transcript show the degree, the field, the dates of attendance and the date the degree was awarded?
+  applies_when: A transcript exists.
+  pass_when: All four facts are printed on the record, and the record was issued on or after the award date.
+  verify: Read each transcript. A transcript printed before graduation usually lacks the award date.
+  on_fail: Say which fact is missing. Ask the registrar for a transcript issued after the degree was awarded, or a letter stating the missing fact.
+  source: practice
+
+- id: ED-05
+  group: education
+  kind: crosscheck
+  check: Do the diploma, the transcript and the CV agree on the degree name, the field and the date?
+  applies_when: always
+  pass_when: The three match for every degree.
+  verify: Compare the three sources field by field. Watch for "Computer Science" versus "Computer Engineering", and month or year differences.
+  on_fail: Quote the differing versions. The diploma is the primary document; the CV should match it.
+  source: practice
+
+- id: ED-06
+  group: education
+  kind: crosscheck
+  check: Was every degree the documents rely on awarded on or before the filing date?
+  applies_when: always
+  pass_when: Every degree mentioned in the CV or a narrative document as held has a conferral date on or before the filing date. Degrees in progress are described as in progress.
+  verify: Compare education[].conferral_date with the filing date. Flag any degree expected but not yet awarded.
+  on_fail: Name the degree and both dates. Add to attorney-questions.md.
+  source: S-FILING-DATE
+
+- id: ED-07
+  group: education
+  kind: presence
+  check: Does every diploma and transcript not in English have a full English translation with a translator's certification?
+  applies_when: A diploma or transcript is in a language other than English.
+  pass_when: A complete translation is on file with the translator's signed certification that it is complete and accurate and that the translator is competent to translate from that language into English. The certification shows the translator's signature, printed name, date and contact details.
+  verify: Check for the translation, then read the certification for each of the seven elements listed in S-TRANSLATION.
+  on_fail: Name the document and say which is missing, the translation or which element of the certification.
+  source: S-TRANSLATION
+
+- id: ED-08
+  group: education
+  kind: presence
+  check: Is there a credential evaluation for every degree earned outside the United States?
+  applies_when: A degree was awarded by an institution outside the United States.
+  pass_when: A credential evaluation from an evaluation service is in the inbox for that degree.
+  verify: Look for files of type credential_evaluation.
+  on_fail: Name the degree. Whether an evaluation is needed for this degree, and from whom, is an attorney question; add it.
+  source: S-FOREIGN-DEGREE
+
+- id: ED-09
+  group: education
+  kind: crosscheck
+  check: Does the credential evaluation match the diploma and transcript, and state a U.S. equivalent?
+  applies_when: A credential evaluation exists.
+  pass_when: The evaluation's name, institution, degree and dates match the diploma and transcript, and it states which U.S. degree the foreign degree is equivalent to.
+  verify: Compare the evaluation with the diploma and transcript. Quote the equivalency sentence in the note.
+  on_fail: Quote the differences. The evaluation service can correct factual errors.
+  source: practice
+
+- id: ED-10
+  group: education
+  kind: presence
+  check: If the highest degree is a bachelor's, are there employer letters covering the work experience since then?
+  applies_when: The user holds no degree above a bachelor's.
+  pass_when: Letters from current or former employers are on file. Each shows the writer's name, address and title, the user's job title, the start and end dates, and a specific description of the duties performed.
+  verify: Match employment[] against letter files.
+  on_fail: List employers without a letter, and letters missing one of those elements. Add to attorney-questions.md, because how experience is counted is a legal question.
+  source: S-ADV-DEGREE
+
+- id: ED-11
+  group: education
+  kind: crosscheck
+  check: Do the employment dates in the letters match the CV?
+  applies_when: Employment letters exist.
+  pass_when: Start dates, end dates and titles agree between each letter and the CV.
+  verify: Compare. Report the total months of post-bachelor's work the letters document, without judging it.
+  on_fail: Quote the differing dates.
+  source: practice
+
+- id: ED-12
+  group: education
+  kind: attorney
+  check: Has an attorney confirmed which EB-2 basis the petition will use?
+  applies_when: always
+  pass_when: The user states that an attorney has confirmed the basis.
+  verify: Ask the user. Do not suggest a basis.
+  on_fail: Add to attorney-questions.md, "Which EB-2 basis fits my record?"
+  source: S-EB2
+
+- id: ED-13
+  group: education
+  kind: presence
+  check: If the user's occupation requires a license, is a copy on file?
+  applies_when: The user says their occupation requires a license or certification to practice (for example medicine).
+  pass_when: A copy of the current license is in the inbox.
+  verify: Ask the user; look for the file.
+  on_fail: Add to attorney-questions.md.
+  source: S-EB2
+
+# ------------------------------------------------------ awards and funding ---
+
+- id: FN-01
+  group: funding
+  kind: crosscheck
+  check: Is the list of awards, scholarships, fellowships, grants and funded positions complete?
+  applies_when: always
+  pass_when: awards_and_funding[] includes every item from the CV, every item the user named in the interview, and every funder named in the acknowledgments of the user's papers.
+  verify: Merge the three lists. Items that appear in a paper's acknowledgments but not in the CV are the ones people forget.
+  on_fail: List what was added and where it was found.
+  source: practice
+
+- id: FN-02
+  group: funding
+  kind: presence
+  check: Is there a document for every award and funding item?
+  applies_when: awards_and_funding[] is not empty.
+  pass_when: Each item has an award letter, notification email, certificate or official listing on file.
+  verify: Match proof_file for each item.
+  on_fail: Name the item. The office that administered it can issue a verification letter stating the recipient, the amount and the date.
+  source: S-PM-NIW
+
+- id: FN-03
+  group: funding
+  kind: crosscheck
+  check: Has the original source of the money been traced for every item?
+  applies_when: awards_and_funding[] is not empty.
+  pass_when: Every item has a funder_type other than "unknown", with the source that showed it.
+  verify: Follow spec/03-lookups.md section 3a. Read paper acknowledgments, the program's page, and the federal award databases in knowledge/funding-lookup.md.
+  on_fail: Name the item and what was tried. The administering office or the user's supervisor can say where the money came from.
+  source: practice
+
+- id: FN-04
+  group: funding
+  kind: presence
+  check: Where an item traces back to a government agency, is that link shown by a document?
+  applies_when: Any item has funder_type federal, state or foreign_government.
+  pass_when: A document on file states the link, such as an award letter naming the agency, a letter from the administering office, or a published acknowledgment with the grant number.
+  verify: Read the proof for the agency's name or the grant number. A web page you found is a lead, not the proof.
+  on_fail: Name the item, the agency and the source of the lead. Add to attorney-questions.md, "Should this be presented as government funding, and what proof is needed?"
+  source: S-PM-NIW
+
+- id: FN-05
+  group: funding
+  kind: crosscheck
+  check: Does each document describe the user's role in the funding the way the public record does?
+  applies_when: awards_and_funding[] is not empty.
+  pass_when: Where the CV or a narrative document says the user received or won an award, the award letter or public record names the user as recipient. Where the record names someone else, such as a supervisor as principal investigator, the documents describe the user's actual role.
+  verify: Compare named_recipient with the wording of each claim in the ledger.
+  on_fail: Quote the claim and the public record side by side.
+  source: practice
+
+- id: FN-06
+  group: funding
+  kind: crosscheck
+  check: Are the amount and date of each item the same in every document?
+  applies_when: awards_and_funding[] is not empty.
+  pass_when: Each item's amount and date agree across the CV, letters, narrative documents and proof.
+  verify: Compare ledger rows of type amount and date.
+  on_fail: Quote each version with its file.
+  source: practice
+
+- id: FN-07
+  group: funding
+  kind: crosscheck
+  check: Is the funding source of each research position known?
+  applies_when: The user has held a research assistantship, postdoctoral position or other grant-funded post.
+  pass_when: employment[].paid_from is recorded for each such position, with its source (appointment letter, supervisor's confirmation, grant acknowledgment).
+  verify: Check appointment letters and paper acknowledgments; otherwise ask the user to ask the supervisor for the grant number.
+  on_fail: Name the position. The supervisor or department can confirm the funding source.
+  source: practice
+
+- id: FN-08
+  group: funding
+  kind: presence
+  check: For each competitive award or honor, is there a document describing how recipients are chosen?
+  applies_when: The user has awards, prizes or honors.
+  pass_when: The awarding body's published description is saved for each, covering who can compete, how recipients are selected, and how many are given.
+  verify: Look for selection_criteria_file; otherwise find the awarding body's page.
+  on_fail: Give the URL of the page if found, and ask the user to save a dated PDF.
+  source: practice
+
+- id: FN-09
+  group: funding
+  kind: crosscheck
+  check: Was each item awarded on or before the filing date?
+  applies_when: awards_and_funding[] is not empty.
+  pass_when: Every item's date is on or before the filing date, or the item is clearly marked as later.
+  verify: Compare dates.
+  on_fail: List the later items.
+  source: S-FILING-DATE
+
+# ------------------------------------------------ publications & citations ---
+
+- id: PB-01
+  group: publications
+  kind: crosscheck
+  check: Does the CV's publication list match the publishers' records?
+  applies_when: The user has publications.
+  pass_when: Title, venue, year and author order of each work agree between the CV and the publisher's page.
+  verify: Look up each work by title or DOI.
+  on_fail: Quote the differences.
+  source: practice
+
+- id: PB-02
+  group: publications
+  kind: presence
+  check: Is there a copy of every publication and patent, showing the user's name, the venue and the date?
+  applies_when: The user has publications or patents.
+  pass_when: Each work in works[] has a file in which the author list, venue name and year are visible.
+  verify: Match files to works[]. If the venue or year is not printed on the paper, a saved copy of the publisher's page is needed too.
+  on_fail: Name the missing works.
+  source: practice
+
+- id: PB-03
+  group: publications
+  kind: crosscheck
+  check: Is each work described as what it is?
+  applies_when: The user has publications.
+  pass_when: No preprint, abstract, poster, workshop paper or thesis is called a peer-reviewed article in the CV, a letter or an exhibit list.
+  verify: Compare works[].type and peer_reviewed (from the venue's page) with how each document describes the work.
+  on_fail: Quote the description and state what the venue's page shows.
+  source: practice
+
+- id: PB-04
+  group: publications
+  kind: crosscheck
+  check: Was every work public on or before the filing date?
+  applies_when: The user has publications.
+  pass_when: Each work's date_first_public is on or before the filing date, or the work is clearly marked as later or forthcoming.
+  verify: Use the earliest verifiable public date (preprint server record, online-first date, conference date).
+  on_fail: List the later works.
+  source: S-FILING-DATE
+
+- id: PB-05
+  group: publications
+  kind: crosscheck
+  check: Is each work given the same date and venue wherever it is mentioned?
+  applies_when: The user has publications.
+  pass_when: No work appears with different years, venues or statuses (accepted, published, preprint) in different documents.
+  verify: Compare ledger rows of type publication_detail. Preprint date versus proceedings date is the usual cause.
+  on_fail: Quote each version. If an earlier public date exists, name the record that proves it (preprint listing, acceptance email).
+  source: practice
+
+- id: PB-06
+  group: publications
+  kind: presence
+  check: Is there a dated citation record printed directly from the source?
+  applies_when: The user has publications.
+  pass_when: A PDF of the citation profile (for example Google Scholar) printed from the site itself, with the date visible, is on file.
+  verify: Look for a file of type citation_record and its date.
+  on_fail: Give the profile URL if found, or tell the user how to create a profile, and ask for a dated PDF.
+  source: S-PM-NIW
+
+- id: PB-07
+  group: publications
+  kind: crosscheck
+  check: Do the citation numbers stated in the documents match the citation record?
+  applies_when: Any document states a citation count.
+  pass_when: Every stated count equals the count in the saved record of the same date.
+  verify: Compare ledger rows of type count with citation_record.
+  on_fail: Quote the stated number, the recorded number and both dates.
+  source: practice
+
+- id: PB-08
+  group: publications
+  kind: presence
+  check: Is there a copy of each paper that cites the user's work and that the documents rely on?
+  applies_when: A letter or narrative document names specific works that cite the user, or the user says they intend to rely on specific citing works.
+  pass_when: For each, the first page, the pages where the user's work is cited, and the reference-list entry are on file.
+  verify: Match citing_works[].discussed_in_narrative against files.
+  on_fail: List the missing citing works.
+  source: practice
+
+- id: PB-09
+  group: publications
+  kind: crosscheck
+  check: Does each named citing work say what the documents say it says?
+  applies_when: A letter or narrative document describes how a specific work used or cited the user's work.
+  pass_when: The citing work's text supports the description, it cites the user's work in its reference list, and its date and any shared authors are recorded.
+  verify: Read the citing passage. Record whether any author of the citing work has co-authored with the user, and whether it was published before the filing date.
+  on_fail: Quote the description and the citing passage side by side.
+  source: practice
+
+- id: PB-10
+  group: publications
+  kind: crosscheck
+  check: Where a document describes the user's specific role in a multi-author work, does something independent show that role?
+  applies_when: A document claims a specific contribution to a work on which the user is not the sole author.
+  pass_when: The role is shown by the paper's own author-contribution statement, or by a signed statement from a co-author or supervisor.
+  verify: Look for a contribution section in the paper and for co-author letters.
+  on_fail: Name the work and the claimed role. A co-author or supervisor can confirm it in writing.
+  source: practice
+
+- id: PB-11
+  group: publications
+  kind: presence
+  check: Do publications and citing works not in English have certified translations of the relevant pages?
+  applies_when: A publication or citing work on file is not in English.
+  pass_when: A translation of the title, authors, publication details and relied-on passages is on file with a translator's certification.
+  verify: As ED-07.
+  on_fail: Name the document.
+  source: S-TRANSLATION
+
+- id: PB-12
+  group: publications
+  kind: presence
+  check: Is there a copy of every patent and patent application the user lists?
+  applies_when: The user lists patents or patent applications.
+  pass_when: For each, a copy is on file showing the user as an inventor, the patent or application number, and the filing date and grant date.
+  verify: Match works[] of type patent with files.
+  on_fail: List the ones not on file. The patent office's public search provides copies.
+  source: S-PM-NIW
+
+- id: PB-13
+  group: publications
+  kind: crosscheck
+  check: Is each patent described as what the patent office record shows?
+  applies_when: The user lists patents or patent applications.
+  pass_when: The status (granted, pending, provisional, abandoned), the inventors and the owner in the CV and other documents match the patent office's public record.
+  verify: Look up each number in the issuing patent office's public search. A pending or provisional application described as a "patent" does not pass.
+  on_fail: Quote the description and the record.
+  source: practice
+
+# ----------------------------------------------------------- use by others ---
+
+- id: US-01
+  group: use_by_others
+  kind: presence
+  check: Is each claim that someone else uses the user's work backed by a document from or about that party?
+  applies_when: Any document claims adoption, deployment or use by a company, lab, hospital, course, agency or other third party.
+  pass_when: Each such claim has a letter from the party, an agreement, the party's own publication or public page, or dated records.
+  verify: Match use_by_others[] and ledger rows of type use_by_others with files.
+  on_fail: Name the claim. Someone at that organization with first-hand knowledge can confirm it in writing.
+  source: S-PM-NIW
+
+- id: US-02
+  group: use_by_others
+  kind: crosscheck
+  check: Does the supporting document name the user's work specifically?
+  applies_when: US-01 applies.
+  pass_when: The document identifies the user's system, dataset, method or paper by name or citation. A document that describes a related project without naming it does not pass.
+  verify: Search the document for the name of the work and for a citation to it.
+  on_fail: Quote the claim and say what the document does and does not mention.
+  source: practice
+
+- id: US-03
+  group: use_by_others
+  kind: crosscheck
+  check: Does a dated record show the use had begun on or before the filing date?
+  applies_when: US-01 applies.
+  pass_when: A dated document (email, agreement, log, publication) shows the use started on or before the filing date.
+  verify: Find the earliest dated record for each use.
+  on_fail: Name the use and the earliest date found.
+  source: S-FILING-DATE
+
+- id: US-04
+  group: use_by_others
+  kind: crosscheck
+  check: Is every usage number backed by a dated record and stated the same everywhere?
+  applies_when: Any document states numbers of users, students, downloads, stars, deployments, courses or similar.
+  pass_when: Each number has a dated source (log export, dashboard screenshot, enrollment record) and is identical in every document that states it.
+  verify: Compare ledger rows of type count.
+  on_fail: Quote each version, and name the number without a source.
+  source: practice
+
+- id: US-05
+  group: use_by_others
+  kind: crosscheck
+  check: Does every web link used as evidence still work, and is a dated copy saved?
+  applies_when: Any document cites a URL as evidence.
+  pass_when: Each URL resolves to the content described, and a dated PDF or screenshot of it is in the inbox.
+  verify: Fetch each URL. Record redirects, renamed repositories and removed pages.
+  on_fail: List dead or redirected links and links without a saved copy.
+  source: practice
+
+# ------------------------------------------------- recommendation letters ---
+
+- id: RC-01
+  group: recommenders
+  kind: presence
+  check: Is there a signed letter from each recommender?
+  applies_when: The user has named recommenders.
+  pass_when: Each recommender has a letter on file with a signature.
+  verify: Match recommenders[] with letter files.
+  on_fail: List recommenders whose letters are missing or unsigned.
+  source: S-PM-NIW
+
+- id: RC-02
+  group: recommenders
+  kind: crosscheck
+  check: Is each letter dated and on the signer's letterhead?
+  applies_when: A letter exists.
+  pass_when: Each letter shows a date, the signer's organization letterhead, and the signer's name, title and contact details.
+  verify: Read each letter.
+  on_fail: Say what each letter lacks.
+  source: practice
+
+- id: RC-03
+  group: recommenders
+  kind: presence
+  check: Is each recommender's CV or biography on file?
+  applies_when: A letter exists.
+  pass_when: Each recommender has a CV, or a biography page from their organization's website, on file.
+  verify: Match cv_file.
+  on_fail: List recommenders without one, with the URL of their public biography if found.
+  source: S-PM-NIW
+
+- id: RC-04
+  group: recommenders
+  kind: crosscheck
+  check: Are each recommender's name, title and organization stated correctly everywhere?
+  applies_when: The user has named recommenders.
+  pass_when: The title and organization in the letter, in any exhibit list and in narrative documents match the recommender's current public page.
+  verify: Compare title_in_letter with title_found. Check "Dr." against whether the person holds a doctorate, and rank (assistant, associate, full).
+  on_fail: Quote the title used and the title found, with the URL.
+  source: practice
+
+- id: RC-05
+  group: recommenders
+  kind: crosscheck
+  check: Is each recommender's relationship to the user described consistently with the public record?
+  applies_when: The user has named recommenders.
+  pass_when: A recommender described as independent has no connection in relationships_found, or each connection found is disclosed in the letter. A recommender described as a collaborator or supervisor is shown as one by the record.
+  verify: Follow spec/03-lookups.md section 3c. Look for co-authorship, shared institution, shared grants, committee membership, and internships or jobs at the recommender's organization, for the user and for the user's close collaborators.
+  on_fail: List each connection found with its source. Whether the letter can still be called independent is an attorney question; add it.
+  source: practice
+
+- id: RC-06
+  group: recommenders
+  kind: crosscheck
+  check: Do the facts each letter states about the user match the user's documents?
+  applies_when: A letter exists.
+  pass_when: Degrees, dates, positions, paper titles, venues, amounts and counts in each letter agree with the profile.
+  verify: Each checkable fact in a letter is a ledger row. Compare.
+  on_fail: Quote the letter and the document that differs.
+  source: practice
+
+- id: RC-07
+  group: recommenders
+  kind: crosscheck
+  check: Do the letters agree with one another on the facts?
+  applies_when: Two or more letters exist.
+  pass_when: No two letters state different values for the same fact.
+  verify: Compare ledger rows across letters.
+  on_fail: Quote both letters.
+  source: practice
+
+- id: RC-08
+  group: recommenders
+  kind: crosscheck
+  check: Is each letter free of passages copied from another letter?
+  applies_when: Two or more letters exist.
+  pass_when: No sentence of 12 words or more appears in two letters, apart from quoted titles.
+  verify: Compare the letters' text for shared sentences.
+  on_fail: List the shared passages and the letters they appear in, for the attorney. Do not suggest rewording.
+  source: practice
+
+- id: RC-09
+  group: recommenders
+  kind: attorney
+  check: Has an attorney reviewed who the recommenders are and what the letters say?
+  applies_when: always
+  pass_when: The user states that an attorney has reviewed the recommender list and the letters.
+  verify: Ask the user. Do not comment on the choice of recommenders or on letter content.
+  on_fail: Add to attorney-questions.md.
+  source: S-PM-NIW
+
+# -------------------------------------------------- service and recognition ---
+
+- id: SV-01
+  group: service
+  kind: presence
+  check: Is there evidence for the peer-review work the user claims?
+  applies_when: The user claims reviewing for journals or conferences.
+  pass_when: For each venue claimed, a reviewer certificate, an editor's or chair's email, or a "reviews completed" page from the venue's system shows the user's name and that the review was done.
+  verify: Ask how many reviews the user has done and for which venues, then match peer_review[] with files.
+  on_fail: List venues without evidence. The editor or program chair can confirm.
+  source: practice
+
+- id: SV-02
+  group: service
+  kind: crosscheck
+  check: Does the number of reviews claimed equal the number the evidence shows?
+  applies_when: Any document states a number of reviews.
+  pass_when: The count in each document equals the number of distinct reviews evidenced, with duplicates (an email and a web page for the same review) counted once.
+  verify: Count distinct reviews in the evidence.
+  on_fail: State both numbers.
+  source: practice
+
+- id: SV-03
+  group: service
+  kind: presence
+  check: Is each claimed membership shown by a document, with the organization's admission requirements?
+  applies_when: The user claims membership of a professional association.
+  pass_when: A certificate or confirmation naming the user and the membership grade is on file, with a saved copy of the organization's page stating what that grade requires and the date membership began.
+  verify: Match memberships[] with files.
+  on_fail: Name what is missing, with the organization's URL if found.
+  source: S-EB2
+
+- id: SV-04
+  group: service
+  kind: presence
+  check: Is each piece of media coverage on file, and does it name the user or the user's work?
+  applies_when: The user claims media coverage.
+  pass_when: A copy showing the outlet, the date, and the user's name or a specific reference to their work is on file.
+  verify: Read each item.
+  on_fail: Name items that do not mention the user or the work.
+  source: S-PM-NIW
+
+- id: SV-05
+  group: service
+  kind: presence
+  check: Is each claimed talk or presentation shown by a program or confirmation?
+  applies_when: The user claims conference talks or invited presentations.
+  pass_when: A program, schedule or organiser's confirmation listing the user is on file for each.
+  verify: Match presentations[] with files.
+  on_fail: List talks without evidence.
+  source: practice
+
+# ------------------------------------------------- CV and narrative documents ---
+
+- id: NR-01
+  group: narrative
+  kind: presence
+  check: Is the user's own CV on file?
+  applies_when: always
+  pass_when: A CV for the user is in the inbox.
+  verify: Look for a file of type cv.
+  on_fail: Ask the user for their CV.
+  source: practice
+
+- id: NR-02
+  group: narrative
+  kind: crosscheck
+  check: Is every entry in the CV backed by a document?
+  applies_when: A CV exists.
+  pass_when: Every ledger row that comes from the CV is "supported".
+  verify: Review the ledger.
+  on_fail: List the unsupported entries.
+  source: practice
+
+- id: NR-03
+  group: narrative
+  kind: attorney
+  check: Is there a signed and dated statement by the user about their planned work in the United States?
+  applies_when: always
+  pass_when: A personal statement or proposed-endeavor statement is on file, signed and dated.
+  verify: Look for the file, the signature and the date. Do not assess or comment on its content.
+  on_fail: Tell the user that such a statement is commonly included and that an attorney should advise on and review it. Add to attorney-questions.md.
+  source: S-PM-NIW
+
+- id: NR-04
+  group: narrative
+  kind: attorney
+  check: Is there a petition (cover) letter with a list of exhibits?
+  applies_when: always
+  pass_when: A petition letter with an exhibit list is on file.
+  verify: Look for the file. Do not assess or comment on its content.
+  on_fail: Tell the user that this is the document an attorney normally drafts or reviews. Add to attorney-questions.md.
+  source: practice
+
+- id: NR-05
+  group: narrative
+  kind: crosscheck
+  check: Does the exhibit list match the files one to one?
+  applies_when: An exhibit list exists.
+  pass_when: Every exhibit listed has a file, every evidence file is listed, and each exhibit's title describes the file accurately (author, title, venue, year, type).
+  verify: Compare the list with the inbox.
+  on_fail: List exhibits without files, files not listed, and inaccurate titles.
+  source: practice
+
+- id: NR-06
+  group: narrative
+  kind: crosscheck
+  check: Is every checkable fact in the statements and the petition letter backed by a document that says that specific thing?
+  applies_when: A narrative document exists.
+  pass_when: No ledger row from a narrative document is "unsupported", "partially_supported" or "conflict".
+  verify: Review the ledger. Read the cited exhibit for the specific claim, not only its topic.
+  on_fail: List each claim with what the cited document does and does not say.
+  source: practice
+
+- id: NR-07
+  group: narrative
+  kind: crosscheck
+  check: Are all numbers, dates and titles the same across every document?
+  applies_when: Two or more documents state the same fact.
+  pass_when: No ledger row has status "conflict".
+  verify: Review the ledger.
+  on_fail: Quote each conflicting version with its file.
+  source: S-INCONSISTENCY
+
+- id: NR-08
+  group: narrative
+  kind: crosscheck
+  check: Did every fact the documents rely on exist on or before the filing date?
+  applies_when: always
+  pass_when: No ledger row has a fact_date after the filing date, unless the document itself labels it as later.
+  verify: Compare fact_date with the filing date for every row.
+  on_fail: List the later facts. Add to attorney-questions.md.
+  source: S-FILING-DATE
+
+- id: NR-09
+  group: narrative
+  kind: crosscheck
+  check: Is every outside source quoted in the documents on file, in the version quoted?
+  applies_when: A narrative document cites reports, government lists, statistics or articles.
+  pass_when: Each cited source is in the inbox, the quoted words or figures appear in it, and its date matches the citation.
+  verify: Find each quotation in its source. For documents that are reissued, such as the government's list of critical and emerging technologies, compare the edition cited with the current one in S-CET or on the issuing body's page.
+  on_fail: List sources that are missing, misquoted or superseded.
+  source: practice
+
+- id: NR-10
+  group: narrative
+  kind: crosscheck
+  check: Is the CV up to date?
+  applies_when: A CV exists.
+  pass_when: The CV shows the user's current position, every degree awarded, and every publication, patent and award found in the inbox and the lookups, and nothing in it is dated later than the CV itself.
+  verify: Compare the CV with the profile. List anything found elsewhere that the CV lacks, and note the date on the CV if it has one.
+  on_fail: List what the CV is missing or has out of date.
+  source: practice
+
+# ------------------------------------------------------------ forms and fees ---
+
+- id: FM-01
+  group: forms
+  kind: presence
+  check: Does the user have each form that the current I-140 instructions name for this kind of petition?
+  applies_when: always
+  pass_when: Each form listed in S-I140-INSTR is on file, or the user confirms their attorney is preparing it.
+  verify: Read S-I140-INSTR, re-fetching the USCIS pages if the entry is more than 90 days old. Show the user the list and the links. The sources disagree on the labor-certification form; report that as it stands in knowledge/sources.md and add it to attorney-questions.md. Do not fill in forms.
+  on_fail: List the forms not yet on file.
+  source: S-I140-INSTR
+
+- id: FM-02
+  group: forms
+  kind: crosscheck
+  check: Is each form the edition USCIS currently accepts?
+  applies_when: Completed forms are in the inbox.
+  pass_when: The edition date printed at the bottom of each form matches the edition listed on that form's USCIS page today.
+  verify: Fetch each form's USCIS page and compare.
+  on_fail: Name the form, the edition on file and the current edition.
+  source: S-I140-INSTR
+
+- id: FM-03
+  group: forms
+  kind: crosscheck
+  check: Is each form signed, with a real signature, where a signature is required?
+  applies_when: Completed forms are in the inbox.
+  pass_when: Every signature block meant for the user is signed and dated, and the user confirms each signature was written on the form itself (a scan or photocopy of that page is fine). A picture of a signature pasted onto the form does not pass.
+  verify: Read each form, then ask the user how each was signed. See S-SIGNATURE.
+  on_fail: Name the form and page, and what is wrong.
+  source: S-SIGNATURE
+
+- id: FM-04
+  group: forms
+  kind: crosscheck
+  check: Has the user been shown the fees on the USCIS fee page as it stands today?
+  applies_when: always
+  pass_when: The report gives the current fees from the USCIS page, fetched within the last 30 days, with the link.
+  verify: Fetch the fee page named in S-FEES. Do not rely on the figures stored in this repository without re-checking.
+  on_fail: If the page cannot be fetched, give the link and tell the user to check it.
+  source: S-FEES
+
+- id: FM-05
+  group: forms
+  kind: attorney
+  check: Has an attorney confirmed where and how to file, and whether to request premium processing?
+  applies_when: always
+  pass_when: The user states that an attorney has confirmed these.
+  verify: Ask the user.
+  on_fail: Add to attorney-questions.md.
+  source: S-I140-INSTR
+
+# ----------------------------------------------------------------- package ---
+
+- id: PK-01
+  group: package
+  kind: crosscheck
+  check: Is every document a complete, legible copy?
+  applies_when: always
+  pass_when: No file is cut off, missing pages, too blurred to read, or password-protected.
+  verify: Open each file. Compare page counts with what the document's own numbering implies.
+  on_fail: List the files and the problem.
+  source: S-COPIES
+
+- id: PK-02
+  group: package
+  kind: presence
+  check: Does every document in a language other than English have a certified English translation?
+  applies_when: Any file in the inbox is not in English.
+  pass_when: Each such file has a full translation with a certification that meets ED-07.
+  verify: Sweep files_seen[].language. As ED-07.
+  on_fail: List the files.
+  source: S-TRANSLATION
+
+- id: PK-03
+  group: package
+  kind: presence
+  check: Does the user have a way to keep a complete copy of everything submitted?
+  applies_when: always
+  pass_when: The user confirms that all files are stored in one place they control.
+  verify: Ask the user.
+  on_fail: Suggest keeping the inbox folder as the master copy.
+  source: practice
+
+- id: PK-04
+  group: package
+  kind: crosscheck
+  check: Is the user's name highlighted in each publication copy?
+  applies_when: Publication copies are in the inbox.
+  pass_when: The user's name is highlighted in the author list of each article on file.
+  verify: Open each publication file and look for highlighting on the user's name. USCIS asks for this; see S-I140-PROC.
+  on_fail: List the files without highlighting.
+  source: S-I140-PROC
+
+- id: PK-05
+  group: package
+  kind: crosscheck
+  check: Does every signed document carry a date?
+  applies_when: always
+  pass_when: Each signed document in the inbox (recommendation letters, employer letters, the user's statements, the name statement, translation certifications, verification letters, forms) shows a complete date next to or near the signature.
+  verify: Go through every file that bears a signature. Quote the date as written. A date that could be read two ways, such as 3/4/26, does not pass.
+  on_fail: List the signed documents with no date or an ambiguous one.
+  source: practice
