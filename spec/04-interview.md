@@ -31,7 +31,10 @@ Skip any question the profile already answers.
 - Are any degrees still in progress? When do you expect them to be awarded?
 
 **Work history**
-- If you hold no degree above a bachelor's: which employers since your bachelor's, with dates and job titles? Can each provide a letter?
+- If you hold no degree above a bachelor's, or your documents rely on years of experience: which employers, with dates and job titles? Can each provide a letter? Was each job full-time?
+- For any two jobs with the same dates: what happened in that period? (Record the answer. ED-17.)
+- Do you own or run a company? Which records show your title or share? Has it received investment? (ED-19, FN-10.)
+- Do you hold a license or professional certification? Does your occupation require one?
 - Do you have a job or appointment now? Is there a letter from the employer that shows your title and start date? (Only if the inbox has none.)
 - Will a form list a spouse or children? (Only to know whether ID-13 applies. Do not ask for their birth dates or ID numbers.)
 - Do your documents mention an invitation or request, such as to write a chapter, advise or serve on a panel? For each: do you still have the email or letter?
@@ -54,26 +57,34 @@ This is where people most often miss evidence, because the name of an award rare
 **Recommenders**
 - Who have you asked, or do you plan to ask, for a letter? For each: how do you know them? Have you ever co-authored, shared an employer or institution, shared funding, or been supervised by them?
   (Record the facts. Do not comment on whether the person is a good choice.)
+- For each letter on file, from recommenders, employers and others: how did the signer sign it (by hand, or with a signing tool)? Did the signer send you the final signed letter themselves, and do you still have that message? (RC-11.)
 
 **Service and recognition**
 - Have you reviewed for journals or conferences? Which ones, and how many reviews for each? Do you have reviewer certificates or the thank-you emails?
 - Memberships that required selection? Media coverage of you or your work? Talks you gave?
+- Have you served as a program committee member, area chair, editor, judge, session chair or officer of a society? For each: which year, and what shows it? (SV-07.)
 
 **Earlier filings**
 - Have you filed an I-140 or any other petition or application with USCIS before? For each: what happened, and do you have a copy and the notices?
 - Has USCIS sent you a notice about this petition that asks for a reply? (If so, add it to the inbox. Black out the receipt number.)
+- Have you applied for a U.S. visa before? Did you keep a copy of each application? Did each one list the same degrees and jobs as your CV does now? (EF-07. Do not ask for the application number.)
 
 **Filing**
 - Will you file on paper or online? (For PK-06 and PK-07.)
 - How will you pay: a card from a U.S. bank, or a U.S. bank account? (Never ask for the number.)
 - Did anyone else type or complete a form for you?
+- Did you sign each form and each statement separately, by hand? (FM-03, FM-14.)
+- Does the inbox hold anything from inside an employer or client that is not public? For each: may it be shared? (PK-11.)
 - Will the mailing address on your forms stay good while the case is open? (Do not record the address.)
 - Is there any record you cannot get, such as a diploma or a letter from a past employer?
 - Have you ever held J-1 or J-2 status?
 
 **Narrative documents**
-- Do you have a personal statement or proposed-endeavor statement, a petition letter, drafts of recommendation letters? Where are they? Has an attorney seen them?
+- Do you have a personal statement or proposed-endeavor statement, a petition letter, a business plan, drafts of recommendation letters? Where are they? Has an attorney seen them?
   (Presence only. See `00-boundaries.md`.)
+
+**Outside this checklist**
+- Are you a physician who plans to file on the basis of clinical work in a shortage area or a veterans' facility? If so, say that this route has its own documents and its own rules, that this checklist does not cover them, and add "Which documents does the physician route need?" to `attorney-questions.md`. Go on with the checks that still apply (identity, education, forms, package).
 
 ## Finished when
 

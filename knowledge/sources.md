@@ -285,9 +285,19 @@ When official sources differ, S-REG-CONTROLS is the rule USCIS itself states.
 - Whether the main Form ETA-9089 is needed in addition to Appendix A and the Final Determination.
 - Whether a person's own signed statement counts as an "affidavit" that must be an original.
 
-## Patterns in published appeal decisions
+## S-APPEALS: what published appeal decisions faulted in the paperwork
 
-The Administrative Appeals Office publishes its non-precedent decisions at <https://www.uscis.gov/administrative-appeals/aao-decisions/aao-non-precedent-decisions>. These are appeals of denials, they are not precedent, and USCIS publishes no statistics on requests for evidence. In the 60 most recent decisions in the advanced-degree / waiver category (September to November 2026), these document problems recur, and each maps to checklist items:
+The Administrative Appeals Office publishes its non-precedent decisions at <https://www.uscis.gov/administrative-appeals/aao-decisions/aao-non-precedent-decisions>. Read this section with three limits in mind:
+
+- These are appeals of denials. They are not precedent. Each one decides one case.
+- They show what an officer wrote about a paper. They do not show how often it happens, and the fault was often one reason among several.
+- USCIS publishes no statistics on requests for evidence.
+
+A check that cites S-APPEALS asks whether the same thing can be seen in the user's papers. It does not state a rule. Quote these lines as "an appeal decision said", never as "USCIS requires".
+
+### First reading: 60 decisions, September to November 2026
+
+In the 60 most recent decisions in the advanced-degree / waiver category, these document problems recur:
 
 | Pattern | In the decisions' words | Checklist |
 |---|---|---|
@@ -297,4 +307,41 @@ The Administrative Appeals Office publishes its non-precedent decisions at <http
 | Claims without support | "The Petitioner submitted unsupported assertions regarding the potential prospective national impact of his proposed endeavor" | NR-06, US-01, US-02 |
 | Government funding as corroboration | "The significance of the petitioner's research in Matter of Dhanasar was also corroborated by evidence of consistent funding from government agencies for his projects." | FN-03, FN-04 |
 
-Most other grounds in those decisions concern how the proposed endeavor is argued. That is outside what this project does.
+### Second reading: 590 decisions, May 2025 to November 2026
+
+All 590 decisions in the same category were searched by keyword on 2026-12-09, and 14 were read at length. Each line below was checked by machine against the text of the decision. The text in these files comes from scans, so the lines were taken from clean passages.
+
+To open a decision, put its ID and year into this address: `https://www.uscis.gov/sites/default/files/err/B5%20-%20Members%20of%20the%20Professions%20holding%20Advanced%20Degrees%20or%20Aliens%20of%20Exceptional%20Ability/Decisions_Issued_in_<year>/<ID>B5203.pdf`. The year is the last four digits of the date in the ID.
+
+| What the decision faulted | In the decision's words | Decision | Checklist |
+|---|---|---|---|
+| A translation certificate that does not say which document it covers | "The submission of a single translation certification that does not identify the document or documents it purportedly accompanies" | JUL082026_07 | ED-07, PK-02 |
+| A certificate signed by a reviewer, not the translator | "the certifying individual was not the actual translator, but rather acted as a reviewer of another translator's work" | JAN292026_03 | ED-07 |
+| A translation that does not match its original | "The dates and employers shown in a copy of her Portuguese-language resume does not match its purported English translation." | NOV202025_05 | PK-10 |
+| An employer letter silent on full-time work | "it does not indicate whether he has worked in a full-time capacity for ten years" | NOV242025_11 | ED-16 |
+| A letter with no letterhead and no way to reach the signer | "letterhead and does not contain an email or phone number for C-Z-; therefore, the letter lacks probative value" | DEC182025_06 | RC-02 |
+| Letters of interest not on letterhead | "Notably, the letters are not on company letterhead." | OCT012025_02 | RC-02 |
+| The same wording in two employer letters | "The identical language in the submitted letters undermines their probative value." | DEC052025_03 | RC-08 |
+| The same wording across letters of intent | "because of the strikingly similar language repeated in each of the letters" | JUL062026_01 | RC-08 |
+| An opinion letter that repeats the plan | "using the same wording as the business plan" | SEP252025_04 | RC-08 |
+| Two full-time jobs in the same period | "The Petitioner has not provided further details explaining how the Beneficiary was concurrently working in two full-time jobs." | MAY282026_03 | ED-17 |
+| One signature image on several forms | "The degree of similarity indicates that the same signature image was reproduced and electronically applied to both forms rather than that the Petitioner separately signed each document." | AUG312026_02 | FM-03, FM-14 |
+| Signature images pasted onto letters | "edges that indicate they are digitally reproduced images of signatures that have been scanned from another document, copied, and pasted" | OCT022025_06 | RC-11 |
+| A signature alone on an unnumbered page | "followed by a third unnumbered page consisting of only a signature and contact information" | OCT022025_06 | RC-11 |
+| An evaluation that adds work experience to a degree | "based on a combination of his bachelor's degree in computer networks and over five years professional experience" | AUG262025_01 | ED-18 |
+| Program length read from the transcript | "the Petitioner's transcript shows that he began his studies in 2005 and completed them in 2008, a period of three years" | AUG032026_01 | ED-18 |
+| An occupation code for different work | "which corresponds to work provided by a chief executive officer" | JUN232026_02 | FM-06 |
+| A job missing from the labor-certification form | "The Petitioner also did not list such prior employment on Form ETA-9089 Appendix A: Foreign Worker Information." | OCT062026_02 | FM-15 |
+| A degree missing from an earlier visa application | "the Petitioner filed a nonimmigrant visa application (NIV) where she also did not include a Master's Degree when listing her education history" | JUL232026_04 | EF-07 |
+| Self-citations not counted | "how many citations for either article were self-citations by him or his coauthors" | DEC172025_02 | PB-14 |
+| Only the first page of the person's own articles | "the Petitioner submitted only the first page of these articles, and we are unable to ascertain the Petitioner's specific contribution to these articles" | OCT082025_04 | PB-02 |
+| A business plan with no date | "the business plan in the record, submitted with the initial filing and again with the RFE response, is not dated" | JAN212026_06 | NR-15 |
+| A paper with no author | "but does not list its author or provide additional context" | OCT142025_01 | NR-15 |
+| Template text left in a plan | "language that appears to be from a boilerplate template" | JAN302026_02 | NR-16 |
+| Another person named in the person's own role | "with no explanation as to why the earlier section twice provided a different name, with the initials J.P., for the person holding the same title" | DEC092025_02 | NR-16 |
+| A plan that cites sources published after filing | "The business plan cites background information published in 2025, meaning that the plan, as submitted, did not exist at the time the Petitioner filed the petition in May 2024." | JAN282026_08 | NR-08 |
+| A letter that relies on policies no longer in force | "the opinion letter, dated February 2025, references policies that are not current in 2025" | OCT022025_06 | NR-09 |
+| Web addresses cited, pages not filed | "Although the business plan includes website URLs in footnotes, neither the business plan nor the remainder of the record includes the content of these websites" | NOV022026_01 | NR-09, US-05 |
+| Salary with nothing to compare it to | "the record does not contain additional evidence in order to compare his salary to others in the field" | JUL082026_03 | NR-17 |
+
+Most other grounds in these decisions concern how the proposed endeavor is argued. That is outside what this project does.

@@ -27,13 +27,14 @@ This project is built by applicants, not lawyers. Applying law to one person's f
 
 ## Narrative documents
 
-For the personal statement, proposed-endeavor statement, petition letter and each recommendation letter, the checklist asks only:
+For the personal statement, proposed-endeavor statement, petition letter, business plan, and each letter from another person (recommendation, employer, intent, support, expert opinion), the checklist asks only:
 
 1. Does it exist?
 2. Is it signed and dated where a signature is expected?
 3. Do the checkable facts in it (names, titles, dates, amounts, counts, publication details) match the user's other documents?
+4. Is it free of text that plainly does not belong: placeholder text, another person's or company's name, or sentences shared word for word with another document? (RC-08, NR-16)
 
-Point 3 is fact-checking, not editing: report "the letter says 2023, the diploma says 2022" and stop. Never comment on persuasiveness, tone, length or content. Add a line to `attorney-questions.md` for each narrative document: "Have an attorney review the content of ___."
+Points 3 and 4 are fact-checking, not editing: report "the letter says 2023, the diploma says 2022", or quote the shared sentence, and stop. Never comment on persuasiveness, tone, length or content. Add a line to `attorney-questions.md` for each narrative document: "Have an attorney review the content of ___."
 
 ## Answering questions about the rules
 
