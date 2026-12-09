@@ -18,7 +18,7 @@
       }
     },
     "sources": { "type": "array", "items": { "$ref": "#/$defs/source" } },
-    "date": { "type": "string", "description": "YYYY-MM-DD, or YYYY-MM when the day is not known." }
+    "date": { "type": "string", "description": "YYYY-MM-DD. YYYY-MM or YYYY when no more is known. Never an invented day." }
   },
   "properties": {
     "meta": {
@@ -41,6 +41,8 @@
           "path": { "type": "string" },
           "type": { "type": "string", "description": "One of the types listed in spec/02-scan.md." },
           "language": { "type": "string" },
+          "read": { "enum": ["full", "partial", "none"], "description": "How much of the file could be read. For partial, the note says which parts could not." },
+          "duplicate_of": { "type": "string", "description": "Path of the identical file that was read instead of this one." },
           "note": { "type": "string" }
         }
       }
@@ -93,6 +95,8 @@
           "conferral_date": { "$ref": "#/$defs/date" },
           "in_progress": { "type": "boolean" },
           "name_on_diploma": { "type": "string" },
+          "name_on_transcript": { "type": "string" },
+          "attendance_dates": { "type": "string", "description": "As printed on the transcript." },
           "diploma_file": { "type": "string" },
           "transcript_file": { "type": "string" },
           "transcript_marked_unofficial": { "type": "boolean" },
@@ -109,7 +113,12 @@
           "language": { "type": "string" },
           "translation_file": { "type": "string" },
           "translation_certified": { "type": "boolean" },
+          "translation_certificate_names_document": { "type": "boolean" },
+          "translation_signed_by_translator": { "enum": ["yes", "no", "unknown"], "description": "no when the signer says they reviewed, checked or certified someone else's translation." },
           "credential_evaluation_file": { "type": "string" },
+          "evaluation_based_on": { "type": "string", "description": "The evaluation's own sentence on what the equivalency rests on, verbatim." },
+          "evaluation_program_length": { "type": "string", "description": "Length of study as the evaluation states it." },
+          "transcript_program_length": { "type": "string", "description": "Length of study counted from the transcript." },
           "sources": { "$ref": "#/$defs/sources" }
         }
       }
@@ -126,6 +135,9 @@
           "end": { "$ref": "#/$defs/date" },
           "paid_from": { "type": "string", "description": "For research positions: who funded the salary or stipend, if known." },
           "letter_file": { "type": "string" },
+          "hours_as_printed": { "type": "string", "description": "The letter's own words on full-time, part-time or weekly hours. Empty if the letter does not say. Never inferred." },
+          "letter_on_letterhead": { "type": "boolean" },
+          "letter_signer_contact": { "type": "boolean", "description": "True if the letter shows a phone number or email for the signer. Do not copy the number or address." },
           "sources": { "$ref": "#/$defs/sources" }
         }
       }
@@ -164,6 +176,7 @@
           "venue": { "type": "string" },
           "date_first_public": { "$ref": "#/$defs/date" },
           "peer_reviewed": { "enum": ["yes", "no", "unknown"] },
+          "authors_as_printed": { "type": "string" },
           "applicant_name_as_printed": { "type": "string" },
           "author_position": { "type": "string" },
           "file": { "type": "string" },
@@ -180,6 +193,31 @@
         "total": { "type": "integer" },
         "snapshot_date": { "$ref": "#/$defs/date" },
         "snapshot_file": { "type": "string" },
+        "shared_author_citations": {
+          "type": "object",
+          "description": "For PB-14. Citing works that share an author with the work they cite.",
+          "properties": {
+            "count": { "type": "integer" },
+            "out_of": { "type": "integer" },
+            "counted_on": { "$ref": "#/$defs/date" },
+            "counted_from": { "type": "array", "items": { "type": "string" } }
+          }
+        },
+        "citing_works_sources": {
+          "type": "array",
+          "description": "Where the list of citing works came from. A count from one source is never compared with a count from another.",
+          "items": {
+            "type": "object",
+            "required": ["name"],
+            "properties": {
+              "name": { "enum": ["google_scholar", "openalex", "other"] },
+              "url": { "type": "string" },
+              "fetched_on": { "type": "string", "format": "date" },
+              "count": { "type": "integer" },
+              "complete": { "type": "boolean", "description": "False if reading stopped early, for example at a CAPTCHA or a request limit." }
+            }
+          }
+        },
         "citing_works": {
           "type": "array",
           "items": {
@@ -190,6 +228,7 @@
               "cites": { "type": "string", "description": "Which of the applicant's works." },
               "date": { "$ref": "#/$defs/date" },
               "shares_author_with_applicant": { "type": "boolean" },
+              "found_in": { "type": "array", "items": { "enum": ["google_scholar", "openalex", "other"] } },
               "file": { "type": "string" },
               "discussed_in_narrative": { "type": "boolean" }
             }
@@ -238,7 +277,33 @@
           "letter_date": { "$ref": "#/$defs/date" },
           "signed": { "type": "boolean" },
           "letterhead": { "type": "boolean" },
+          "signer_contact": { "type": "boolean", "description": "True if the letter shows a phone number or email for the signer. Do not copy it." },
+          "how_signed": { "type": "string", "description": "What the user says about how the signer signed and sent the letter. user_stated." },
+          "signature_page_has_text": { "type": "boolean" },
           "cv_file": { "type": "string" }
+        }
+      }
+    },
+    "other_letters": {
+      "description": "Letters from other people that are not recommendation letters: letters of intent, interest or support, and expert opinions. Employer letters go in employment[].",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["kind", "file"],
+        "properties": {
+          "kind": { "enum": ["intent", "interest", "support", "expert_opinion", "other"] },
+          "file": { "type": "string" },
+          "signer": { "type": "string" },
+          "signer_title": { "type": "string" },
+          "organization": { "type": "string" },
+          "date": { "$ref": "#/$defs/date" },
+          "signed": { "type": "boolean" },
+          "letterhead": { "type": "boolean" },
+          "signer_contact": { "type": "boolean" },
+          "names_user": { "type": "boolean" },
+          "work_named": { "type": "string", "description": "The work or product the letter names, verbatim." },
+          "how_signed": { "type": "string" },
+          "signature_page_has_text": { "type": "boolean" }
         }
       }
     },
@@ -301,10 +366,12 @@
         "type": "object",
         "required": ["type"],
         "properties": {
-          "type": { "enum": ["personal_statement", "proposed_endeavor_statement", "petition_letter", "cv"] },
+          "type": { "enum": ["personal_statement", "proposed_endeavor_statement", "petition_letter", "cv", "business_plan", "other_plan"] },
           "file": { "type": "string" },
           "signed": { "type": "boolean" },
           "date": { "$ref": "#/$defs/date" },
+          "author_named": { "type": "boolean" },
+          "leftover_text": { "type": "array", "items": { "type": "string" }, "description": "For NR-16. Placeholder text, or names of people, companies or industries that the user's other documents do not mention, each quoted with its page." },
           "attorney_reviewed": { "enum": ["yes", "no", "unknown"] }
         }
       }
@@ -318,7 +385,68 @@
           "form": { "type": "string" },
           "file": { "type": "string" },
           "edition_date": { "type": "string" },
-          "signed": { "type": "boolean" }
+          "signed": { "type": "boolean" },
+          "blank_items": { "type": "array", "items": { "type": "string" }, "description": "Page, part and item number of each item left blank." },
+          "answers_compared": {
+            "type": "array",
+            "description": "Typed answers that a document on file can confirm. Never ID numbers, birth dates or addresses.",
+            "items": {
+              "type": "object",
+              "required": ["item", "answer"],
+              "properties": {
+                "item": { "type": "string", "description": "Page, part and item number." },
+                "answer": { "type": "string" },
+                "document": { "type": "string" },
+                "document_says": { "type": "string" },
+                "agrees": { "type": "boolean" }
+              }
+            }
+          },
+          "items_for_user_to_check": { "type": "array", "items": { "type": "string" }, "description": "Items holding ID numbers, birth dates or addresses, named by part and item number only." }
+        }
+      }
+    },
+    "prior_filings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["form"],
+        "properties": {
+          "form": { "type": "string" },
+          "filed_on": { "$ref": "#/$defs/date" },
+          "result": { "enum": ["approved", "denied", "withdrawn", "pending", "rejected", "unknown"] },
+          "file": { "type": "string" },
+          "approval_notice_file": { "type": "string" },
+          "sources": { "$ref": "#/$defs/sources" }
+        }
+      }
+    },
+    "uscis_notices": {
+      "type": "array",
+      "description": "Never holds a receipt number or A-number.",
+      "items": {
+        "type": "object",
+        "required": ["file", "kind"],
+        "properties": {
+          "file": { "type": "string" },
+          "kind": { "type": "string", "description": "As the notice names itself, for example Request for Evidence." },
+          "notice_date": { "$ref": "#/$defs/date" },
+          "due_date_as_printed": { "type": "string" },
+          "statements": {
+            "type": "array",
+            "description": "Each fact the notice states about the user or the filing, compared with the filed copy.",
+            "items": {
+              "type": "object",
+              "required": ["quote"],
+              "properties": {
+                "quote": { "type": "string" },
+                "location": { "type": "string" },
+                "filed_copy_says": { "type": "string" },
+                "filed_copy_location": { "type": "string" },
+                "matches": { "type": "boolean" }
+              }
+            }
+          }
         }
       }
     },

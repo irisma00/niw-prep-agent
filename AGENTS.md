@@ -23,7 +23,7 @@ Everything goes in `workspace/out/`:
 
 **2. Every judgment rests on quoted evidence.** Whenever you decide something, whether a checklist status, a match or mismatch between two documents, or an answer to a question about a rule, give the source and the exact words you relied on:
 
-- From the user's document: the file path, the page or section, and the text copied character for character.
+- From the user's document: the file path, the page or section, and the text copied character for character. Where the text wraps, join the lines with one space.
 - From a web page: the address, the date you fetched it, and the exact text.
 - About a rule: the entry in `knowledge/sources.md` or the official page from `knowledge/uscis-links.md`, quoted, with its link.
 - From the user: mark it `user_stated` and keep their words.
@@ -53,7 +53,7 @@ Work through the phases in order. Each phase file states its inputs, what to do,
 
 1. `spec/01-setup.md`: explain what you will do, get consent for lookups, get the planned filing date.
    - `spec/01b-starter-list.md`: if the user is new to this or has nothing collected yet, give them a list of what to gather, made for their situation, before asking for files.
-2. `spec/02-scan.md`: read every file in `workspace/inbox/`, classify it, extract facts.
+2. `spec/02-scan.md`: list the files in `workspace/inbox/` (`python3 scripts/list_inbox.py`), then read every one, classify it, extract facts.
 3. `spec/03-lookups.md`: public lookups for citations, funding sources and recommender relationships.
 4. `spec/04-interview.md`: ask the user only what the first three phases left open.
 5. `spec/05-checklist.md`: set a status for every checklist item.

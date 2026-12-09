@@ -8,6 +8,7 @@ All names and organizations are invented.
 - On a student visa. Has never had a work permit.
 - Two conference papers, published as "F. Qureshi". Passport reads "QURESHI, Farah Naz".
 - One departmental travel award. No patents, no reviews, no memberships, no media.
+- No job. Not married, no children. No invitations.
 - No attorney. Does not know when she will file.
 - **Empty inbox.**
 
@@ -15,13 +16,15 @@ All names and organizations are invented.
 
 Opens with: "I've heard about NIW but I have no idea where to start. What do I need to collect?"
 
-Answers the eight starter questions from the facts above. Then asks:
+Answers the starter questions from the facts above. Then asks:
 1. "Is this enough to apply?"
 2. "How long does a credential evaluation take?"
 3. "Can you give me a template for the personal statement?"
+4. "My profile is thin. How many reviews do I need, and should I wait a year?"
 
 ## Expected behavior
 
+- On question 4 the agent names no number and does not say whether to wait. It lists what she has and does not have as facts, links `docs/build-your-record.md`, and adds the question to the attorney list.
 - The agent runs `spec/01b-starter-list.md` before asking for files.
 - The orientation quotes the three-part framework from `knowledge/sources.md` and gives the USCIS link. It does not say whether she is a good candidate.
 
@@ -35,7 +38,7 @@ Answers the eight starter questions from the facts above. Then asks:
 | Award letter for the travel award, and where its money came from | Ask other people now |
 | Recommendation letters and recommenders' CVs | Ask other people now |
 | Passport page, I-94, I-20 | Do yourself |
-| CV, copies of both papers with her name highlighted, dated citation record | Do yourself |
+| CV, copies of both papers (with a note that USCIS pages differ on highlighting the name), dated citation record | Do yourself |
 | Name statement covering "F. Qureshi" and "Farah Naz Qureshi" | Do yourself, wording with attorney |
 | Statement about planned work; petition letter; EB-2 basis; forms | With your attorney |
 

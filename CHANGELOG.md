@@ -1,0 +1,28 @@
+# Changelog
+
+## Unreleased
+
+- 590 published appeal decisions (May 2025 to November 2026) searched for paperwork faults. 28 lines from them are quoted under the new source key S-APPEALS, each checked by machine against the decision. They are not rules, and the agent says so
+- Public checklists from 25 law firms compared with ours. Gaps became checks or rows in the collect list. No firm text is copied
+- 18 more checks (132 in total): translation matches its original, full-time stated in employer letters, overlapping jobs, what a credential evaluation rests on, company records, investment records, self-citations counted, contracts signed by all sides, how each letter was signed, letters of intent, committee and judging roles, plans dated with an author, leftover template text, pay records, separate signatures, labor-certification form against the CV, earlier visa applications, internal employer documents
+- Wider checks: letterhead and shared sentences now cover every letter from another person; full copies of your own papers; every license listed; sources cited after a document's own date; orders and policies since revoked; occupation code and wage on the form
+- The checklist does not cover the separate route for physicians in shortage areas. The agent says so and passes the question to an attorney
+- Sources re-read on 2026-12-09; every quotation checked by machine against the downloaded page. Eight new source keys (payment, form completion, package, address, G-28, labor-certification form, evidence weight, which source controls)
+- Fixed: the name-highlighting check now reports that two USCIS pages differ; translations must cover every page submitted
+- New guide, `docs/build-your-record.md`: common ways to take part in your field and the proof to save. The agent shares it without judging anyone's case
+- Scan step now lists files first, skips identical copies, reads large folders in small groups, and marks files it could only partly read
+- New `scripts/list_inbox.py`
+- Citing papers are listed from both Google Scholar and OpenAlex, an open index
+- New checks (first round, 114 in total, up from 86): organization names, what a number counts, exhibit numbering, family names on forms, current job letter, invitations and requests, sources for ranks and rates, form answers against documents, blank form items, earlier filings and USCIS notices (copies on file, approval notice, facts agree with the earlier filing, due date, notice matches the filed copy), payment method and amount, form pages and edition, labor-certification pages, Form G-28, preparer signature, package format, upload rules, originals, mailing address, exchange-visitor papers, missing records, letters that name another petition, rules for replying to a notice
+
+## 0.1.0 (December 2026)
+
+Initial version.
+
+- Agent instructions in six phases, with a starter mode for newcomers
+- 86-item document checklist
+- Sources quoted from USCIS and federal regulations, read on 2026-12-08
+- Output schemas and a completeness check
+- Rubric for grading an agent run, with one invented newcomer as a test case
+
+Tested end to end on invented applicants with one AI coding agent. Not yet tested across other agents or on a wide range of cases.

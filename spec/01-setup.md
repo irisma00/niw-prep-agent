@@ -28,6 +28,7 @@
    - award, scholarship, fellowship and grant letters or emails
    - recommendation letters and recommenders' CVs, if any exist yet
    - reviewer certificates or thank-you emails, membership certificates, media coverage
+   - a copy of anything filed with USCIS before, and any notice USCIS has sent
    - any draft statements, petition letter, completed forms
    - anything else they think is relevant
 

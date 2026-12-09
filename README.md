@@ -1,91 +1,150 @@
-# NIW prep agent
+<p align="center">
+  <img src="docs/assets/logo.svg" width="96" height="96" alt="">
+</p>
 
-Instructions that turn an AI coding agent into a document clerk for your EB-2 National Interest Waiver petition.
+<h1 align="center">NIW prep agent</h1>
 
-You put your files in a folder and answer some questions. The agent reads everything, looks up what is public, and tells you which documents are missing, which ones disagree with each other, and which facts you may have overlooked. Every finding quotes the exact text it is based on and says where that text is, so you can check it yourself.
+<p align="center">
+  Let an AI agent check your EB-2 NIW documents before you file.
+</p>
 
-**Status: initial version.** It has had limited testing. Feedback and suggestions are welcome: please [open an issue](https://github.com/irisma00/niw-prep-agent/issues), and never include real names, case numbers or documents in it.
+<p align="center">
+  <a href="https://github.com/irisma00/niw-prep-agent/stargazers"><img src="https://img.shields.io/github/stars/irisma00/niw-prep-agent?style=flat&logo=github&logoColor=e2e8f0&label=stars&labelColor=0f172a&color=334155" alt="Stars"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-GPL--3.0-334155?style=flat&labelColor=0f172a" alt="License: GPL 3.0"></a>
+  <a href="checklist/checklist.yaml"><img src="https://img.shields.io/badge/checks-132-334155?style=flat&labelColor=0f172a" alt="132 checks"></a>
+  <a href="knowledge/sources.md"><img src="https://img.shields.io/badge/rules%20read-Dec%202026-334155?style=flat&labelColor=0f172a" alt="Rules read from official pages in December 2026"></a>
+</p>
 
-## Disclaimer: read this first
+<p align="center">
+  <a href="#quick-start">Quick start</a> ·
+  <a href="#what-it-catches">What it catches</a> ·
+  <a href="#how-it-works">How it works</a> ·
+  <a href="docs/what-to-collect.md">What to collect</a> ·
+  <a href="docs/build-your-record.md">Build your record</a> ·
+  <a href="#contributing">Contributing</a>
+</p>
 
-- **No legal advice.** This project and the agent it instructs do not give legal advice or legal suggestions of any kind. The agent does not judge whether you qualify, does not write or coach your personal statement, petition letter or recommendation letters, and does not fill in forms. Nothing it produces replaces a licensed immigration attorney. It collects the questions that need a lawyer into one list you can take to one.
-- **Privacy is not guaranteed.** Everything the agent reads is sent to the company that runs your AI model and may be stored or reviewed under that company's terms. The instructions here tell the agent to keep its output in one local folder, to ask before searching the web, and to leave ID numbers out of what it writes. Those are instructions, not technical safeguards: an AI agent can make mistakes or fail to follow them.
-- **Use it with caution.** Never put a document where the agent can reach it unless you accept that risk. Keep originals, and anything you cannot afford to have exposed, outside the folder you open with the agent. On the copies you do add, black out passport, visa, A-, I-94 and Social Security numbers, dates of birth and home addresses; the checklist needs names and dates, not those. You can also leave a document out entirely and tell the agent the facts yourself.
-- **No warranty.** The checklist may be incomplete or out of date. You are responsible for what you file. See [License](#license).
+<p align="center">
+  <img src="docs/assets/demo.svg" width="760" alt="A short chat. A newcomer asks what to collect. The agent asks a few questions, writes a list, and will not say if it is enough to apply.">
+</p>
+
+<p align="center"><sub>From a test run with a made-up applicant, shortened. <a href="docs/demo/collect-list.md">See the full list it wrote.</a></sub></p>
+
+Put copies of your files in a folder. Answer a few questions. The agent tells you what is missing, what does not match, and what you may have missed. It quotes the exact text behind every finding, so you can check it yourself.
+
+> [!WARNING]
+> **Read this first.**
+> - **This is not legal advice.** The agent does not say if you qualify. It does not write your statements or letters. It does not fill in forms. It does not replace a lawyer.
+> - **Privacy is not guaranteed.** What the agent reads goes to your AI provider. The agent can also make mistakes.
+> - **Be careful.** Use copies only. Black out ID numbers, birth dates and addresses. Keep anything sensitive out of the folder.
+> - **No warranty.** This is a first version. The checklist may have gaps. You are responsible for what you file.
+
+## Quick start
+
+1. Clone the repo.
+   ```
+   git clone https://github.com/irisma00/niw-prep-agent.git
+   ```
+2. Put copies of your files in `workspace/inbox/`. Black out ID numbers first.
+3. Open the folder with an AI coding agent, such as Claude Code, Codex or Cursor.
+4. Say **"Start."**
+
+**No files yet?** Say **"I'm new. What do I need to collect?"** The agent asks a few questions and writes a list for you. You can also read the [list of what to collect](docs/what-to-collect.md).
+
+**Not ready yet?** Read [how people build a record over time](docs/build-your-record.md), and what proof to save as you go. It is general information, not advice on your case.
 
 ## What it catches
 
-Since August 2026, USCIS policy says a petition missing required evidence may be denied without first being asked for more (see `knowledge/sources.md`). So the paperwork has to be right when it goes in. These are the kinds of things applicants find out too late:
+USCIS can now deny a petition with missing evidence without asking for more first ([source](knowledge/sources.md)). So it pays to get it right before you file. The agent looks for problems like these:
 
-- Your passport says one name, your diploma another, and your papers a third, and nothing in the package ties them together.
-- A university award you listed by its name turns out to be paid for by a federal agency, and you never mentioned it.
-- An award is publicly listed under your supervisor's name, but your CV says you won it.
-- A recommender described as independent has co-authored with you or your lab-mates.
-- A statement says a company uses your tool, but the exhibit it cites never names your tool.
-- A transcript was printed before your degree was awarded, a translation has no certification, a web link you cited now goes somewhere else.
-- A paper, degree or award is dated after the day you plan to file.
+- Your name is spelled differently on your passport, diploma and papers.
+- An award you won was paid for by a federal agency, and you did not know.
+- Your CV says you won an award. The public record names your advisor.
+- An "independent" recommender has written papers with you.
+- You say a company uses your tool. The proof never names your tool.
+- A transcript is marked unofficial. A translation is not certified. A link is dead.
+- A form has a blank item, or an answer that does not match your documents.
+- The fee amount is wrong, or the payment is a kind USCIS no longer takes.
+- A paper, degree or award is dated after your filing date.
 
-The full list is in [`checklist/checklist.yaml`](checklist/checklist.yaml): 86 yes/no items.
+See all 132 checks in [`checklist/checklist.yaml`](checklist/checklist.yaml).
 
-## New to NIW?
+## How it works
 
-Read [`docs/what-to-collect.md`](docs/what-to-collect.md): a plain list of the documents commonly gathered, who provides each one, and which to request first. Or start the agent with nothing in the folder and say **"I'm new. What do I need to collect?"** It asks eight questions and writes a list for your situation.
+```mermaid
+flowchart LR
+    A[Your files] --> B[Scan]
+    B --> C[Public lookups]
+    C --> D[Questions for you]
+    D --> E[132 checks]
+    E --> F[Report]
+    E --> G[Questions for your lawyer]
+```
 
-## How to use it
+- **It reads first and asks later.** It does not ask what your files already answer.
+- **It does not guess.** If it cannot read part of a file, it says so.
+- **It shows its proof.** Every finding quotes its source.
+- **It uses official pages.** It reads fees and form dates from USCIS, not from memory. See the [pages it uses](knowledge/uscis-links.md).
+- **It knows its limits.** Legal questions go on a list for your lawyer.
 
-1. Clone this repository.
-2. Put **copies** of what you have into `workspace/inbox/`: passport page, diplomas, transcripts, CV, papers, award letters, any letters or drafts. Black out ID numbers, dates of birth and addresses first, and leave out anything you are not willing to share with your AI provider. Any folder structure, zips included.
-3. Open the folder with an AI coding agent that can read files and browse the web (Claude Code, Codex, Cursor and similar tools read `AGENTS.md` automatically).
-4. Say: **"Start."**
+When it is done, you get these files in `workspace/out/`:
 
-The agent will ask for your planned filing date and for permission to search public websites, then work through your files. When it finishes you will have, in `workspace/out/`:
+| File | What it is |
+|---|---|
+| `report.md` | What is ready, what is missing, and what to do next |
+| `attorney-questions.md` | Questions for your lawyer |
+| `collect-list.md` | What to gather, if you are new |
+| `*.json` | The data behind the report |
 
-- `report.md`: what is ready, what is missing, what conflicts, and who needs to do what
-- `attorney-questions.md`: questions for your lawyer
-- `profile.json`, `ledger.json`, `status.json`: the underlying data
+Add more files and run it again at any time.
 
-Add files and run it again whenever you like; it picks up where it left off.
+## Your data
 
-## What the agent is told to do with your data
+The agent is told to:
 
-See the disclaimer above: none of this is a guarantee.
+- Write only in `workspace/`. Git ignores that folder, so it cannot be pushed by mistake.
+- Ask before it searches the web.
+- Leave ID numbers, birth dates and addresses out of what it writes.
+- Never upload your files to a website.
 
-- It writes only inside `workspace/`, which is ignored by git so that it cannot be committed or pushed by accident.
-- It asks before any web search, and searches only public terms such as your name, paper titles and award names. You can decline; it will list what to check by hand.
-- It does not copy ID numbers, dates of birth or addresses into its output.
-- It does not upload your documents to any website. Your AI provider still receives whatever the agent reads; check that provider's data terms before you start.
+These are instructions, not guarantees. Your AI provider still gets what the agent reads. Check its data terms first.
 
-## What is in this repository
+<details>
+<summary><b>What is in this repo</b></summary>
 
-| Path | Purpose |
+| Path | What it is |
 |---|---|
 | `AGENTS.md` | The agent's instructions |
-| `spec/` | One file per phase, plus the line between document prep and legal advice |
-| `docs/what-to-collect.md` | The starting list for newcomers |
-| `checklist/` | The checklist the agent runs against your documents |
-| `knowledge/` | Facts from USCIS and federal regulations, each quoted with its source and the date checked, plus the list of official pages the agent re-checks |
-| `schemas/` | Formats of the output files |
-| `rubric/` | How to test that an agent follows these instructions, with one invented newcomer as a test case |
-| `scripts/check_done.py` | Verifies that a run is complete |
-| `workspace/` | Your files and results; never committed |
+| `spec/` | One file per step, plus the rules on legal advice |
+| `docs/what-to-collect.md` | A starting list for newcomers |
+| `docs/build-your-record.md` | Ways to build a record over time, and the proof to save |
+| `checklist/` | The 132 checks |
+| `knowledge/` | Quotes from USCIS and federal rules, with links and dates |
+| `schemas/` | The format of the output files |
+| `rubric/` | How to test the agent |
+| `scripts/` | Three small tools: list your files, check a run, check this repo |
+| `workspace/` | Your files and results. Never committed. |
 
-## Rules change
+</details>
 
-Fees, form editions and USCIS policy change. Everything in `knowledge/` carries the date it was checked, and the agent re-checks before relying on old entries. Always confirm fees and form editions on [uscis.gov](https://www.uscis.gov/i-140) before you file.
+## Status
+
+This is the first version, [0.1.0](CHANGELOG.md). It was tested on made-up applicants with one AI agent. It is built for researchers and engineers. It does not yet cover founders or doctors. If USCIS sends you a notice, the agent can compare it with what you filed and show the due date. It does not help write a reply.
+
+Rules change. Check fees and form dates on [uscis.gov](https://www.uscis.gov/i-140) before you file.
 
 ## Contributing
 
-This is an early version, and corrections, missing checklist items and reports of where the agent went wrong are all useful.
+Ideas and fixes are welcome. [Open an issue](https://github.com/irisma00/niw-prep-agent/issues) or read [CONTRIBUTING.md](CONTRIBUTING.md).
 
-- Never commit anything from a real case, your own included: no names, case numbers, letters, statements or exhibits. Changing the names is not enough.
-- New checklist items must be yes/no questions about documents. Anything that requires judging a case belongs to an attorney, not here.
-- Every statement in `knowledge/` needs a primary source and a date.
-- Do not copy material from law firms' client packets or templates; much of it is confidential or copyrighted.
+Never post anything from a real case. That means no names, case numbers or documents.
+
+If this helped you, please star the repo. It helps others find it.
 
 ## License
 
+[GPL 3.0](LICENSE). You may use and change this project. If you share a changed version, it must stay under GPL 3.0.
+
+There is no warranty. This is not legal advice.
+
 Copyright (C) 2026 the NIW prep agent contributors.
-
-This project is free software: you can redistribute it and modify it under the terms of the GNU General Public License, version 3, as published by the Free Software Foundation. If you distribute a modified version, it must be released under the same license. See [`LICENSE`](LICENSE).
-
-It is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. It is not legal advice.
