@@ -149,6 +149,16 @@
   on_fail: Quote both spellings with their files. Which family documents belong in the filing is an attorney question, so add it to attorney-questions.md.
   source: S-I140-INSTR
 
+- id: ID-14
+  group: identity
+  kind: presence
+  check: If the user ever held exchange visitor (J) status, are the papers for it on file?
+  applies_when: The user says they have held J-1 or J-2 status.
+  pass_when: Each Form DS-2019 is in the inbox, with the visa page if the user has it, and any waiver or no-objection document the user says they received.
+  verify: Ask the user. Match files of type status_document. Record what the forms show about the two-year home residence rule without interpreting it.
+  on_fail: List what is missing. Whether the two-year rule applies, and what proves it does not, is an attorney question, so add it to attorney-questions.md.
+  source: practice
+
 # --------------------------------------------------------------- education ---
 
 - id: ED-01
@@ -290,6 +300,16 @@
   verify: Match the current entry in employment[] against the files.
   on_fail: Say what is missing, or quote the difference. The employer's human resources office or the user's department can issue a letter.
   source: practice
+
+- id: ED-15
+  group: education
+  kind: crosscheck
+  check: If a required document cannot be obtained, is there a written explanation and other evidence in its place?
+  applies_when: The user says a diploma, transcript, employer letter or other required record cannot be obtained.
+  pass_when: A written explanation of why it cannot be obtained is on file, together with other documents that show the same fact.
+  verify: Ask the user which records cannot be obtained. Look for the explanation and the substitute documents. Quote S-I140-PROC on missing documents.
+  on_fail: List each record with no explanation or no substitute. What counts as acceptable substitute evidence is an attorney question, so add it.
+  source: S-I140-PROC
 
 # ------------------------------------------------------ awards and funding ---
 
@@ -488,9 +508,9 @@
 - id: PB-11
   group: publications
   kind: presence
-  check: Do publications and citing works not in English have certified translations of the relevant pages?
+  check: Do publications and citing works not in English have a certified translation of every page submitted?
   applies_when: A publication or citing work on file is not in English.
-  pass_when: A translation of the title, authors, publication details and relied-on passages is on file with a translator's certification.
+  pass_when: Each page of such a work that is in the inbox has a full English translation with a translator's certification. A summary does not pass.
   verify: As ED-07.
   on_fail: Name the document.
   source: S-TRANSLATION
@@ -659,6 +679,16 @@
   on_fail: Add to attorney-questions.md.
   source: S-PM-NIW
 
+- id: RC-10
+  group: recommenders
+  kind: crosscheck
+  check: Does every letter refer to this petition and this person only?
+  applies_when: Recommendation letters are in the inbox.
+  pass_when: No letter names a different visa type, a different petition, another applicant, or an addressee that conflicts with the other letters.
+  verify: Read each letter for the visa or petition it names, the person it describes and the addressee.
+  on_fail: Quote the passage with the file and page.
+  source: practice
+
 # -------------------------------------------------- service and recognition ---
 
 - id: SV-01
@@ -781,7 +811,7 @@
   pass_when: No ledger row from a narrative document is "unsupported", "partially_supported" or "conflict".
   verify: Review the ledger. Read the cited exhibit for the specific claim, not only its topic.
   on_fail: List each claim with what the cited document does and does not say.
-  source: practice
+  source: S-EVIDENCE-WEIGHT
 
 - id: NR-07
   group: narrative
@@ -890,9 +920,9 @@
   kind: crosscheck
   check: Is each form signed, with a real signature, where a signature is required?
   applies_when: Completed forms are in the inbox.
-  pass_when: Every signature block meant for the user is signed and dated, and the user confirms each signature was written on the form itself (a scan or photocopy of that page is fine). A picture of a signature pasted onto the form does not pass.
+  pass_when: Every signature block meant for the user is signed and dated by the user personally, and the user confirms each signature was written by hand on the form itself (a scan or photocopy of that page is fine). A typed name, a stamp, a signature by the attorney in the user's place, or a picture of a signature pasted onto the form does not pass.
   verify: Read each form, then ask the user how each was signed. See S-SIGNATURE.
-  on_fail: Name the form and page, and what is wrong.
+  on_fail: Name the form and page, and what is wrong. Quote from S-SIGNATURE that USCIS gives no chance to fix a bad signature later.
   source: S-SIGNATURE
 
 - id: FM-04
@@ -921,7 +951,7 @@
   check: Do the facts typed in each form match the user's documents?
   applies_when: A filled form is in the inbox.
   pass_when: Every answer that a document on file can confirm (names, degree, school, employer, job title, dates of entry and status) agrees with that document.
-  verify: Compare each such answer with its document. Do not compare or copy ID numbers, birth dates or addresses, and list those items for the user to check by eye. Do not comment on which boxes are ticked or on how a question should be answered.
+  verify: Compare each such answer with its document. Do not compare or copy ID numbers, birth dates or addresses, and list those items for the user to check by eye. Do not comment on which boxes are ticked or on how a question should be answered, except to quote an official page that says so in its own words.
   on_fail: Quote the form answer and the document, with the form's page, part and item number.
   source: S-INCONSISTENCY
 
@@ -934,6 +964,66 @@
   verify: Go through the form item by item. Read the current instructions of that form for its own rule on items that do not apply.
   on_fail: List the blank items by page, part and item number. Do not say how to answer them.
   source: S-I140-INSTR
+
+- id: FM-08
+  group: forms
+  kind: crosscheck
+  check: Is the fee being paid in a way USCIS accepts today?
+  applies_when: The user is preparing to file.
+  pass_when: The user confirms payment by a card issued by a U.S. bank or from a U.S. bank account, on the payment form USCIS names, with one payment form for each form filed and the same kind of payment throughout.
+  verify: Read the payment pages named in S-PAYMENT today and quote them to the user. Ask the user how they will pay. Never ask for, read or copy a card or account number.
+  on_fail: Quote the rule that is not met.
+  source: S-PAYMENT
+
+- id: FM-09
+  group: forms
+  kind: crosscheck
+  check: Does each payment equal the fee on today's USCIS fee schedule?
+  applies_when: The user has filled in a payment form or states the amounts they will pay.
+  pass_when: Each amount equals the figure for that form on the fee schedule fetched today, each fee is paid separately where the schedule says so, and the user has seen the lines that apply to a self-petitioner.
+  verify: Fetch the fee schedule named in S-FEES. Compare amounts only. Do not read card or account numbers.
+  on_fail: Quote the fee line and the amount the user gave.
+  source: S-FEES
+
+- id: FM-10
+  group: forms
+  kind: crosscheck
+  check: Is each form complete on paper, all pages, one edition?
+  applies_when: A filled form is in the inbox.
+  pass_when: Every page of the form is present, all pages show the same edition date, the page number and edition date are visible at the bottom of each page, exactly one box is selected in Part 2 of Form I-140, and there is no correction fluid, tape or highlighter on the form.
+  verify: Count the pages against the form's own page total. Read the footer of each page. Look at Part 2.
+  on_fail: Name the page and what is wrong, with the sentence from S-FORM-COMPLETION or S-I140-PROC.
+  source: S-FORM-COMPLETION
+
+- id: FM-11
+  group: forms
+  kind: presence
+  check: Are the labor-certification pages that USCIS names for a waiver petition on file and signed?
+  applies_when: always
+  pass_when: A completed Form ETA-9089 Appendix A and a signed Final Determination page are in the inbox, or the user confirms their attorney is preparing them.
+  verify: Look for the files and the signatures. Quote S-ETA-9089. The sources differ on whether the main Form ETA-9089 is also needed.
+  on_fail: List what is missing. Add the question about the main form to attorney-questions.md.
+  source: S-ETA-9089
+
+- id: FM-12
+  group: forms
+  kind: crosscheck
+  check: If the user has an attorney, is Form G-28 complete?
+  applies_when: The user has an attorney for this petition.
+  pass_when: A Form G-28 in an edition USCIS accepts today is on file, signed by the user and by the attorney, and the user's name on it is written exactly as on Form I-140.
+  verify: Read the edition rule on the page named in S-G28 today. Compare the names letter for letter.
+  on_fail: Say what is missing or quote the difference.
+  source: S-G28
+
+- id: FM-13
+  group: forms
+  kind: crosscheck
+  check: If someone else filled in a form for the user, did that person sign the preparer section?
+  applies_when: The user says another person typed or completed a form for them.
+  pass_when: The preparer section of that form shows that person's details, signature and date.
+  verify: Ask the user who filled in each form. Read the preparer section.
+  on_fail: Quote S-FORM-COMPLETION on preparers. Whether help from software or an AI tool counts is an attorney question, so add it.
+  source: S-FORM-COMPLETION
 
 # ----------------------------------------------------------------- package ---
 
@@ -952,7 +1042,7 @@
   kind: presence
   check: Does every document in a language other than English have a certified English translation?
   applies_when: Any file in the inbox is not in English.
-  pass_when: Each such file has a full translation with a certification that meets ED-07.
+  pass_when: Each such file has a full translation, not a summary, with a certification that meets ED-07, and the foreign-language document is on file next to it.
   verify: Sweep files_seen[].language. As ED-07.
   on_fail: List the files.
   source: S-TRANSLATION
@@ -962,19 +1052,19 @@
   kind: presence
   check: Does the user have a way to keep a complete copy of everything submitted?
   applies_when: always
-  pass_when: The user confirms that all files are stored in one place they control.
+  pass_when: The user confirms that a complete copy of the package, the payment form and the courier tracking number will be kept in one place they control.
   verify: Ask the user.
   on_fail: Suggest keeping the inbox folder as the master copy.
-  source: practice
+  source: S-PACKAGE
 
 - id: PK-04
   group: package
-  kind: crosscheck
-  check: Is the user's name highlighted in each publication copy?
+  kind: attorney
+  check: Has the user settled, with an attorney, how their name is marked in publication copies?
   applies_when: Publication copies are in the inbox.
-  pass_when: The user's name is highlighted in the author list of each article on file.
-  verify: Open each publication file and look for highlighting on the user's name. USCIS asks for this; see S-I140-PROC.
-  on_fail: List the files without highlighting.
+  pass_when: The user states that an attorney has said how to mark the name, and the copies on file follow that.
+  verify: Ask the user. Two USCIS pages differ on highlighting, so quote both from "Where the sources disagree" in knowledge/sources.md and do not pick one.
+  on_fail: Quote both pages. Add to attorney-questions.md.
   source: S-I140-PROC
 
 - id: PK-05
@@ -986,6 +1076,46 @@
   verify: Go through every file that bears a signature. Quote the date as written. A date that could be read two ways, such as 3/4/26, does not pass.
   on_fail: List the signed documents with no date or an ambiguous one.
   source: practice
+
+- id: PK-06
+  group: package
+  kind: presence
+  check: If filing on paper, has the user been shown how USCIS says a package must look?
+  applies_when: The user plans to file by mail.
+  pass_when: The report quotes the rules in S-PACKAGE, fetched within the last 30 days, and the user confirms the package follows them (single-sided letter-size pages, no binders, tabs, heavy staples or digital media, one set only).
+  verify: Fetch the pages named in S-PACKAGE. Ask the user. You cannot see the printed package, so record the answer as user_stated.
+  on_fail: Quote the rule that is not met.
+  source: S-PACKAGE
+
+- id: PK-07
+  group: package
+  kind: presence
+  check: If filing online, does each file meet the upload rules USCIS states?
+  applies_when: The user plans to file online.
+  pass_when: Each file to be uploaded is within the size limit and in a format the page named in S-PACKAGE lists today, and opens without a password.
+  verify: Fetch the online filing tips page. Check file sizes with scripts/list_inbox.py.
+  on_fail: List the files that do not meet a rule, with the rule quoted.
+  source: S-PACKAGE
+
+- id: PK-08
+  group: package
+  kind: presence
+  check: Is the user keeping every original and sending copies?
+  applies_when: always
+  pass_when: The user confirms that diplomas, transcripts, award letters and other originals stay with them unless a form's instructions ask for an original.
+  verify: Ask the user. Quote S-COPIES.
+  on_fail: Quote the sentence on originals from S-COPIES.
+  source: S-COPIES
+
+- id: PK-09
+  group: package
+  kind: presence
+  check: Will mail from USCIS reach the user for the whole case?
+  applies_when: always
+  pass_when: The user confirms that the mailing address on the forms will stay good while the case is open, or knows how to tell USCIS directly of a move.
+  verify: Ask the user. Do not record the address. Quote S-ADDRESS.
+  on_fail: Quote S-ADDRESS and give the link to the USCIS change-of-address page.
+  source: S-ADDRESS
 
 # ------------------------------------------- earlier filings and USCIS notices ---
 
@@ -1038,3 +1168,13 @@
   verify: List each factual statement in the notice and find it in the filed copy. Quote both. Do not say what the notice means or how to answer it.
   on_fail: Quote each statement that does not match, with the page of the filed copy that shows otherwise. Add to attorney-questions.md.
   source: practice
+
+- id: EF-06
+  group: earlier_filings
+  kind: presence
+  check: If a reply to a USCIS notice is planned, has the user been shown the official rules for replying?
+  applies_when: A notice that asks for a reply is in the inbox.
+  pass_when: The report quotes the rules in S-RFE-POLICY (everything together at one time, with the original notice, sent where the notice says).
+  verify: Quote the rules. Do not say what to send or how to argue.
+  on_fail: Quote the rules now. Add to attorney-questions.md.
+  source: S-RFE-POLICY

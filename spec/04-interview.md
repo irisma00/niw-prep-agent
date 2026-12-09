@@ -63,6 +63,14 @@ This is where people most often miss evidence, because the name of an award rare
 - Have you filed an I-140 or any other petition or application with USCIS before? For each: what happened, and do you have a copy and the notices?
 - Has USCIS sent you a notice about this petition that asks for a reply? (If so, add it to the inbox. Black out the receipt number.)
 
+**Filing**
+- Will you file on paper or online? (For PK-06 and PK-07.)
+- How will you pay: a card from a U.S. bank, or a U.S. bank account? (Never ask for the number.)
+- Did anyone else type or complete a form for you?
+- Will the mailing address on your forms stay good while the case is open? (Do not record the address.)
+- Is there any record you cannot get, such as a diploma or a letter from a past employer?
+- Have you ever held J-1 or J-2 status?
+
 **Narrative documents**
 - Do you have a personal statement or proposed-endeavor statement, a petition letter, drafts of recommendation letters? Where are they? Has an attorney seen them?
   (Presence only. See `00-boundaries.md`.)

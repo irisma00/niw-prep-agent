@@ -18,6 +18,7 @@ If you run the agent and say "I'm new", it asks a few questions and gives you a 
 | Most recent I-94 arrival record | You are in the United States | You, from the Customs and Border Protection I-94 website | practice | ID-02 |
 | Work permit (EAD) cards, front and back | You have ever had one, for example for OPT | You | practice | ID-11 |
 | I-20, DS-2019 or approval notice for each status you have held | You have lived in the United States | ★ Your school's international office or your sponsor, if you lost one | practice | ID-12 |
+| Every DS-2019, and any waiver or no-objection document | You ever held J-1 or J-2 status | You; ★ your program sponsor, if you lost one | practice | ID-14 |
 | Passport page of your spouse and each child, with numbers and birth dates blacked out | A form will list them | You | practice | ID-13 |
 | A signed, dated statement listing every form of your name | Your name is written differently on any two documents (passport, diploma, papers) | You; ask an attorney about the wording | practice | ID-03 to ID-08 |
 
@@ -37,7 +38,7 @@ If you run the agent and say "I'm new", it asks a few questions and gives you a 
 | Document | When | Who provides it | Basis | Checklist |
 |---|---|---|---|---|
 | Your CV, up to date | Always | You | practice | NR-01, NR-10 |
-| A copy of every publication, with your name highlighted and the venue and year visible | You have publications | You | USCIS | PB-02, PK-04 |
+| A copy of every publication, with the venue and year visible. Two USCIS pages differ on whether to highlight your name; ask your attorney | You have publications | You | USCIS | PB-02, PK-04 |
 | A copy of every patent or application, showing you as inventor, with its number and status | You have patents | You, from the patent office's public search | USCIS | PB-12, PB-13 |
 | Citation record (for example your Google Scholar profile) printed to PDF from the site, with the date showing | You have publications | You | USCIS | PB-06 |
 | Copies of the papers that cite your work and that your documents will rely on: first page, the page citing you, and the reference entry | You plan to point to specific citations | You | USCIS | PB-08, PB-09 |
@@ -101,7 +102,8 @@ Forms, editions, fees and addresses change often. The agent reads the current US
 | Labor-certification form pages for a waiver petition. USCIS's own pages disagree about exactly which; ask your attorney | Always | USCIS | FM-01 |
 | Form G-28 | You have an attorney | USCIS | FM-01 |
 | Form I-907 | You want premium processing | USCIS | FM-05 |
-| Filing fees | Always | USCIS | FM-04 |
+| Filing fees, paid by a card from a U.S. bank or from a U.S. bank account. USCIS no longer takes checks | Always | USCIS | FM-04, FM-08, FM-09 |
+| Form ETA-9089 Appendix A and a signed Final Determination page | Always | USCIS | FM-11 |
 | A copy of anything you filed with USCIS before, and every notice about it | You have filed before | practice | EF-01 to EF-03 |
 | Approval notice (Form I-797) of an earlier approved I-140 | You have one | USCIS | EF-02 |
 | Every item on each form answered, with "N/A" or "None" where the instructions say so | Always | USCIS | FM-07 |

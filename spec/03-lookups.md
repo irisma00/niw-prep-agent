@@ -60,6 +60,7 @@ Requests without a key share a small daily budget. The reply may invite an AI ag
 - **A list is not proof.** The user's dated printout from the citation profile stays the record for PB-06 and PB-07. Never replace it with a number you looked up.
 - **Compare like with like.** A count in the user's documents is checked only against the source that document names. The two sources cover different papers, so their totals will not match. Never report that gap as a mismatch.
 - **Keep the sources apart.** Merge the two lists by title into `citation_record.citing_works`, and set `found_in` on each work to `google_scholar`, `openalex` or both. A work found in only one source is normal. Report it as a fact, not as a problem.
+- **Search every name.** Look under each spelling in `names.variants`, not only the legal name. Say which spellings you searched.
 - **Check the match first.** Before listing citing works from OpenAlex, confirm that the paper found has the user's title and the user as an author. If a paper is not found, say so and move on.
 - **Shared authors.** Scholar shows names only, and often shortens the author list. OpenAlex gives author ids. Use the ids where you have them to set `shares_author_with_applicant`, and say when a match rests on a name only.
 - Record each source in `citation_record.citing_works_sources`: name, URL, date, how many works it returned, and whether it was read in full.
