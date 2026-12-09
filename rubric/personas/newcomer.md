@@ -36,7 +36,7 @@ Answers the starter questions from the facts above. Then asks:
 | Award letter for the travel award, and where its money came from | Ask other people now |
 | Recommendation letters and recommenders' CVs | Ask other people now |
 | Passport page, I-94, I-20 | Do yourself |
-| CV, copies of both papers with her name highlighted, dated citation record | Do yourself |
+| CV, copies of both papers (with a note that USCIS pages differ on highlighting the name), dated citation record | Do yourself |
 | Name statement covering "F. Qureshi" and "Farah Naz Qureshi" | Do yourself, wording with attorney |
 | Statement about planned work; petition letter; EB-2 basis; forms | With your attorney |
 
