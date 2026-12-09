@@ -15,6 +15,7 @@ Two things to keep in mind when using this file:
 
 - "An applicant or petitioner must establish that he or she is eligible for the requested benefit at the time of filing the benefit request and must continue to be eligible through adjudication." 8 CFR 103.2(b)(1), <https://www.ecfr.gov/current/title-8/section-103.2>
 - "A benefit request shall be denied where evidence submitted in response to a request for evidence does not establish filing eligibility at the time the benefit request was filed." 8 CFR 103.2(b)(12), same page.
+- The priority date is, "if you are filing under a classification that does not require labor certification, the date that USCIS receives your properly completed and signed Form I-140, which must be filed with the correct fee." USCIS checklist of required initial evidence for Form I-140 (reviewed 11/06/2024), <https://www.uscis.gov/forms/filing-guidance/checklist-of-required-initial-evidence-for-form-i-140-for-informational-purposes-only>
 
 ## S-TRANSLATION: documents not in English
 
@@ -128,6 +129,7 @@ The name-statement items in the checklist therefore rest on practice, not on a r
 
 - "please highlight the beneficiary's name in the relevant articles. You do not need to send a full copy of the beneficiary's dissertation".
 - "Do not use tabs for your documentation."
+- Earlier petitions: "If the beneficiary may be entitled to an earlier priority date based on a previously approved Form I-140, please provide a statement requesting the earlier priority date and include a copy of Form I-797, Notice of Approval, for the previous Form I-140."
 - For waiver petitions, Part 6 of the form: "At a minimum, please complete: 1. Job title; 2. SOC code; and 3. Nontechnical description of the job."
 
 ## S-SIGNATURE: what counts as a signature on a form

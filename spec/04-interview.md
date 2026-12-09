@@ -59,6 +59,10 @@ This is where people most often miss evidence, because the name of an award rare
 - Have you reviewed for journals or conferences? Which ones, and how many reviews for each? Do you have reviewer certificates or the thank-you emails?
 - Memberships that required selection? Media coverage of you or your work? Talks you gave?
 
+**Earlier filings**
+- Have you filed an I-140 or any other petition or application with USCIS before? For each: what happened, and do you have a copy and the notices?
+- Has USCIS sent you a notice about this petition that asks for a reply? (If so, add it to the inbox. Black out the receipt number.)
+
 **Narrative documents**
 - Do you have a personal statement or proposed-endeavor statement, a petition letter, drafts of recommendation letters? Where are they? Has an attorney seen them?
   (Presence only. See `00-boundaries.md`.)

@@ -360,6 +360,50 @@
         }
       }
     },
+    "prior_filings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["form"],
+        "properties": {
+          "form": { "type": "string" },
+          "filed_on": { "$ref": "#/$defs/date" },
+          "result": { "enum": ["approved", "denied", "withdrawn", "pending", "rejected", "unknown"] },
+          "file": { "type": "string" },
+          "approval_notice_file": { "type": "string" },
+          "sources": { "$ref": "#/$defs/sources" }
+        }
+      }
+    },
+    "uscis_notices": {
+      "type": "array",
+      "description": "Never holds a receipt number or A-number.",
+      "items": {
+        "type": "object",
+        "required": ["file", "kind"],
+        "properties": {
+          "file": { "type": "string" },
+          "kind": { "type": "string", "description": "As the notice names itself, for example Request for Evidence." },
+          "notice_date": { "$ref": "#/$defs/date" },
+          "due_date_as_printed": { "type": "string" },
+          "statements": {
+            "type": "array",
+            "description": "Each fact the notice states about the user or the filing, compared with the filed copy.",
+            "items": {
+              "type": "object",
+              "required": ["quote"],
+              "properties": {
+                "quote": { "type": "string" },
+                "location": { "type": "string" },
+                "filed_copy_says": { "type": "string" },
+                "filed_copy_location": { "type": "string" },
+                "matches": { "type": "boolean" }
+              }
+            }
+          }
+        }
+      }
+    },
     "external_links_cited": {
       "type": "array",
       "items": {

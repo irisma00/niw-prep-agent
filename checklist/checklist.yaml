@@ -986,3 +986,55 @@
   verify: Go through every file that bears a signature. Quote the date as written. A date that could be read two ways, such as 3/4/26, does not pass.
   on_fail: List the signed documents with no date or an ambiguous one.
   source: practice
+
+# ------------------------------------------- earlier filings and USCIS notices ---
+
+- id: EF-01
+  group: earlier_filings
+  kind: presence
+  check: If the user has filed with USCIS before, is a copy of each earlier filing and each notice about it on file?
+  applies_when: The user says they have filed an I-140 or another petition or application before, whatever the result.
+  pass_when: For each earlier filing the user names, the inbox holds the filing as sent and every notice received about it (receipt, request, decision).
+  verify: Ask the user which filings exist. Match them with files of type prior_filing and uscis_notice.
+  on_fail: List what is missing. The user's own records or the attorney who filed can supply it.
+  source: practice
+
+- id: EF-02
+  group: earlier_filings
+  kind: presence
+  check: If an earlier I-140 was approved, is its approval notice on file?
+  applies_when: The user says an earlier Form I-140 for them was approved.
+  pass_when: A copy of Form I-797, Notice of Approval, for that petition is in the inbox.
+  verify: Look for the notice. Do not copy its receipt number.
+  on_fail: Quote the sentence from S-I140-PROC. Whether to ask for the earlier priority date is an attorney question, so add it to attorney-questions.md.
+  source: S-I140-PROC
+
+- id: EF-03
+  group: earlier_filings
+  kind: crosscheck
+  check: Do the facts in the new documents agree with what was filed before?
+  applies_when: A copy of an earlier filing is in the inbox.
+  pass_when: Every name, date, degree, employer, job title, publication detail and count that appears in both agrees, or a dated document on file explains the change.
+  verify: Add the earlier filing's claims to the ledger and compare them with the current ones.
+  on_fail: Quote both versions with their files. Do not say which one to keep.
+  source: S-INCONSISTENCY
+
+- id: EF-04
+  group: earlier_filings
+  kind: crosscheck
+  check: If USCIS sent a notice that asks for a reply, is the due date printed on it still ahead?
+  applies_when: A request for evidence, a notice of intent to deny or a similar notice is in the inbox.
+  pass_when: The due date printed on the notice is recorded and falls after today's date.
+  verify: Read the date as printed and quote the line. Do not work out a deadline from any other date.
+  on_fail: Quote the date line, or say that no due date could be found. Put the date at the top of the report. Add to attorney-questions.md.
+  source: S-RFE-POLICY
+
+- id: EF-05
+  group: earlier_filings
+  kind: crosscheck
+  check: Does the notice describe the user's own case?
+  applies_when: A notice from USCIS about the user's petition and a copy of that petition are both in the inbox.
+  pass_when: Every fact the notice states about the user or the filing (name, field, the work described, documents it says were or were not sent) matches the filed copy.
+  verify: List each factual statement in the notice and find it in the filed copy. Quote both. Do not say what the notice means or how to answer it.
+  on_fail: Quote each statement that does not match, with the page of the filed copy that shows otherwise. Add to attorney-questions.md.
+  source: practice

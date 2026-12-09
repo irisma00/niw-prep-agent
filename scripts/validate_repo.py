@@ -24,7 +24,7 @@ ROOT = Path(__file__).resolve().parent.parent
 FIELDS = ["id", "group", "kind", "check", "applies_when", "pass_when", "verify", "on_fail", "source"]
 KINDS = {"presence", "crosscheck", "attorney"}
 ALLOWED_TRACKED = {"workspace/README.md", "workspace/inbox/.gitkeep", "workspace/out/.gitkeep"}
-ID_PATTERN = re.compile(r"\b(?:ID|ED|FN|PB|US|RC|SV|NR|FM|PK)-\d{2}\b")
+ID_PATTERN = re.compile(r"\b(?:ID|ED|FN|PB|US|RC|SV|NR|FM|PK|EF)-\d{2}\b")
 
 
 def parse_checklist(path):

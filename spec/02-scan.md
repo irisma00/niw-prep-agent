@@ -7,7 +7,7 @@
 
 1. **List every file before you open any.** Run `python3 scripts/list_inbox.py`. It prints each file with its size, the sets of identical files, and the large files. Unpack zip archives into `workspace/inbox/_extracted/` first and run it again. Record each path in `profile.json` → `files_seen`, written from the repo root (`workspace/inbox/cv.pdf`), with a type from this list:
 
-   `passport`, `i94`, `ead`, `status_document`, `diploma`, `transcript`, `translation`, `credential_evaluation`, `cv`, `publication`, `citing_work`, `citation_record`, `award_or_funding`, `recommendation_letter`, `recommender_cv`, `peer_review_evidence`, `membership`, `media`, `presentation_evidence`, `employment_letter`, `name_affidavit`, `personal_statement`, `proposed_endeavor_statement`, `petition_letter`, `form`, `background_source`, `other`, `unreadable`
+   `passport`, `i94`, `ead`, `status_document`, `diploma`, `transcript`, `translation`, `credential_evaluation`, `cv`, `publication`, `citing_work`, `citation_record`, `award_or_funding`, `recommendation_letter`, `recommender_cv`, `peer_review_evidence`, `membership`, `media`, `presentation_evidence`, `employment_letter`, `name_affidavit`, `personal_statement`, `proposed_endeavor_statement`, `petition_letter`, `form`, `prior_filing`, `uscis_notice`, `background_source`, `other`, `unreadable`
 
    Guess the type from the file and folder name for now. Correct it when you read the file. `background_source` is a saved web page, report or article that the user's documents rely on.
 
@@ -47,6 +47,8 @@
    | narrative documents | existence, signed?, dated?, and checkable facts only (see `00-boundaries.md`) |
    | name_affidavit | every name form it lists, signed?, dated?, sworn or notarized? |
    | background_source | title, who published it, its own date, the date it was saved, and the passages the user's documents rely on |
+   | prior_filing | which form, the date filed, the result, and its factual claims as ledger rows marked with that file |
+   | uscis_notice | kind of notice, its date, the due date as printed, and each fact it states about the user or the filing. Not the receipt number or A-number. |
    | form | form number, edition date printed at the bottom, signed?, items left blank, and each typed answer that a document can confirm (names, degree, school, employer, job title, dates). Not ID numbers, birth dates or addresses. |
 
 3. **Build the ledger.** Claims come from documents written by the user or about the user: the CV, narrative documents, name statements, recommendation letters and employment letters. Each factual claim in them becomes a row: the claim verbatim, where it appears, and the evidence found so far (file, page, quote).

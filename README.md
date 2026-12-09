@@ -11,7 +11,7 @@
 <p align="center">
   <a href="https://github.com/irisma00/niw-prep-agent/stargazers"><img src="https://img.shields.io/github/stars/irisma00/niw-prep-agent?style=flat&logo=github&logoColor=e2e8f0&label=stars&labelColor=0f172a&color=334155" alt="Stars"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-GPL--3.0-334155?style=flat&labelColor=0f172a" alt="License: GPL 3.0"></a>
-  <a href="checklist/checklist.yaml"><img src="https://img.shields.io/badge/checks-95-334155?style=flat&labelColor=0f172a" alt="95 checks"></a>
+  <a href="checklist/checklist.yaml"><img src="https://img.shields.io/badge/checks-100-334155?style=flat&labelColor=0f172a" alt="100 checks"></a>
   <a href="knowledge/sources.md"><img src="https://img.shields.io/badge/rules%20read-Dec%202026-334155?style=flat&labelColor=0f172a" alt="Rules read from official pages in December 2026"></a>
 </p>
 
@@ -63,7 +63,7 @@ USCIS can now deny a petition with missing evidence without asking for more firs
 - A form has a blank item, or an answer that does not match your documents.
 - A paper, degree or award is dated after your filing date.
 
-See all 95 checks in [`checklist/checklist.yaml`](checklist/checklist.yaml).
+See all 100 checks in [`checklist/checklist.yaml`](checklist/checklist.yaml).
 
 ## How it works
 
@@ -72,7 +72,7 @@ flowchart LR
     A[Your files] --> B[Scan]
     B --> C[Public lookups]
     C --> D[Questions for you]
-    D --> E[95 checks]
+    D --> E[100 checks]
     E --> F[Report]
     E --> G[Questions for your lawyer]
 ```
@@ -113,7 +113,7 @@ These are instructions, not guarantees. Your AI provider still gets what the age
 | `AGENTS.md` | The agent's instructions |
 | `spec/` | One file per step, plus the rules on legal advice |
 | `docs/what-to-collect.md` | A starting list for newcomers |
-| `checklist/` | The 95 checks |
+| `checklist/` | The 100 checks |
 | `knowledge/` | Quotes from USCIS and federal rules, with links and dates |
 | `schemas/` | The format of the output files |
 | `rubric/` | How to test the agent |
@@ -124,7 +124,7 @@ These are instructions, not guarantees. Your AI provider still gets what the age
 
 ## Status
 
-This is the first version, [0.1.0](CHANGELOG.md). It was tested on made-up applicants with one AI agent. It is built for researchers and engineers. It does not yet cover founders, doctors, or replies to USCIS requests for more evidence.
+This is the first version, [0.1.0](CHANGELOG.md). It was tested on made-up applicants with one AI agent. It is built for researchers and engineers. It does not yet cover founders or doctors. If USCIS sends you a notice, the agent can compare it with what you filed and show the due date. It does not help write a reply.
 
 Rules change. Check fees and form dates on [uscis.gov](https://www.uscis.gov/i-140) before you file.
 

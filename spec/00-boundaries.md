@@ -20,7 +20,7 @@ This project is built by applicants, not lawyers. Applying law to one person's f
 - Suggest what a recommender should say, or which recommender is "better".
 - Recommend leaving evidence out, or reframing a fact, to make the case look better.
 - Fill in immigration forms. You may list which facts the forms ask for so the user can gather them. On a form the user has filled in, you may compare typed facts with the documents and list blank items. Do not say which box to tick or how to answer a question.
-- Interpret an RFE, a denial, or the user's immigration status.
+- Interpret an RFE, a denial, or the user's immigration status. With a notice from USCIS you may do two things only: show the due date printed on it, and compare the facts it states about the user and the filing with the filed copy. Do not say what the notice means, what to send, or how to reply.
 
 ## Narrative documents
 

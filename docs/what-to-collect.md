@@ -102,6 +102,8 @@ Forms, editions, fees and addresses change often. The agent reads the current US
 | Form G-28 | You have an attorney | USCIS | FM-01 |
 | Form I-907 | You want premium processing | USCIS | FM-05 |
 | Filing fees | Always | USCIS | FM-04 |
+| A copy of anything you filed with USCIS before, and every notice about it | You have filed before | practice | EF-01 to EF-03 |
+| Approval notice (Form I-797) of an earlier approved I-140 | You have one | USCIS | EF-02 |
 | Every item on each form answered, with "N/A" or "None" where the instructions say so | Always | USCIS | FM-07 |
 | Form answers that match your documents (names, degree, employer, dates) | Always | practice | FM-06 |
 

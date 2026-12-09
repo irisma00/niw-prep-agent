@@ -8,6 +8,7 @@
 Write for the applicant: someone smart, not a lawyer, who wants to know what to do next. Use this order.
 
 1. **The notice** from `spec/00-boundaries.md`, verbatim.
+   If EF-04 applies, the next line is the due date exactly as printed on the USCIS notice, with the file it came from.
 2. **Where things stand**, in three or four sentences: how many items pass, fail, are unknown; the planned filing date used. Then **"Do these first"**: at most five lines, each one request or task, most time-consuming first. A reader who stops here should know what to do this week.
 3. **To do**, as a table sorted by who has to act, because requests to other people take longest:
 
@@ -38,6 +39,11 @@ A plain numbered list the user can hand to a lawyer:
 - every checklist item of `kind: attorney`
 - every finding from section 6 above, phrased as a question: "My I-Corps award appears to be NSF-funded (source: ___). Should this be presented as government funding, and what proof is needed?"
 - every conflict that a primary document does not settle
+- these standing questions, each only when it applies. Ask them; never answer them:
+  - "Is my planned work described specifically enough, and tied to the right sources?" (a statement about planned work exists or is still to be written)
+  - "Who should write my letters, and how many do I need?" (letters are missing or still planned)
+  - "I have filed before. What happens to my priority date if I file again?" (an earlier filing exists)
+  - "A notice from USCIS is due on ___. Who prepares the reply, and by when will I see a draft?" (EF-04 applies)
 
 ## Finished when
 
