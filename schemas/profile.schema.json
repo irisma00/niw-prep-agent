@@ -41,6 +41,8 @@
           "path": { "type": "string" },
           "type": { "type": "string", "description": "One of the types listed in spec/02-scan.md." },
           "language": { "type": "string" },
+          "read": { "enum": ["full", "partial", "none"], "description": "How much of the file could be read. For partial, the note says which parts could not." },
+          "duplicate_of": { "type": "string", "description": "Path of the identical file that was read instead of this one." },
           "note": { "type": "string" }
         }
       }
@@ -180,6 +182,16 @@
         "total": { "type": "integer" },
         "snapshot_date": { "$ref": "#/$defs/date" },
         "snapshot_file": { "type": "string" },
+        "citing_works_source": {
+          "type": "object",
+          "description": "Where the list of citing works came from. A count from one source is never compared with a count from another.",
+          "properties": {
+            "name": { "type": "string" },
+            "url": { "type": "string" },
+            "fetched_on": { "type": "string", "format": "date" },
+            "count": { "type": "integer" }
+          }
+        },
         "citing_works": {
           "type": "array",
           "items": {

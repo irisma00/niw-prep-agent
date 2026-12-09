@@ -11,6 +11,7 @@ Run this before opening a pull request. It checks that:
   - every checklist id mentioned in the docs and specs exists
   - the JSON schemas parse
   - links between Markdown files point at files that exist
+  - the check count and the 'rules read' date in README.md are current
   - nothing under workspace/ is tracked by git, apart from the placeholders
 """
 import json
@@ -86,9 +87,15 @@ def main():
             problems.append(f"{path.relative_to(ROOT)}: not valid JSON ({error})")
 
     readme = (ROOT / "README.md").read_text(encoding="utf-8")
-    for count in re.findall(r"(\d+) yes/no", readme):
+    for count in re.findall(r"(\d+) (?:yes/no|checks)\b|badge/checks-(\d+)-", readme):
+        count = count[0] or count[1]
         if int(count) != len(items):
-            problems.append(f"README.md says {count} yes/no items; the checklist has {len(items)}")
+            problems.append(f"README.md says {count} checks; the checklist has {len(items)}")
+    read_on = re.search(r"read on the official page on \*\*(\d{4})-(\d{2})-\d{2}\*\*", (ROOT / "knowledge" / "sources.md").read_text(encoding="utf-8"))
+    badge = re.search(r"badge/rules%20read-([A-Za-z]{3})%20(\d{4})-", readme)
+    months = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split()
+    if read_on and badge and (badge.group(2), badge.group(1)) != (read_on.group(1), months[int(read_on.group(2)) - 1]):
+        problems.append("README.md 'rules read' badge does not match the date in knowledge/sources.md")
 
     try:
         tracked = subprocess.run(["git", "ls-files", "workspace"], cwd=ROOT, capture_output=True, text=True, timeout=20)

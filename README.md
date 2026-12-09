@@ -10,9 +10,9 @@
 
 <p align="center">
   <a href="https://github.com/irisma00/niw-prep-agent/stargazers"><img src="https://img.shields.io/github/stars/irisma00/niw-prep-agent?style=flat&logo=github&logoColor=e2e8f0&label=stars&labelColor=0f172a&color=334155" alt="Stars"></a>
-  <a href="https://github.com/irisma00/niw-prep-agent/forks"><img src="https://img.shields.io/github/forks/irisma00/niw-prep-agent?style=flat&label=forks&labelColor=0f172a&color=334155" alt="Forks"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-GPL--3.0-334155?style=flat&labelColor=0f172a" alt="License: GPL 3.0"></a>
-  <a href="https://github.com/irisma00/niw-prep-agent/commits/main"><img src="https://img.shields.io/github/last-commit/irisma00/niw-prep-agent?style=flat&label=updated&labelColor=0f172a&color=334155" alt="Last update"></a>
+  <a href="checklist/checklist.yaml"><img src="https://img.shields.io/badge/checks-89-334155?style=flat&labelColor=0f172a" alt="89 checks"></a>
+  <a href="knowledge/sources.md"><img src="https://img.shields.io/badge/rules%20read-Dec%202026-334155?style=flat&labelColor=0f172a" alt="Rules read from official pages in December 2026"></a>
 </p>
 
 <p align="center">
@@ -62,7 +62,7 @@ USCIS can now deny a petition with missing evidence without asking for more firs
 - A transcript is marked unofficial. A translation is not certified. A link is dead.
 - A paper, degree or award is dated after your filing date.
 
-See all 86 checks in [`checklist/checklist.yaml`](checklist/checklist.yaml).
+See all 89 checks in [`checklist/checklist.yaml`](checklist/checklist.yaml).
 
 ## How it works
 
@@ -71,12 +71,13 @@ flowchart LR
     A[Your files] --> B[Scan]
     B --> C[Public lookups]
     C --> D[Questions for you]
-    D --> E[86 checks]
+    D --> E[89 checks]
     E --> F[Report]
     E --> G[Questions for your lawyer]
 ```
 
 - **It reads first and asks later.** It does not ask what your files already answer.
+- **It does not guess.** If it cannot read part of a file, it says so.
 - **It shows its proof.** Every finding quotes its source.
 - **It uses official pages.** It reads fees and form dates from USCIS, not from memory. See the [pages it uses](knowledge/uscis-links.md).
 - **It knows its limits.** Legal questions go on a list for your lawyer.
@@ -111,11 +112,11 @@ These are instructions, not guarantees. Your AI provider still gets what the age
 | `AGENTS.md` | The agent's instructions |
 | `spec/` | One file per step, plus the rules on legal advice |
 | `docs/what-to-collect.md` | A starting list for newcomers |
-| `checklist/` | The 86 checks |
+| `checklist/` | The 89 checks |
 | `knowledge/` | Quotes from USCIS and federal rules, with links and dates |
 | `schemas/` | The format of the output files |
 | `rubric/` | How to test the agent |
-| `scripts/` | Two small checks: one for a run, one for this repo |
+| `scripts/` | Three small tools: list your files, check a run, check this repo |
 | `workspace/` | Your files and results. Never committed. |
 
 </details>

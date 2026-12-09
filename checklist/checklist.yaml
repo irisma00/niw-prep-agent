@@ -793,6 +793,36 @@
   on_fail: List what the CV is missing or has out of date.
   source: practice
 
+- id: NR-11
+  group: narrative
+  kind: crosscheck
+  check: Is each employer, school and funder named the same way in every document?
+  applies_when: Two or more documents name the same organization.
+  pass_when: Each organization appears under one name everywhere, or a document on file shows that the different names are the same organization (a short form, a former name, a parent body, a translated name).
+  verify: Collect every form of each organization's name from the CV, letters, diplomas, award letters, forms and narrative documents.
+  on_fail: Quote each form with its file. Say which document, if any, links them.
+  source: practice
+
+- id: NR-12
+  group: narrative
+  kind: crosscheck
+  check: Does each number mean the same thing in the claim as in its source?
+  applies_when: A CV, letter or narrative document states a count, amount, rate or rank.
+  pass_when: For every such number, the source gives the same figure for the same thing, the same period and the same group. A total is not stated as a monthly figure, downloads are not stated as users, and a rate for one year is not stated as the usual rate.
+  verify: For ledger rows of type count and amount, read the words around the number in both the claim and the source.
+  on_fail: Quote the claim and the source side by side, and name the word that differs.
+  source: practice
+
+- id: NR-13
+  group: narrative
+  kind: crosscheck
+  check: Are exhibit numbers in order, and does every reference point to the right exhibit?
+  applies_when: An exhibit list exists.
+  pass_when: No exhibit number is skipped or used twice, and each "see Exhibit" reference in the documents names the exhibit that holds that item.
+  verify: Read the exhibit list in order. Then follow every exhibit reference in the petition letter and statements.
+  on_fail: List skipped and repeated numbers, and each reference with the exhibit it should name.
+  source: practice
+
 # ------------------------------------------------------------ forms and fees ---
 
 - id: FM-01
