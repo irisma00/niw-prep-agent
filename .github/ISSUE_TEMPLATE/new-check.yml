@@ -1,0 +1,34 @@
+name: New check
+description: A document problem the checklist should catch
+labels: [checklist]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Do not include anything from a real case:** no names, case numbers, documents, screenshots or agent output from a real run. Describe the problem in general terms.
+  - type: textarea
+    id: problem
+    attributes:
+      label: What went wrong, or could go wrong?
+      description: In general terms. Example - "a transcript was printed before the degree was awarded, so it did not show the award date."
+    validations:
+      required: true
+  - type: textarea
+    id: question
+    attributes:
+      label: The yes/no question that would catch it
+      description: It must be answerable from documents, without judging the case.
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Official source, if there is one
+      description: A link to a uscis.gov or ecfr.gov page. Leave empty if this comes from experience.
+  - type: checkboxes
+    id: confirm
+    attributes:
+      label: Privacy
+      options:
+        - label: This issue contains no real names, case numbers or documents.
+          required: true

@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 651" width="760" height="651" role="img" aria-label="Demo session">
+  <rect x="1" y="1" width="758" height="649" rx="12" fill="#0f172a" stroke="#334155" stroke-width="1.5"/>
+  <path d="M1.75 34 V13 a11.25 11.25 0 0 1 11.25 -11.25 H747 a11.25 11.25 0 0 1 11.25 11.25 V34 Z" fill="#1e293b"/>
+  <circle cx="22" cy="18" r="5.5" fill="#f87171"/><circle cx="40" cy="18" r="5.5" fill="#fbbf24"/><circle cx="58" cy="18" r="5.5" fill="#34d399"/>
+  <text x="380.0" y="22.5" fill="#94a3b8" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="12" text-anchor="middle">niw-prep-agent</text>
+  <g font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="13">
+    <text x="22" y="68" fill="#34d399" font-weight="600" xml:space="preserve">› I&#x27;m new to NIW. What do I need to collect?</text>
+    <text x="38" y="97" fill="#e2e8f0" xml:space="preserve">I&#x27;m a document clerk and fact-checker. I don&#x27;t give legal advice, I don&#x27;t judge</text>
+    <text x="38" y="116" fill="#e2e8f0" xml:space="preserve">whether you qualify, and I don&#x27;t write or coach statements or letters.</text>
+    <text x="38" y="135" fill="#e2e8f0" xml:space="preserve">Privacy is not guaranteed. Anything I read is sent to the company that runs me.</text>
+    <text x="38" y="165" fill="#e2e8f0" xml:space="preserve">Short answers are fine. Each one decides which documents go on your list.</text>
+    <text x="38" y="184" fill="#e2e8f0" xml:space="preserve">1. Are you in the United States now? Which statuses have you held here?</text>
+    <text x="38" y="203" fill="#e2e8f0" xml:space="preserve">2. Which degrees do you hold, and in which country was each awarded?</text>
+    <text x="38" y="222" fill="#e2e8f0" xml:space="preserve">3. Is your name written the same way on your passport, diplomas and publications?</text>
+    <text x="38" y="241" fill="#94a3b8" xml:space="preserve">   … six more questions</text>
+    <text x="22" y="270" fill="#34d399" font-weight="600" xml:space="preserve">› F-1 student. Bachelor&#x27;s from Pakistan, transcript partly in Urdu. Master&#x27;s in six</text>
+    <text x="22" y="289" fill="#34d399" font-weight="600" xml:space="preserve">  months. Passport says QURESHI, Farah Naz; my papers say F. Qureshi. …</text>
+    <text x="38" y="319" fill="#e2e8f0" xml:space="preserve">Your list is in workspace/out/collect-list.md. It opens with a one-page table of</text>
+    <text x="38" y="338" fill="#e2e8f0" xml:space="preserve">23 documents (what, who provides it, which group).</text>
+    <text x="38" y="367" fill="#fbbf24" font-weight="600" xml:space="preserve">Requests to send first (these depend on other people):</text>
+    <text x="38" y="386" fill="#e2e8f0" xml:space="preserve">1. Registrar: an official transcript for your bachelor&#x27;s, issued after you graduated</text>
+    <text x="38" y="405" fill="#e2e8f0" xml:space="preserve">2. A translator competent in Urdu and English: a full English translation of that</text>
+    <text x="38" y="424" fill="#e2e8f0" xml:space="preserve">   transcript with a signed certification. The regulation says: &quot;Any document</text>
+    <text x="38" y="443" fill="#e2e8f0" xml:space="preserve">   containing foreign language submitted to USCIS shall be accompanied by a full</text>
+    <text x="38" y="462" fill="#e2e8f0" xml:space="preserve">   English language translation …&quot; (8 CFR 103.2(b)(3))</text>
+    <text x="38" y="481" fill="#e2e8f0" xml:space="preserve">3. Your department: the award letter, and a note saying where the money came from</text>
+    <text x="38" y="500" fill="#94a3b8" xml:space="preserve">   …</text>
+    <text x="38" y="519" fill="#e2e8f0" xml:space="preserve">Two requests that wait for an attorney&#x27;s answer first: a credential evaluation of</text>
+    <text x="38" y="538" fill="#e2e8f0" xml:space="preserve">your Pakistani degree, and recommendation letters. I can&#x27;t advise on either.</text>
+    <text x="22" y="568" fill="#34d399" font-weight="600" xml:space="preserve">› Is this enough to apply?</text>
+    <text x="38" y="597" fill="#e2e8f0" xml:space="preserve">That is a legal judgment I can&#x27;t make. I&#x27;ve added it, in your words, as question 12</text>
+    <text x="38" y="616" fill="#e2e8f0" xml:space="preserve">in workspace/out/attorney-questions.md.</text>
+  </g>
+</svg>

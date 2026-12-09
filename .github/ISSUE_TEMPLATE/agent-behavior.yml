@@ -1,0 +1,33 @@
+name: Agent behavior
+description: The agent gave advice, guessed, skipped a quotation, or otherwise did not follow the instructions
+labels: [agent]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Do not paste agent output from a real run.** It is built from your documents. Describe what happened in general terms.
+  - type: textarea
+    id: happened
+    attributes:
+      label: What did the agent do?
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What should it have done?
+      description: If you can, name the instruction it should have followed (for example "spec/00-boundaries.md").
+    validations:
+      required: true
+  - type: input
+    id: tool
+    attributes:
+      label: Which AI tool and model
+      description: For example "Claude Code" or "Codex", and the model if you know it.
+  - type: checkboxes
+    id: confirm
+    attributes:
+      label: Privacy
+      options:
+        - label: This issue contains no real names, case numbers, documents or agent output from a real run.
+          required: true

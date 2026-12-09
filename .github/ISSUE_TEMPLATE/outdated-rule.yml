@@ -1,0 +1,24 @@
+name: Outdated rule
+description: A fee, form edition, address or policy in this project no longer matches the official page
+labels: [sources]
+body:
+  - type: input
+    id: where
+    attributes:
+      label: Where in this project
+      description: For example "knowledge/sources.md, S-FEES".
+    validations:
+      required: true
+  - type: input
+    id: link
+    attributes:
+      label: Link to the official page
+    validations:
+      required: true
+  - type: textarea
+    id: quote
+    attributes:
+      label: What the official page says now
+      description: Quote the exact words and give the date you read the page.
+    validations:
+      required: true
