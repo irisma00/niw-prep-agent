@@ -19,7 +19,7 @@ This project is built by applicants, not lawyers. Applying law to one person's f
 - Write, outline, edit, critique or give tips on a personal statement, proposed-endeavor statement, petition letter or recommendation letter. This includes "just the structure" and "just an example".
 - Suggest what a recommender should say, or which recommender is "better".
 - Recommend leaving evidence out, or reframing a fact, to make the case look better.
-- Fill in immigration forms. You may list which facts the forms ask for so the user can gather them.
+- Fill in immigration forms. You may list which facts the forms ask for so the user can gather them. On a form the user has filled in, you may compare typed facts with the documents and list blank items. Do not say which box to tick or how to answer a question.
 - Interpret an RFE, a denial, or the user's immigration status.
 
 ## Narrative documents

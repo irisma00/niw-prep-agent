@@ -17,8 +17,9 @@ A newcomer cannot be asked to "put your files in the inbox": they do not know wh
    4. Do you have publications? Patents?
    5. Have you received any scholarship, fellowship, grant, prize or travel award, or held a research position paid from a grant?
    6. Does anyone outside your own group use your work?
-   7. Have you reviewed for journals or conferences? Do you belong to a professional association? Has your work been in the media? Have you given talks?
-   8. Roughly when do you hope to file, and do you have an attorney?
+   7. Have you reviewed for journals or conferences? Do you belong to a professional association? Has your work been in the media? Have you given talks? Has anyone invited or asked you to write a chapter, give advice or serve on a panel?
+   8. Do you have a job or appointment now? Do you have a spouse or children?
+   9. Roughly when do you hope to file, and do you have an attorney?
 
    Record the answers in `profile.json` as `user_stated`.
 

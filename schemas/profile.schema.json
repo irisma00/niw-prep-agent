@@ -339,7 +339,24 @@
           "form": { "type": "string" },
           "file": { "type": "string" },
           "edition_date": { "type": "string" },
-          "signed": { "type": "boolean" }
+          "signed": { "type": "boolean" },
+          "blank_items": { "type": "array", "items": { "type": "string" }, "description": "Page, part and item number of each item left blank." },
+          "answers_compared": {
+            "type": "array",
+            "description": "Typed answers that a document on file can confirm. Never ID numbers, birth dates or addresses.",
+            "items": {
+              "type": "object",
+              "required": ["item", "answer"],
+              "properties": {
+                "item": { "type": "string", "description": "Page, part and item number." },
+                "answer": { "type": "string" },
+                "document": { "type": "string" },
+                "document_says": { "type": "string" },
+                "agrees": { "type": "boolean" }
+              }
+            }
+          },
+          "items_for_user_to_check": { "type": "array", "items": { "type": "string" }, "description": "Items holding ID numbers, birth dates or addresses, named by part and item number only." }
         }
       }
     },

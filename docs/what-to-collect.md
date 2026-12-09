@@ -18,6 +18,7 @@ If you run the agent and say "I'm new", it asks a few questions and gives you a 
 | Most recent I-94 arrival record | You are in the United States | You, from the Customs and Border Protection I-94 website | practice | ID-02 |
 | Work permit (EAD) cards, front and back | You have ever had one, for example for OPT | You | practice | ID-11 |
 | I-20, DS-2019 or approval notice for each status you have held | You have lived in the United States | ★ Your school's international office or your sponsor, if you lost one | practice | ID-12 |
+| Passport page of your spouse and each child, with numbers and birth dates blacked out | A form will list them | You | practice | ID-13 |
 | A signed, dated statement listing every form of your name | Your name is written differently on any two documents (passport, diploma, papers) | You; ask an attorney about the wording | practice | ID-03 to ID-08 |
 
 ## 2. Your education
@@ -41,6 +42,7 @@ If you run the agent and say "I'm new", it asks a few questions and gives you a 
 | Citation record (for example your Google Scholar profile) printed to PDF from the site, with the date showing | You have publications | You | USCIS | PB-06 |
 | Copies of the papers that cite your work and that your documents will rely on: first page, the page citing you, and the reference entry | You plan to point to specific citations | You | USCIS | PB-08, PB-09 |
 | A written confirmation of what you did on a multi-author work | Your documents describe your specific role and you are not the only author | ★ A co-author or your supervisor | practice | PB-10 |
+| A letter from your employer that shows your current job title and start date | You have a job or appointment | ★ Your employer's human resources office or your department | practice | ED-14 |
 
 ## 4. Money you have received for your work
 
@@ -77,6 +79,8 @@ Who to ask and what the letters should say are questions for your attorney. The 
 | Membership certificate, plus the organization's page on what that membership requires | You belong to a professional association | You | USCIS | SV-03 |
 | Media coverage that names you or your work, with outlet and date | You have any | You | USCIS | SV-04 |
 | Conference program listing your talk | You have given talks | You | practice | SV-05 |
+| The email or letter for each invitation or request you mention (a chapter, a panel, advice, use of your work) | You mention any | You, from your mailbox; ★ the sender, if you lost it | practice | SV-06 |
+| A saved, dated page for each rank, impact factor or acceptance rate you cite | Your documents cite any | You, from the site of the body that publishes the figure | practice | NR-14 |
 
 ## 8. Statements
 
@@ -98,6 +102,8 @@ Forms, editions, fees and addresses change often. The agent reads the current US
 | Form G-28 | You have an attorney | USCIS | FM-01 |
 | Form I-907 | You want premium processing | USCIS | FM-05 |
 | Filing fees | Always | USCIS | FM-04 |
+| Every item on each form answered, with "N/A" or "None" where the instructions say so | Always | USCIS | FM-07 |
+| Form answers that match your documents (names, degree, employer, dates) | Always | practice | FM-06 |
 
 ## Three habits that save trouble
 

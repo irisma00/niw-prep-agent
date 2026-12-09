@@ -23,6 +23,7 @@ Write for the applicant: someone smart, not a lawyer, who wants to know what to 
 7. **Ready**: a short list of what passed, by group.
 8. **What I could not check**, and how to check it by hand.
 9. **Rules checked on**: the dates from `knowledge/sources.md`, with a reminder to confirm fees and form editions on uscis.gov before filing.
+10. **Check these yourself**: the form items the agent did not compare because they hold ID numbers, birth dates or addresses. Name each item by form, part and item number. Do not show the values.
 
 Every finding in sections 3 to 6 gives its evidence inline: the file and page, and the exact words, in quotation marks. Every statement about a rule gives the quoted text and the link. A reader should be able to check any line of the report without asking you where it came from.
 

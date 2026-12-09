@@ -47,7 +47,7 @@
    | narrative documents | existence, signed?, dated?, and checkable facts only (see `00-boundaries.md`) |
    | name_affidavit | every name form it lists, signed?, dated?, sworn or notarized? |
    | background_source | title, who published it, its own date, the date it was saved, and the passages the user's documents rely on |
-   | form | form number, edition date printed at the bottom, signed? |
+   | form | form number, edition date printed at the bottom, signed?, items left blank, and each typed answer that a document can confirm (names, degree, school, employer, job title, dates). Not ID numbers, birth dates or addresses. |
 
 3. **Build the ledger.** Claims come from documents written by the user or about the user: the CV, narrative documents, name statements, recommendation letters and employment letters. Each factual claim in them becomes a row: the claim verbatim, where it appears, and the evidence found so far (file, page, quote).
 

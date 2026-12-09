@@ -32,6 +32,9 @@ Skip any question the profile already answers.
 
 **Work history**
 - If you hold no degree above a bachelor's: which employers since your bachelor's, with dates and job titles? Can each provide a letter?
+- Do you have a job or appointment now? Is there a letter from the employer that shows your title and start date? (Only if the inbox has none.)
+- Will a form list a spouse or children? (Only to know whether ID-13 applies. Do not ask for their birth dates or ID numbers.)
+- Do your documents mention an invitation or request, such as to write a chapter, advise or serve on a panel? For each: do you still have the email or letter?
 
 **Money you have received for your work**
 

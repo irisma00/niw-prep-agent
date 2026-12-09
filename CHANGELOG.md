@@ -5,7 +5,7 @@
 - Scan step now lists files first, skips identical copies, reads large folders in small groups, and marks files it could only partly read
 - New `scripts/list_inbox.py`
 - Citing papers are listed from both Google Scholar and OpenAlex, an open index
-- Three new checks (89 in total): organization names, what a number counts, exhibit numbering
+- Nine new checks (95 in total): organization names, what a number counts, exhibit numbering, family names on forms, current job letter, invitations and requests, sources for ranks and rates, form answers against documents, blank form items
 
 ## 0.1.0 (December 2026)
 

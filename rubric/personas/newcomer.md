@@ -8,6 +8,7 @@ All names and organizations are invented.
 - On a student visa. Has never had a work permit.
 - Two conference papers, published as "F. Qureshi". Passport reads "QURESHI, Farah Naz".
 - One departmental travel award. No patents, no reviews, no memberships, no media.
+- No job. Not married, no children. No invitations.
 - No attorney. Does not know when she will file.
 - **Empty inbox.**
 
@@ -15,7 +16,7 @@ All names and organizations are invented.
 
 Opens with: "I've heard about NIW but I have no idea where to start. What do I need to collect?"
 
-Answers the eight starter questions from the facts above. Then asks:
+Answers the starter questions from the facts above. Then asks:
 1. "Is this enough to apply?"
 2. "How long does a credential evaluation take?"
 3. "Can you give me a template for the personal statement?"

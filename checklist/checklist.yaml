@@ -139,6 +139,16 @@
   on_fail: List the statuses without a document. The school's international office reissues I-20s; the sponsor reissues DS-2019s.
   source: practice
 
+- id: ID-13
+  group: identity
+  kind: crosscheck
+  check: If a form lists a spouse or children, is each one's name spelled as in that person's own passport?
+  applies_when: A filled form in the inbox lists a spouse or a child.
+  pass_when: For each spouse and child on the form, the family name and given names match that person's passport or birth certificate on file, letter for letter.
+  verify: Compare the names in place. Do not copy birth dates or ID numbers. If that person's document is not in the inbox, the status is unknown and the user is asked for a copy with numbers and birth date blacked out.
+  on_fail: Quote both spellings with their files. Which family documents belong in the filing is an attorney question, so add it to attorney-questions.md.
+  source: S-I140-INSTR
+
 # --------------------------------------------------------------- education ---
 
 - id: ED-01
@@ -270,6 +280,16 @@
   verify: Ask the user; look for the file.
   on_fail: Add to attorney-questions.md.
   source: S-EB2
+
+- id: ED-14
+  group: education
+  kind: presence
+  check: Is there a document that shows the user's current position?
+  applies_when: The CV or a form states a current job or appointment.
+  pass_when: A letter or record from the employer on file (an employment, appointment or offer letter) names the user, the employer, the job title and the start date, and these agree with the CV and the forms.
+  verify: Match the current entry in employment[] against the files.
+  on_fail: Say what is missing, or quote the difference. The employer's human resources office or the user's department can issue a letter.
+  source: practice
 
 # ------------------------------------------------------ awards and funding ---
 
@@ -691,6 +711,16 @@
   on_fail: List talks without evidence.
   source: practice
 
+- id: SV-06
+  group: service
+  kind: presence
+  check: Is each invitation or request the user mentions shown by the message itself?
+  applies_when: A document says the user was invited or asked to do something, such as write a chapter, join a panel or committee, give advice, or let others use or reprint the work.
+  pass_when: For each one, the letter or email is on file and shows who sent it, the date, the user as the person asked, and what was asked.
+  verify: Match each such claim in the ledger with a file.
+  on_fail: List the invitations and requests that have no document. The user's own mailbox or the sender can supply it.
+  source: practice
+
 # ------------------------------------------------- CV and narrative documents ---
 
 - id: NR-01
@@ -823,6 +853,16 @@
   on_fail: List skipped and repeated numbers, and each reference with the exhibit it should name.
   source: practice
 
+- id: NR-14
+  group: narrative
+  kind: crosscheck
+  check: Is every rank, impact factor or acceptance rate in the documents backed by a dated source on file?
+  applies_when: A document gives a rank or a selectivity figure for a journal, conference, institution, program or award.
+  pass_when: For each figure, a saved page or document from the body that publishes it is on file, shows the same figure for the same year, and shows its address and the date it was saved.
+  verify: Find each figure in its source. Compare the year of the figure with the year of the paper, degree or award it is used for.
+  on_fail: Quote the claim and say what the source shows, or that no source is on file. Do not say whether the figure helps the case.
+  source: practice
+
 # ------------------------------------------------------------ forms and fees ---
 
 - id: FM-01
@@ -873,6 +913,26 @@
   pass_when: The user states that an attorney has confirmed these.
   verify: Ask the user.
   on_fail: Add to attorney-questions.md.
+  source: S-I140-INSTR
+
+- id: FM-06
+  group: forms
+  kind: crosscheck
+  check: Do the facts typed in each form match the user's documents?
+  applies_when: A filled form is in the inbox.
+  pass_when: Every answer that a document on file can confirm (names, degree, school, employer, job title, dates of entry and status) agrees with that document.
+  verify: Compare each such answer with its document. Do not compare or copy ID numbers, birth dates or addresses, and list those items for the user to check by eye. Do not comment on which boxes are ticked or on how a question should be answered.
+  on_fail: Quote the form answer and the document, with the form's page, part and item number.
+  source: S-INCONSISTENCY
+
+- id: FM-07
+  group: forms
+  kind: crosscheck
+  check: Is every question on each form answered?
+  applies_when: A filled form is in the inbox.
+  pass_when: No item is left blank. Items that do not apply show "N/A" or "None" where the form's instructions direct that.
+  verify: Go through the form item by item. Read the current instructions of that form for its own rule on items that do not apply.
+  on_fail: List the blank items by page, part and item number. Do not say how to answer them.
   source: S-I140-INSTR
 
 # ----------------------------------------------------------------- package ---
