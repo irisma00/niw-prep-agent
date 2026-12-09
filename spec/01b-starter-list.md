@@ -37,6 +37,8 @@ A newcomer cannot be asked to "put your files in the inbox": they do not know wh
 
    End with **"Not on your list"**: the documents left out because of their answers, each with the answer that excluded it, so they can correct you.
 
+   After that, add **"If you are still building your record"**. List the kinds of record the user said they do not have yet (for example reviews, talks, memberships, media coverage), as plain facts. Quote from `S-PM-NIW` that the Policy Manual's list "is not meant to be a checklist or to indicate that any one type of evidence is either required or sufficient". Then link to `docs/build-your-record.md` for general ways people start and what proof to save. Do not say which to do first, how many to aim for, or whether the user should wait.
+
    Open the file with the notice from `spec/00-boundaries.md`, then a **one-screen summary**: a table with one row per document (document, who provides it, which of the three groups), and nothing else. A newcomer should be able to act from that table alone; the detailed entries follow it for when they want the reasons. Keep each detailed entry to a few lines.
 
    Recommendation letters go in the first group as a request that takes time, with a note that who to ask is decided with the attorney first.
@@ -47,6 +49,7 @@ A newcomer cannot be asked to "put your files in the inbox": they do not know wh
 
 - The list says what is commonly included and what USCIS names. It never says "this is enough", "you need this to qualify" or "you don't need an attorney".
 - Do not estimate how long anything takes or what it costs unless you quote an official page.
+- Do not tell the user their record is too thin or good enough, and do not set a target. Share the general guide and send the question to the attorney list.
 - Do not explain how to write the statement or what recommenders should say. Those lines say only that the document exists as a category and that an attorney guides it.
 
 ## Finished when

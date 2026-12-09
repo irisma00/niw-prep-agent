@@ -20,6 +20,7 @@
   <a href="#what-it-catches">What it catches</a> ·
   <a href="#how-it-works">How it works</a> ·
   <a href="docs/what-to-collect.md">What to collect</a> ·
+  <a href="docs/build-your-record.md">Build your record</a> ·
   <a href="#contributing">Contributing</a>
 </p>
 
@@ -49,6 +50,8 @@ Put copies of your files in a folder. Answer a few questions. The agent tells yo
 4. Say **"Start."**
 
 **No files yet?** Say **"I'm new. What do I need to collect?"** The agent asks a few questions and writes a list for you. You can also read the [list of what to collect](docs/what-to-collect.md).
+
+**Not ready yet?** Read [how people build a record over time](docs/build-your-record.md), and what proof to save as you go. It is general information, not advice on your case.
 
 ## What it catches
 
@@ -114,6 +117,7 @@ These are instructions, not guarantees. Your AI provider still gets what the age
 | `AGENTS.md` | The agent's instructions |
 | `spec/` | One file per step, plus the rules on legal advice |
 | `docs/what-to-collect.md` | A starting list for newcomers |
+| `docs/build-your-record.md` | Ways to build a record over time, and the proof to save |
 | `checklist/` | The 114 checks |
 | `knowledge/` | Quotes from USCIS and federal rules, with links and dates |
 | `schemas/` | The format of the output files |

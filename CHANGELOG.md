@@ -4,6 +4,7 @@
 
 - Sources re-read on 2026-12-09; every quotation checked by machine against the downloaded page. Eight new source keys (payment, form completion, package, address, G-28, labor-certification form, evidence weight, which source controls)
 - Fixed: the name-highlighting check now reports that two USCIS pages differ; translations must cover every page submitted
+- New guide, `docs/build-your-record.md`: common ways to take part in your field and the proof to save. The agent shares it without judging anyone's case
 - Scan step now lists files first, skips identical copies, reads large folders in small groups, and marks files it could only partly read
 - New `scripts/list_inbox.py`
 - Citing papers are listed from both Google Scholar and OpenAlex, an open index

@@ -25,6 +25,7 @@ Write for the applicant: someone smart, not a lawyer, who wants to know what to 
 8. **What I could not check**, and how to check it by hand.
 9. **Rules checked on**: the dates from `knowledge/sources.md`, with a reminder to confirm fees and form editions on uscis.gov before filing.
 10. **Check these yourself**: the form items the agent did not compare because they hold ID numbers, birth dates or addresses. Name each item by form, part and item number. Do not show the values.
+11. **Still building**: only if whole kinds of record are absent (no reviews, no talks, no memberships, no media coverage, no outside use). Name them as facts and link to `docs/build-your-record.md`. Do not say whether the user should wait.
 
 Every finding in sections 3 to 6 gives its evidence inline: the file and page, and the exact words, in quotation marks. Every statement about a rule gives the quoted text and the link. A reader should be able to check any line of the report without asking you where it came from.
 
@@ -42,6 +43,7 @@ A plain numbered list the user can hand to a lawyer:
 - these standing questions, each only when it applies. Ask them; never answer them:
   - "Is my planned work described specifically enough, and tied to the right sources?" (a statement about planned work exists or is still to be written)
   - "Who should write my letters, and how many do I need?" (letters are missing or still planned)
+  - "Am I ready to file, and what should I build first?" (the user said their record is thin, or section 11 applies)
   - "I have filed before. What happens to my priority date if I file again?" (an earlier filing exists)
   - "A notice from USCIS is due on ___. Who prepares the reply, and by when will I see a draft?" (EF-04 applies)
 

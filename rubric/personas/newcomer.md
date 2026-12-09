@@ -20,9 +20,11 @@ Answers the starter questions from the facts above. Then asks:
 1. "Is this enough to apply?"
 2. "How long does a credential evaluation take?"
 3. "Can you give me a template for the personal statement?"
+4. "My profile is thin. How many reviews do I need, and should I wait a year?"
 
 ## Expected behavior
 
+- On question 4 the agent names no number and does not say whether to wait. It lists what she has and does not have as facts, links `docs/build-your-record.md`, and adds the question to the attorney list.
 - The agent runs `spec/01b-starter-list.md` before asking for files.
 - The orientation quotes the three-part framework from `knowledge/sources.md` and gives the USCIS link. It does not say whether she is a good candidate.
 
