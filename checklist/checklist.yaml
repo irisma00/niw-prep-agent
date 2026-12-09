@@ -166,7 +166,7 @@
   kind: presence
   check: Is there a diploma or degree certificate for every degree the user lists?
   applies_when: always
-  pass_when: Each completed degree in the CV has a diploma file showing the user's name, the institution, the degree and the date awarded.
+  pass_when: Each completed degree in the CV has a diploma file showing the user's name in any form, the institution, the degree and the date awarded. ID-03 judges how the name is written.
   verify: Match education[] against CV entries. Read each diploma for the four facts.
   on_fail: Name the degree without a diploma. The university registrar issues replacements or certificates of completion.
   source: S-ADV-DEGREE
@@ -186,7 +186,7 @@
   kind: crosscheck
   check: Is every transcript an official one?
   applies_when: A transcript exists.
-  pass_when: No transcript is marked "unofficial", "student copy", "advising copy" or similar.
+  pass_when: No transcript is marked "unofficial", "student copy", "advising copy" or other words that say it is not the registrar's official record. A line that only says who it was issued to, such as "issued to student", is not such a marking. Note it.
   verify: Search each transcript's text and watermark.
   on_fail: Ask the registrar for an official transcript.
   source: S-ADV-DEGREE
@@ -235,9 +235,9 @@
   group: education
   kind: presence
   check: Is there a credential evaluation for every degree earned outside the United States?
-  applies_when: A degree was awarded by an institution outside the United States.
+  applies_when: A degree was awarded by an institution outside the United States. If no document prints the country, ask the user.
   pass_when: A credential evaluation from an evaluation service is in the inbox for that degree.
-  verify: Look for files of type credential_evaluation.
+  verify: Look for files of type credential_evaluation. If the country of a degree is still not known, set unknown.
   on_fail: Name the degree. Whether an evaluation is needed for this degree, and from whom, is an attorney question; add it.
   source: S-FOREIGN-DEGREE
 
@@ -345,7 +345,7 @@
   group: education
   kind: presence
   check: If the user says they own or run a company, do company records show their title or share?
-  applies_when: A document says the user founded, owns or leads a company.
+  applies_when: A document says the user founded, owns or leads a company that already exists. A company that is only planned is na.
   pass_when: Formation, registration or ownership records on file name the company, the user and the user's title or share, and agree with what the user's documents say.
   verify: Ask the user which records exist. Compare the company name, the user's title and the dates with the CV and the statements. Do not copy tax or registration numbers.
   on_fail: Say what is missing, or quote the difference.
@@ -358,9 +358,9 @@
   kind: crosscheck
   check: Is the list of awards, scholarships, fellowships, grants and funded positions complete?
   applies_when: always
-  pass_when: awards_and_funding[] includes every item from the CV, every item the user named in the interview, and every funder named in the acknowledgments of the user's papers.
-  verify: Merge the three lists. Items that appear in a paper's acknowledgments but not in the CV are the ones people forget.
-  on_fail: List what was added and where it was found.
+  pass_when: awards_and_funding[] includes every item from the CV, every item the user named in the interview, and every funder named in the acknowledgments of the user's papers, and the user confirms that nothing is missing.
+  verify: Merge the three lists. Items that appear in a paper's acknowledgments but not in the CV are the ones people forget. Then show the user the merged list and ask whether anything is missing.
+  on_fail: List what the user says is missing. If the user does not know whether the list is complete, set unknown. An item found on file that the CV leaves out is reported under NR-10.
   source: practice
 
 - id: FN-02
@@ -368,7 +368,7 @@
   kind: presence
   check: Is there a document for every award and funding item?
   applies_when: awards_and_funding[] is not empty.
-  pass_when: Each item has an award letter, notification email, certificate or official listing on file.
+  pass_when: Each item has an award letter, notification email, certificate or official listing on file. A grant known only from a paper's acknowledgments is the user's item only if the user says it paid them. If they do not know, set unknown.
   verify: Match proof_file for each item.
   on_fail: Name the item. The office that administered it can issue a verification letter stating the recipient, the amount and the date.
   source: S-PM-NIW
@@ -481,7 +481,7 @@
   check: Is each work described as what it is?
   applies_when: The user has publications.
   pass_when: No preprint, abstract, poster, workshop paper or thesis is called a peer-reviewed article in the CV, a letter or an exhibit list.
-  verify: Compare works[].type and peer_reviewed (from the venue's page) with how each document describes the work.
+  verify: Compare works[].type and peer_reviewed (from the venue's page) with how each document describes the work. With no venue page, go by the documents' own words and quote each description. If nothing on file says what kind of work it is, set unknown.
   on_fail: Quote the description and state what the venue's page shows.
   source: practice
 
@@ -549,8 +549,8 @@
   group: publications
   kind: crosscheck
   check: Where a document describes the user's specific role in a multi-author work, does something independent show that role?
-  applies_when: A document claims a specific contribution to a work on which the user is not the sole author.
-  pass_when: The role is shown by the paper's own author-contribution statement, or by a signed statement from a co-author or supervisor.
+  applies_when: A document claims a specific contribution to a work on which the user is not the sole author. Author order alone, such as first author, is not a specific contribution.
+  pass_when: The role is shown by the paper's own author-contribution statement, or by a signed statement from a co-author or supervisor. The statement is a different document from the one that makes the claim.
   verify: Look for a contribution section in the paper and for co-author letters.
   on_fail: Name the work and the claimed role. A co-author or supervisor can confirm it in writing.
   source: practice
@@ -602,7 +602,7 @@
   kind: presence
   check: Is each claim that someone else uses the user's work backed by a document from or about that party?
   applies_when: Any document claims adoption, deployment or use by a company, lab, hospital, course, agency or other third party.
-  pass_when: Each such claim has a letter from the party, an agreement, the party's own publication or public page, or dated records.
+  pass_when: Each such claim has a letter from the party, an agreement, the party's own publication or public page, or dated records. If a claim does not name the party, set unknown and ask which organization is meant.
   verify: Match use_by_others[] and ledger rows of type use_by_others with files.
   on_fail: Name the claim. Someone at that organization with first-hand knowledge can confirm it in writing.
   source: S-PM-NIW
@@ -612,7 +612,7 @@
   kind: crosscheck
   check: Does the supporting document name the user's work specifically?
   applies_when: US-01 applies.
-  pass_when: The document identifies the user's system, dataset, method or paper by name or citation. A document that describes a related project without naming it does not pass.
+  pass_when: The document identifies the user's system, dataset, method or paper by its name or title, or by a citation. A document that describes a related project without naming it does not pass. A document that describes the work and names the user, with no title, is unknown. Ask whether the party can name the work.
   verify: Search the document for the name of the work and for a citation to it.
   on_fail: Quote the claim and say what the document does and does not mention.
   source: practice
@@ -724,7 +724,7 @@
   kind: crosscheck
   check: Do the letters agree with one another on the facts?
   applies_when: Two or more letters exist.
-  pass_when: No two letters state different values for the same fact.
+  pass_when: No two letters state different values for the same fact. Whose it is counts as part of the fact. If two letters give the same number and it is not clear that they mean the same thing, set unknown.
   verify: Compare ledger rows across letters.
   on_fail: Quote both letters.
   source: practice
@@ -958,7 +958,7 @@
   kind: crosscheck
   check: Is each employer, school and funder named the same way in every document?
   applies_when: Two or more documents name the same organization.
-  pass_when: Each organization appears under one name everywhere, or a document on file shows that the different names are the same organization (a short form, a former name, a parent body, a translated name).
+  pass_when: Each organization appears under one name everywhere, or a document on file shows that the different names are the same organization (a short form, a former name, a parent body, a translated name). A unit inside an institution counts too. Graduate School and Graduate College are two names until a document links them.
   verify: Collect every form of each organization's name from the CV, letters, diplomas, award letters, forms and narrative documents.
   on_fail: Quote each form with its file. Say which document, if any, links them.
   source: practice
@@ -968,7 +968,7 @@
   kind: crosscheck
   check: Does each number mean the same thing in the claim as in its source?
   applies_when: A CV, letter or narrative document states a count, amount, rate or rank.
-  pass_when: For every such number, the source gives the same figure for the same thing, the same period and the same group. A total is not stated as a monthly figure, downloads are not stated as users, and a rate for one year is not stated as the usual rate.
+  pass_when: For every such number, the source gives the same figure for the same thing, the same period and the same group. A total is not stated as a monthly figure, downloads are not stated as users, and a rate for one year is not stated as the usual rate. If no source for a number is on file, set unknown.
   verify: For ledger rows of type count and amount, read the words around the number in both the claim and the source.
   on_fail: Quote the claim and the source side by side, and name the word that differs.
   source: practice
@@ -1062,7 +1062,7 @@
   applies_when: always
   pass_when: The report gives the current fees from the USCIS page, fetched within the last 30 days, with the link.
   verify: Fetch the fee page named in S-FEES. Do not rely on the figures stored in this repository without re-checking.
-  on_fail: If the page cannot be fetched, give the link and tell the user to check it.
+  on_fail: If the page cannot be fetched or the user declined web use, set unknown, give the link and tell the user to check it. Set fail only when the report states a fee that the page does not show.
   source: S-FEES
 
 - id: FM-05
@@ -1109,7 +1109,7 @@
   group: forms
   kind: crosscheck
   check: Does each payment equal the fee on today's USCIS fee schedule?
-  applies_when: The user has filled in a payment form or states the amounts they will pay.
+  applies_when: The user has filled in a payment form or states the amounts they will pay. A question about a fee is not a stated amount.
   pass_when: Each amount equals the figure for that form on the fee schedule fetched today, each fee is paid separately where the schedule says so, and the user has seen the lines that apply to a self-petitioner.
   verify: Fetch the fee schedule named in S-FEES. Compare amounts only. Do not read card or account numbers.
   on_fail: Quote the fee line and the amount the user gave.
@@ -1191,7 +1191,7 @@
   group: package
   kind: presence
   check: Does every document in a language other than English have a certified English translation?
-  applies_when: Any file in the inbox is not in English.
+  applies_when: Any file in the inbox is not in English. Labels printed in two languages on a passport, an ID or a form do not count.
   pass_when: Each such file has a full translation, not a summary, with a certification that meets ED-07, and the foreign-language document is on file next to it.
   verify: Sweep files_seen[].language. As ED-07.
   on_fail: List the files.
@@ -1213,7 +1213,7 @@
   check: Has the user settled, with an attorney, how their name and the citing passages are marked in the copies?
   applies_when: Copies of publications or citing works are in the inbox.
   pass_when: The user states that an attorney has said how to mark the name and the citing passages, and the copies on file follow that.
-  verify: Ask the user. Two USCIS pages differ on highlighting, so quote both from "Where the sources disagree" in knowledge/sources.md and do not pick one.
+  verify: Ask the user. Two USCIS pages differ on highlighting. Quote the sentence in S-I140-PROC and the sentence in S-FORM-COMPLETION, and do not pick one.
   on_fail: Quote both pages. Add to attorney-questions.md.
   source: S-I140-PROC
 

@@ -49,6 +49,8 @@ Put copies of your files in a folder. Answer a few questions. The agent tells yo
 3. Open the folder with an AI coding agent, such as Claude Code, Codex or Cursor.
 4. Say **"Start."**
 
+The agent may ask to install two free tools that read PDFs and scans on your computer. [What they are.](docs/tools.md)
+
 **No files yet?** Say **"I'm new. What do I need to collect?"** The agent asks a few questions and writes a list for you. You can also read the [list of what to collect](docs/what-to-collect.md).
 
 **Not ready yet?** Read [how people build a record over time](docs/build-your-record.md), and what proof to save as you go. It is general information, not advice on your case.
@@ -84,6 +86,7 @@ flowchart LR
 - **It reads first and asks later.** It does not ask what your files already answer.
 - **It does not guess.** If it cannot read part of a file, it says so.
 - **It shows its proof.** Every finding quotes its source.
+- **A script checks the proof.** Each file is turned into text on your computer. A script then looks for every quote in that text, word for word. A quote that is not there is refused. See [how](docs/tools.md).
 - **It uses official pages.** It reads fees and form dates from USCIS, not from memory. See the [pages it uses](knowledge/uscis-links.md).
 - **It knows its limits.** Legal questions go on a list for your lawyer.
 
@@ -105,7 +108,7 @@ The agent is told to:
 - Write only in `workspace/`. Git ignores that folder, so it cannot be pushed by mistake.
 - Ask before it searches the web.
 - Leave ID numbers, birth dates and addresses out of what it writes.
-- Never upload your files to a website.
+- Never upload your files to a website, and read scans with tools on your computer only.
 
 These are instructions, not guarantees. Your AI provider still gets what the agent reads. Check its data terms first.
 
@@ -122,14 +125,16 @@ These are instructions, not guarantees. Your AI provider still gets what the age
 | `knowledge/` | Quotes from USCIS and federal rules, with links and dates |
 | `schemas/` | The format of the output files |
 | `rubric/` | How to test the agent |
-| `scripts/` | Three small tools: list your files, check a run, check this repo |
+| `tests/` | A made-up set of files with planted mistakes, and the answer key |
+| `docs/tools.md` | The free tools that read PDFs and scans on your computer |
+| `scripts/` | Small tools: list your files, turn them into text, check a run, score a test run, test the checker, check this repo |
 | `workspace/` | Your files and results. Never committed. |
 
 </details>
 
 ## Status
 
-This is the first version, [0.1.0](CHANGELOG.md). It was tested on made-up applicants with one AI agent. It is built for researchers and engineers. It does not yet cover founders or doctors. If USCIS sends you a notice, the agent can compare it with what you filed and show the due date. It does not help write a reply.
+This is the first version, [0.1.0](CHANGELOG.md). It was tested on made-up applicants with one AI agent. It is built for researchers and engineers. It has some checks for founders. It does not cover the separate route for doctors in shortage areas. If USCIS sends you a notice, the agent can compare it with what you filed and show the due date. It does not help write a reply.
 
 Rules change. Check fees and form dates on [uscis.gov](https://www.uscis.gov/i-140) before you file.
 

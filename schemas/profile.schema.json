@@ -10,11 +10,12 @@
       "type": "object",
       "required": ["kind"],
       "properties": {
-        "kind": { "enum": ["file", "url", "user_stated"] },
+        "kind": { "enum": ["file", "seen", "url", "rule", "user_stated"] },
         "ref": { "type": "string", "description": "Path under workspace/inbox, or URL." },
         "location": { "type": "string", "description": "Page, section or line." },
         "quote": { "type": "string" },
-        "fetched_on": { "type": "string", "format": "date" }
+        "fetched_on": { "type": "string", "format": "date" },
+        "saved_copy": { "type": "string", "description": "For a URL: the text copy under workspace/web/." }
       }
     },
     "sources": { "type": "array", "items": { "$ref": "#/$defs/source" } },
@@ -28,8 +29,23 @@
         "planned_filing_date": { "$ref": "#/$defs/date" },
         "already_filed": { "type": "boolean" },
         "has_attorney": { "enum": ["yes", "no", "undecided"] },
+        "planned_filing_date_is_placeholder": { "type": "boolean", "description": "True when the user did not know and today's date was used." },
         "consent_public_lookups": { "type": "boolean" },
         "last_run": { "type": "string", "format": "date" }
+      }
+    },
+    "starter_answers": {
+      "description": "A newcomer's answers to the starter questions (spec/01b-starter-list.md). They stay here until files arrive. Do not turn an answer into a row of education, works or another list unless the user gave every fact that row requires.",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["question", "source"],
+        "properties": {
+          "question": { "type": "string", "description": "The question as asked." },
+          "source": { "$ref": "#/$defs/source" },
+          "read_as": { "type": "string", "description": "What you took the answer to mean, in plain words." },
+          "not_known": { "type": "array", "items": { "type": "string" }, "description": "The parts the user did not know or did not answer." }
+        }
       }
     },
     "files_seen": {
@@ -42,6 +58,7 @@
           "type": { "type": "string", "description": "One of the types listed in spec/02-scan.md." },
           "language": { "type": "string" },
           "read": { "enum": ["full", "partial", "none"], "description": "How much of the file could be read. For partial, the note says which parts could not." },
+          "text_source": { "enum": ["text_layer", "ocr", "mixed", "plain", "none"], "description": "How the text copy was made, from workspace/text/manifest.json." },
           "duplicate_of": { "type": "string", "description": "Path of the identical file that was read instead of this one." },
           "note": { "type": "string" }
         }
@@ -78,7 +95,8 @@
           "file": { "type": "string" },
           "name_as_printed": { "type": "string" },
           "valid_from": { "$ref": "#/$defs/date" },
-          "expires": { "$ref": "#/$defs/date" }
+          "expires": { "$ref": "#/$defs/date" },
+          "expires_as_printed": { "type": "string", "description": "The expiry date exactly as the page prints it, for example 13 JUN 2031." }
         }
       }
     },

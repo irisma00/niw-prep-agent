@@ -18,3 +18,5 @@ jobs:
           python-version: "3.12"
       - name: Check that the repository is consistent
         run: python3 scripts/validate_repo.py
+      - name: Test the run checker
+        run: python3 scripts/selftest.py

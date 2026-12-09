@@ -229,6 +229,7 @@ No page read here says whether help from an AI tool makes anyone a "preparer". T
 - "If you forget to send in supporting documentation with your benefit request package, please do not mail it in a separate package to a USCIS Lockbox." Same page.
 - "Save a copy of your complete package for your records, including the documents submitted, your payment form and any form of payment (if applicable), along with any tracking number provided by the mail courier." Five Steps page, link above.
 - "You may send your forms using only USPS, FedEx, DHL, or UPS, but no other couriers." Same page.
+- Optional notice of acceptance: "E-Notification: If you want to receive an email and/or a text that we have accepted your form at a USCIS lockbox, complete Form G-1145, E-Notification of Application/Petition Acceptance, and clip it to the first page of your form." Form I-140 page, <https://www.uscis.gov/i-140>
 - Online filing: "Files must not be larger than 12MB." Tips for Filing Forms Online (reviewed 10/07/2026), <https://www.uscis.gov/file-online/tips-for-filing-forms-online>
 
 ## S-ADDRESS: mail from USCIS

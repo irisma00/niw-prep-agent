@@ -11,9 +11,18 @@
 
    Guess the type from the file and folder name for now. Correct it when you read the file. `background_source` is a saved web page, report or article that the user's documents rely on. `support_letter` is a letter of intent, interest or support. `agreement` is a contract, license, assignment, purchase order or investment paper.
 
-1a. **Handle copies.** When two files are identical, read one. Give the other the same type and set `duplicate_of` to the path you read. Two files that show the same document in different forms (a PDF and a photo of it, a draft and a final version) are not copies. Read both, because differences between them matter.
+2. **Make a text copy of every file.** Run `python3 scripts/make_text.py` (add `--lang eng+chi_sim` or similar when documents are not in English). It writes `workspace/text/<same path>.txt` for each file, with pages separated by a form feed, and `workspace/text/manifest.json`, which says how each page was read: from the PDF's own text, or by OCR of a scan or photo.
 
-1b. **Read in small groups** of about six files, however many files there are. A small inbox may be one or two groups.
+   - Copy every quotation from these text copies. `check_done.py` looks for it there.
+   - Record `text_source` for each file in `files_seen`, from the manifest.
+   - The script names the scanned pages that were hard to read and the files it could not read at all. Handle them as step 5 says.
+   - Run it again whenever the user adds or replaces a file.
+   - With `--crosscheck` it also compares each PDF's stored text with the page image and lists pages where the numbers differ. Use it when amounts and dates matter and the inbox is not large. Read each listed page yourself and tell the user which file it is.
+   - A text copy can hold ID numbers. It stays in `workspace/text/`. Copy nothing from it into `workspace/out/` that rule 3 forbids.
+
+3. **Handle copies.** When two files are identical, read one. Give the other the same type and set `duplicate_of` to the path you read. Two files that show the same document in different forms (a PDF and a photo of it, a draft and a final version) are not copies. Read both, because differences between them matter.
+
+4. **Read in small groups** of about six files, however many files there are. A small inbox may be one or two groups.
 
    - Read the CV first. It tells you what else to expect.
    - Then go one type at a time: identity, education, funding, publications, letters, the rest.
@@ -23,9 +32,17 @@
    - Tell the user where you are after each type: "Read 14 of 60 files. Education is done."
    - Every file gets read. Do not skip a file because its name looks unimportant.
 
-1c. **Say what you could not read.**
+5. **Say what you could not read.**
 
-   - You may read an image or a scan directly. Say in `note` that its quotes were read by eye, because an image cannot be searched.
+   - A scan or a photo gets two reads: the OCR text copy, and your own eyes on the image. Turn a sideways page upright first.
+   - Compare every name, date, amount and number letter by letter and digit by digit. Look hardest at 0 and O, 1 and l and I, 5 and S, 3 and 8, 6 and 8, and rn and m.
+   - If the two reads agree, quote the text copy.
+   - If they differ, or you are not sure of one character, write both reads in the note, set the item to `unknown`, and ask the user to read that line from the paper. Do not pick the read that looks more likely.
+   - Do not correct a spelling. A name that looks misspelt may be the finding.
+   - The script marks scanned pages it found hard to read. A pass or a fail cannot rest on such a page unless the user has read the line from the paper and you set `confirmed_by_user`.
+   - A typed name, "/s/ Name" or "(signed) Name" is a typed signature. Quote it as file text and say in the note that it is typed. You do not judge whether a typed or electronic signature is acceptable. An item that asks for a signature by hand (FM-03, FM-14) does not pass on a typed one.
+   - Something on a page that is not text (a signature, a stamp, a letterhead logo) is evidence of kind `seen`: describe it plainly and give the page and the place on it. Do not use `seen` for a name, a date or a number unless the user confirms it.
+   - For a name printed in a script that is not Latin, quote the certified translation and say you did not verify the original.
    - If you cannot read a file at all, set `read` to `none`. Keep the type you guessed from its name. Use the type `unreadable` only when you cannot tell what the file is.
    - If you can read only part of it, set `read` to `partial` and say in `note` which pages or areas you could not read.
    - Never fill in a word, number or date you cannot see clearly. Quote only what is legible.
@@ -33,7 +50,7 @@
    - List these files for the user and ask for a clearer copy.
    - **A blacked-out area is not a bad scan.** The user was told to black out ID numbers, birth dates and addresses. Do not ask for those back. If a fact you need (an amount, a date, a name of an office) seems to sit under a blackout, say so and ask the user to tell you the fact or to add a copy with only the sensitive items covered.
 
-2. **Extract facts** into `profile.json`. For each document type, pull at least:
+6. **Extract facts** into `profile.json`. For each document type, pull at least:
 
    | Type | Extract |
    |---|---|
@@ -59,7 +76,7 @@
    | uscis_notice | kind of notice, its date, the due date as printed, and each fact it states about the user or the filing. Not the receipt number or A-number. |
    | form | form number, edition date printed at the bottom, signed?, items left blank, and each typed answer that a document can confirm (names, degree, school, employer, job title, dates). Not ID numbers, birth dates or addresses. |
 
-3. **Build the ledger.** Claims come from documents written by the user or about the user: the CV, narrative documents, plans, name statements, recommendation letters, employment letters, and letters of intent, support or opinion. Each factual claim in them becomes a row: the claim verbatim, where it appears, and the evidence found so far (file, page, quote).
+7. **Build the ledger.** Claims come from documents written by the user or about the user: the CV, narrative documents, plans, name statements, recommendation letters, employment letters, and letters of intent, support or opinion. Each factual claim in them becomes a row: the claim verbatim, where it appears, and the evidence found so far (file, page, quote).
 
    - Documents from an issuer (a diploma, a transcript, an award letter, an email from an office, a published paper) are evidence, not claims.
    - In the CV, each degree, job, paper, award, grant, membership, review and talk gets a row. The name line goes to `names.variants`. Contact details get no row.
@@ -67,13 +84,14 @@
    - Set each row's status as far as the inbox shows. `supported`: a document states that specific thing. `partially_supported`: a document confirms part and is silent on the rest. `conflict`: a document contradicts any part. `unsupported`: nothing in the inbox backs it yet.
    - When a quotation runs over a line break, join the lines with one space.
    - If a date is known only to the year or month, write only that (`2021`, `2025-06`). Do not invent a day. If a date can be read two ways (`3/4/26`), copy it as printed and say so.
+   - Keep what was printed beside what you store. A passport expiry goes in as `expires_as_printed: "13 JUN 2031"` and `expires: "2031-06-13"`. Every `supported`, `partially_supported` or `conflict` row needs evidence with a quotation.
 
-4. **Collect name spellings.** Every distinct form of the user's name seen in any document goes in `names.variants` with where it was seen. Include ordering differences, initials, middle names, hyphenation, transliterations and English names.
+8. **Collect name spellings.** Every distinct form of the user's name seen in any document goes in `names.variants` with where it was seen. Include ordering differences, initials, middle names, hyphenation, transliterations and English names.
 
-5. **If a file shows an ID number, date of birth or home address that has not been blacked out**, do not copy it anywhere, and tell the user which file it is so they can replace it with a redacted copy.
+9. **If a file shows an ID number, date of birth or home address that has not been blacked out**, do not copy it anywhere, and tell the user which file it is so they can replace it with a redacted copy.
 
-6. **Do not ask the user anything else yet**, except to report unreadable files.
+10. **Do not ask the user anything else yet**, except to report unreadable files.
 
 ## Finished when
 
-Every file in the inbox has an entry in `files_seen` with `read` set (or `duplicate_of`), and every CV entry has a ledger row.
+Every file in the inbox has a text copy or a stated reason why not, and an entry in `files_seen` with `read` set (or `duplicate_of`). Every CV entry has a ledger row.

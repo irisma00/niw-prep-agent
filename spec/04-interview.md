@@ -10,6 +10,8 @@
 - Say why you are asking: "Your diploma says one name and your papers another, so I need to know which names you have used."
 - A user's answer is a lead, not evidence. If they say "yes, that fellowship was NSF-funded", record it as `user_stated` and add the document that would prove it to the action list.
 - "I don't know" and "I don't have that" are valid answers. Record them and move on.
+- Write each question and each answer to `workspace/out/interview-log.md` at once, word for word. A `user_stated` quotation must come from a `User:` line in that log. If the user only said "yes", the quotation is "yes" and the question goes in the note. Do not turn it into a sentence they did not say.
+- If the user says they told you something earlier, look in the log. If it is not there, say you have no record of it, and ask again.
 
 ## Question bank
 
@@ -71,7 +73,9 @@ This is where people most often miss evidence, because the name of an award rare
 
 **Filing**
 - Will you file on paper or online? (For PK-06 and PK-07.)
-- How will you pay: a card from a U.S. bank, or a U.S. bank account? (Never ask for the number.)
+- How will you pay: a card from a U.S. bank, or a U.S. bank account? (Never ask for the number.) Quote the payment rules from `S-PAYMENT` first, then ask: will you use the payment form USCIS names, one for each form you file, and the same kind of payment throughout? (FM-08.)
+- Will you keep a complete copy of the package, the payment form and the tracking number in one place you control? (PK-03.)
+- Are your originals staying with you, with copies sent? (PK-08. Quote `S-COPIES`.)
 - Did anyone else type or complete a form for you?
 - Did you sign each form and each statement separately, by hand? (FM-03, FM-14.)
 - Does the inbox hold anything from inside an employer or client that is not public? For each: may it be shared? (PK-11.)
