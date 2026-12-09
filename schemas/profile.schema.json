@@ -182,14 +182,19 @@
         "total": { "type": "integer" },
         "snapshot_date": { "$ref": "#/$defs/date" },
         "snapshot_file": { "type": "string" },
-        "citing_works_source": {
-          "type": "object",
+        "citing_works_sources": {
+          "type": "array",
           "description": "Where the list of citing works came from. A count from one source is never compared with a count from another.",
-          "properties": {
-            "name": { "type": "string" },
-            "url": { "type": "string" },
-            "fetched_on": { "type": "string", "format": "date" },
-            "count": { "type": "integer" }
+          "items": {
+            "type": "object",
+            "required": ["name"],
+            "properties": {
+              "name": { "enum": ["google_scholar", "openalex", "other"] },
+              "url": { "type": "string" },
+              "fetched_on": { "type": "string", "format": "date" },
+              "count": { "type": "integer" },
+              "complete": { "type": "boolean", "description": "False if reading stopped early, for example at a CAPTCHA or a request limit." }
+            }
           }
         },
         "citing_works": {
@@ -202,6 +207,7 @@
               "cites": { "type": "string", "description": "Which of the applicant's works." },
               "date": { "$ref": "#/$defs/date" },
               "shares_author_with_applicant": { "type": "boolean" },
+              "found_in": { "type": "array", "items": { "enum": ["google_scholar", "openalex", "other"] } },
               "file": { "type": "string" },
               "discussed_in_narrative": { "type": "boolean" }
             }
